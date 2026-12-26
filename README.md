@@ -31,9 +31,9 @@ To change a game, open its file, click the pencil, edit, and commit.
 | `askHost` | `true` means the site never suggests it and tells guests to ask you first |
 | `photo` | See "Add a photo". Can be blank. |
 | `location` | Where the box is, such as `{ en: "Top shelf, on the left", ko: "맨 위 칸 왼쪽" }`. Can be blank. |
-| `themeShort` | The setting in a few words |
+| `themeShort` | The setting in a few words, 40 characters at most |
 | `theme` | The setting in a sentence or two |
-| `description` | What the game is, in one short sentence |
+| `description` | What the game is, in one short sentence, 90 characters at most |
 | `whatYouDo` | What a player does on their turn |
 | `pickItIf` | Who will enjoy it |
 | `video` | A YouTube link for each language. Leave `ko` blank to show Korean guests the English video. |
@@ -67,7 +67,10 @@ Open the **Actions** tab. The newest line is your change.
 |---|---|
 | `games → ticket-to-ride ... theme.ko: Required` | The Korean line under `theme` is missing |
 | `ticket-to-ride.yaml failed to parse ... at line 18` | Something is wrong on or just above line 18, often a missing quotation mark |
+| `is too long; keep it to 90 characters` | Shorten that line |
+| `Could not find requested image` | The `photo` line and the photo's name don't match. Capital letters count. |
 | `box.jpg contains the location` | See "Add a photo" |
+| `No game can be suggested to 2 players` | Every game for that group size was removed or changed |
 
 ## On your own computer
 

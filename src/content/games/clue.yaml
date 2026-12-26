@@ -22,7 +22,7 @@ description:
   ko: "누가, 어디서, 무엇으로 했는지 알아내세요."
 whatYouDo:
   en: "Move between rooms and suggest who did it. The others show you cards that prove you wrong, until only one answer is left."
-  ko: "방을 옮겨 다니며 범인을 추리해요. 다른 사람들이 아니라는 증거 카드를 보여주면서 답이 하나씩 좁혀져요."
+  ko: "방을 옮겨 다니며 범인을 추리해요. 다른 사람들이 카드를 보여주며 틀린 추리를 바로잡아 주면, 답이 하나씩 좁혀져요."
 pickItIf:
   en: "You like detective stories and taking notes nobody else can see."
   ko: "추리 소설을 좋아하고, 몰래 메모하는 재미를 아는 분들께 좋아요."

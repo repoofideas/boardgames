@@ -7,13 +7,15 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run check:photos && astro check && astro build",
+    "build": "npm run check:photos && astro check && astro build && npm run check:games",
     "preview": "astro preview",
     "test": "vitest run",
     "e2e": "playwright test",
     "check:photos": "tsx scripts/check-photos.ts",
     "qr": "tsx scripts/make-qr.ts",
-    "bgg": "tsx scripts/fetch-bgg.ts"
+    "bgg": "tsx scripts/fetch-bgg.ts",
+    "check:games": "tsx scripts/check-games.ts",
+    "test:launch": "vitest run --config vitest.launch.config.ts"
   },
   "dependencies": {
     "@fontsource/gabarito": "^6.0.0",

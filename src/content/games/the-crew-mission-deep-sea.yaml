@@ -21,8 +21,8 @@ description:
   en: "A card game you win as a team, with almost no talking allowed."
   ko: "거의 말하지 않고 한 팀으로 이겨야 하는 카드 게임이에요."
 whatYouDo:
-  en: "Each round everyone plays one card, and the highest takes them all. Make sure the right person takes the right cards."
-  ko: "매번 한 장씩 내고 가장 높은 카드를 낸 사람이 모두 가져가요. 알맞은 사람이 알맞은 카드를 가져가게 도와주세요."
+  en: "Everyone plays one card, matching the first card’s colour if they can. The highest usually takes them all, so help the right person win."
+  ko: "처음 낸 카드와 같은 색으로 한 장씩 내요. 보통 가장 높은 카드가 모두 가져가니, 알맞은 사람이 이기게 도와주세요."
 pickItIf:
   en: "You’ve played Hearts or Spades, or you like working together under pressure."
   ko: "카드놀이에 익숙하거나, 긴장 속에서 손발 맞추는 걸 좋아하는 분들께 추천해요."

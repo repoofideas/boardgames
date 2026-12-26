@@ -37,3 +37,10 @@ test('toPickGame keeps what the picker needs', () => {
     id: 'cascadia', level: 2, players: [1, 2, 3, 4], andUp: false, maxMinutes: 45, askHost: false,
   });
 });
+
+test.each([['themeShort', 40], ['description', 90]] as const)('%s longer than %i characters is refused plainly', (field, max) => {
+  const withText = (ko: string) => gameSchema(z.any()).safeParse({ ...validGame(), [field]: { en: 'a', ko } });
+  expect(withText('가'.repeat(max)).success).toBe(true);
+  const result = withText('가'.repeat(max + 1));
+  expect(result.error!.issues[0]).toMatchObject({ path: [field, 'ko'], message: `is too long; keep it to ${max} characters` });
+});

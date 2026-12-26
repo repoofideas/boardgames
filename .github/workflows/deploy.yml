@@ -24,7 +24,8 @@ jobs:
         uses: withastro/action@v6
         with:
           node-version: 24
-          build-cmd: npm test && npm run build
+          # Build first: its messages name the file to fix.
+          build-cmd: npm run build && npm test
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io
           BASE_PATH: /${{ github.event.repository.name }}
