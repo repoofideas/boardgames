@@ -7,10 +7,12 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "npm run check:photos && astro check && astro build",
     "preview": "astro preview",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "check:photos": "tsx scripts/check-photos.ts",
+    "qr": "tsx scripts/make-qr.ts"
   },
   "dependencies": {
     "@fontsource/gabarito": "^6.0.0",
