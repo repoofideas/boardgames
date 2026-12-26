@@ -1,0 +1,107 @@
+---
+import Spine from '../../components/Spine.astro';
+import T from '../../components/T.astro';
+import Page from '../../layouts/Page.astro';
+import { toPickGame } from '../../lib/game-schema';
+import { allGames } from '../../lib/games';
+import { href } from '../../lib/href';
+
+const games = await allGames();
+const data = games.map(({ id, data }) => ({ ...toPickGame(id, data), minMinutes: data.minutes.min }));
+
+const headings = [
+  { n: 1, en: 'Good games for one', ko: '혼자 하기 좋은 게임' },
+  ...['두', '세', '네', '다섯', '여섯'].map((ko, i) => ({ n: i + 2, en: `Good games for the ${i + 2} of you`, ko: `${ko} 분께 딱 맞는 게임` })),
+  { n: 7, en: 'Good games for a big group', ko: '여럿이 하기 좋은 게임' },
+];
+---
+<Page title={{ en: 'Games for you', ko: '추천 게임' }}>
+  <div id="results" data-home={href('/')}>
+    <h1>
+      <noscript><T en="Pick a game" ko="게임 고르기" /></noscript>
+      {headings.map(({ n, en, ko }) => <span data-heading={n} hidden><T en={en} ko={ko} /></span>)}
+    </h1>
+    <p class="lead" data-note="list" hidden><T en="Easiest at the top. Tap a box to learn more." ko="위에 있을수록 쉬워요. 박스를 눌러보세요." /></p>
+    <p class="lead" data-note="stretched" hidden><T en="These run a little longer" ko="조금 더 걸리는 게임이에요" /></p>
+    <p class="lead" data-note="pair" hidden aria-live="polite"><T en="" ko="" /></p>
+
+    <ul class="stack" id="picks" role="list"></ul>
+    <p class="links" id="another" hidden><button type="button"><T en="Show another pair" ko="다른 조합 보기" /></button></p>
+    <p class="links">
+      <a href={href('/')} id="change"><T en="Change answers" ko="다시 고르기" /></a>
+      <a href={href('/games/')}><T en={`Browse all ${games.length} games`} ko={`게임 ${games.length}개 모두 보기`} /></a>
+    </p>
+  </div>
+
+  <ul id="shelf" hidden>
+    {games.map(({ id, data }) => (
+      <li data-id={id}>
+        <p class="when" data-when="opener" hidden><T en="Start with" ko="먼저" /></p>
+        <p class="when" data-when="big" hidden><T en="Then" ko="그다음" /></p>
+        <Spine id={id} game={data} />
+      </li>
+    ))}
+  </ul>
+  <script type="application/json" id="games" set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
+</Page>
+
+<style>
+  .when { margin: 8px 0 6px; font-size: 19px; font-weight: 700; }
+</style>
+
+<script>
+  import { fromQuery, toQuery } from '../../lib/answers';
+  import { minutesText, type Lang } from '../../lib/format';
+  import { pick, type PickGame } from '../../lib/pick';
+
+  type ShelfGame = PickGame & { minMinutes: number };
+  const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const home = $('#results').dataset.home!;
+  const asked = fromQuery(location.search);
+
+  if (asked) show(asked);
+  else location.replace(home);
+
+  function show({ answers, seed }: NonNullable<typeof asked>) {
+    const games: ShelfGame[] = JSON.parse($('#games').textContent!);
+    const items = new Map([...document.querySelectorAll<HTMLElement>('#shelf > li')].map(li => [li.dataset.id!, li]));
+    const picks = pick(games, answers, seed);
+
+    $(`[data-heading="${answers.players}"]`).hidden = false;
+    $<HTMLAnchorElement>('#change').href = home + toQuery(answers, seed);
+
+    if (picks.kind === 'list') {
+      $('#picks').append(...picks.ids.map(id => items.get(id)!));
+      $(`[data-note=${picks.stretched ? 'stretched' : 'list'}]`).hidden = false;
+      return;
+    }
+
+    let current = 0;
+    const showPair = () => {
+      const pair = picks.pairs[current]!;
+      for (const li of items.values()) for (const p of li.querySelectorAll<HTMLElement>('.when')) p.hidden = true;
+      const chosen = (['opener', 'big'] as const).map(role => {
+        const li = items.get(pair[role])!;
+        li.querySelector<HTMLElement>(`[data-when=${role}]`)!.hidden = false;
+        return li;
+      });
+      $('#picks').replaceChildren(...chosen);
+
+      const both = games.filter(g => g.id === pair.opener || g.id === pair.big);
+      const minutes = { min: 0, max: 0 };
+      for (const g of both) { minutes.min += g.minMinutes; minutes.max += g.maxMinutes; }
+      const note = $('[data-note=pair]');
+      const write = (lang: Lang, text: string) => { note.querySelector(`[lang=${lang}]`)!.textContent = text; };
+      write('en', `About ${minutesText({ minutes }, 'en')} in total`);
+      write('ko', `모두 합쳐 ${minutesText({ minutes }, 'ko')} 정도예요`);
+      note.hidden = false;
+    };
+    $('#picks').dataset.pairs = String(picks.pairs.length);
+    $('#another').hidden = picks.pairs.length < 2;
+    $('#another button').addEventListener('click', () => {
+      current = (current + 1) % picks.pairs.length;
+      showPair();
+    });
+    showPair();
+  }
+</script>

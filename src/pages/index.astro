@@ -1,7 +1,93 @@
 ---
+import Question from '../components/Question.astro';
 import T from '../components/T.astro';
 import Page from '../layouts/Page.astro';
+import { href } from '../lib/href';
+
+const heading = { en: 'Let’s find you a game', ko: '어떤 게임을 해볼까요?' };
+const counts = ['1', '2', '3', '4', '5', '6', '7+'];
 ---
-<Page title={{ en: 'Let’s find you a game', ko: '어떤 게임을 해볼까요?' }} blue>
-  <h1><T en="Let’s find you a game" ko="어떤 게임을 해볼까요?" /></h1>
+<Page title={heading} blue>
+  <form action={href('/suggestions/')} method="get" id="questions">
+    <h1><T {...heading} /></h1>
+    <Question
+      name="n"
+      columns={7}
+      question={{ en: 'How many of you are playing?', ko: '몇 명이서 하세요?' }}
+      options={counts.map(c => ({ value: c[0]!, en: c, ko: c }))}
+    />
+    <Question
+      name="xp"
+      question={{ en: 'What have you played before?', ko: '어떤 게임을 해보셨어요?' }}
+      options={[
+        { value: 'new', en: 'Monopoly, Uno, that sort of thing', ko: '모노폴리, 우노 정도요' },
+        { value: 'some', en: 'A few newer ones, like Catan', ko: '카탄 같은 게임도 몇 번 해봤어요' },
+        { value: 'lots', en: 'Lots, bring on the big boxes', ko: '많이 해봤어요. 큰 박스로 주세요' },
+      ]}
+    />
+    <Question
+      name="t"
+      columns={3}
+      question={{ en: 'How long do you want to play?', ko: '얼마나 놀다 가실래요?' }}
+      options={[
+        { value: 'half', en: 'Half an hour', ko: '30분 정도' },
+        { value: 'hour', en: 'About an hour', ko: '1시간 정도' },
+        { value: 'evening', en: 'We live here now', ko: '오늘 집에 안\u00a0가요' },
+      ]}
+    />
+    <div id="plan">
+      <Question
+        name="plan"
+        question={{ en: 'How should the evening go?', ko: '오늘 밤은 어떻게 놀까요?' }}
+        options={[
+          { value: 'pair', en: 'A warm-up, then a big one', ko: '가볍게 몸 풀고, 큰 게임 하나' },
+          { value: 'single', en: 'Straight to one big game', ko: '바로 큰 게임 하나' },
+        ]}
+      />
+    </div>
+    <input type="hidden" name="s" value="1" />
+    <button class="button" type="submit"><T en="Show us some games" ko="게임 추천받기" /></button>
+  </form>
+  <p class="links"><a href={href('/games/')}><T en="Browse all games" ko="게임 모두 보기" /></a></p>
 </Page>
+
+<style>
+  form { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
+  .button:disabled { background: var(--blue-light); color: #fff; cursor: default; }
+</style>
+
+<script>
+  import { fromQuery } from '../lib/answers';
+
+  const form = document.querySelector<HTMLFormElement>('#questions')!;
+  const plan = document.querySelector<HTMLElement>('#plan')!;
+  const planChoices = [...plan.querySelectorAll<HTMLInputElement>('input')];
+  const button = form.querySelector<HTMLButtonElement>('button')!;
+
+  function update() {
+    const evening = new FormData(form).get('t') === 'evening';
+    plan.hidden = !evening;
+    for (const choice of planChoices) {
+      choice.disabled = !evening;
+      if (!evening) choice.checked = false;
+    }
+    button.disabled = !form.checkValidity();
+  }
+
+  const earlier = fromQuery(location.search);
+  if (earlier) {
+    const { players, experience, time, plan: evening } = earlier.answers;
+    const values = { n: String(players), xp: experience, t: time, plan: evening };
+    for (const input of form.querySelectorAll<HTMLInputElement>('input[type=radio]')) {
+      input.checked = values[input.name as keyof typeof values] === input.value;
+    }
+  }
+
+  form.addEventListener('change', update);
+  // Phones can restore old answers when a guest swipes back.
+  window.addEventListener('pageshow', update);
+  form.addEventListener('submit', () => {
+    form.querySelector<HTMLInputElement>('[name=s]')!.value = String(Math.floor(Math.random() * 1e9));
+  });
+  update();
+</script>

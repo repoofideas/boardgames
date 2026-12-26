@@ -1,0 +1,35 @@
+---
+/** One question with big tappable answers. */
+import T from './T.astro';
+
+interface Props {
+  name: string;
+  question: { en: string; ko: string };
+  options: { value: string; en: string; ko: string }[];
+  columns?: number;
+}
+const { name, question, options, columns = 1 } = Astro.props;
+---
+<fieldset>
+  <legend><T {...question} /></legend>
+  <div class="options" style={`grid-template-columns:repeat(${columns},1fr)`} data-columns={columns}>
+    {options.map(({ value, en, ko }) => (
+      <label>
+        <input type="radio" name={name} value={value} required />
+        <span class="box">{en === ko ? en : <T en={en} ko={ko} />}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: 10px; font-size: 19px; font-weight: 700; }
+  .options { display: grid; gap: 6px; }
+  label { position: relative; display: block; cursor: pointer; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .box { display: flex; align-items: center; min-height: 50px; height: 100%; padding: 8px 14px; border-radius: 9px; background: var(--blue-light); font-weight: 500; line-height: 1.2; }
+  .options:not([data-columns='1']) .box { justify-content: center; padding: 8px 4px; font-weight: 700; text-align: center; }
+  input:checked + .box { background: var(--sun); color: var(--ink); font-weight: 700; }
+  input:focus-visible + .box { outline: 3px solid #fff; outline-offset: 2px; }
+</style>
