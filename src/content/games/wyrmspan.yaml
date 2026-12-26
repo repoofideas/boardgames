@@ -1,0 +1,31 @@
+title: "Wyrmspan"
+titleKo:
+level: 3
+bggId: 410201
+bggWeight:
+players: [1, 2, 3, 4, 5]
+andUp: false
+minutes: { min: 90, max: 90 }
+colour: plum
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "A cave sanctuary for dragons"
+  ko: "용들을 위한 동굴 보금자리"
+theme:
+  en: "You study dragons for a living. Dig out caves under your land and tempt dragons to move in."
+  ko: "여러분은 용을 연구하는 사람이에요. 땅속에 동굴을 파고 용들이 와서 살도록 불러들여요."
+description:
+  en: "Dig caves, attract dragons, and watch your turns grow stronger."
+  ko: "동굴을 파고 용을 모을수록 할 수 있는 일이 점점 많아져요."
+whatYouDo:
+  en: "Dig a new cave, bring a dragon to live in one, or explore your caves to collect what your dragons give you."
+  ko: "새 동굴을 파거나, 용을 들이거나, 동굴을 탐험하면서 용들이 주는 것을 모아요."
+pickItIf:
+  en: "You like dragons, lovely artwork, and building something of your own at an easy pace."
+  ko: "용과 예쁜 그림을 좋아하고, 느긋하게 나만의 것을 만들어가고 싶은 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=sQSkGQV_Pxg"
+  ko:

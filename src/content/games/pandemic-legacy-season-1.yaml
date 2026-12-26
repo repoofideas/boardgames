@@ -1,0 +1,31 @@
+title: "Pandemic Legacy: Season 1"
+titleKo: "팬데믹 레거시: 시즌 1"
+level: 3
+bggId:
+bggWeight:
+players: [2, 3, 4]
+andUp: false
+minutes: { min: 45, max: 60 }
+colour: blue
+askHost: true
+photo:
+location:
+
+themeShort:
+  en: "A year of fighting outbreaks"
+  ko: "전염병과 싸우는 1년"
+theme:
+  en: "Diseases are spreading around the world, and your team has one year to hold them back. The story unfolds over many games."
+  ko: "전 세계에 전염병이 퍼지고 있어요. 한 팀이 되어 1년 동안 막아내야 하고, 이야기는 여러 판에 걸쳐 이어져요."
+description:
+  en: "Save the world together, in a story that changes the game for good."
+  ko: "함께 세계를 구하는 이야기예요. 한 번 하면 게임이 영원히 바뀌어요."
+whatYouDo:
+  en: "Travel between cities, treat the sick, and swap cards with your team to find cures."
+  ko: "도시를 오가며 환자를 치료하고, 팀원과 카드를 주고받아 치료제를 찾아요."
+pickItIf:
+  en: "The same group can come back many times to finish the story."
+  ko: "같은 멤버가 여러 번 모여 이야기를 끝까지 볼 수 있는 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=KiuMvXhtE08"
+  ko:

@@ -1,0 +1,31 @@
+title: "Cascadia"
+titleKo: "캐스캐디아"
+level: 2
+bggId: 295947
+bggWeight:
+players: [1, 2, 3, 4, 5, 6]
+andUp: false
+minutes: { min: 30, max: 45 }
+colour: green
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Wildlife of the Pacific Northwest"
+  ko: "북미 태평양 연안의 야생"
+theme:
+  en: "The forests, rivers and mountains of the Pacific Northwest, home to bears, elk, salmon, hawks and foxes."
+  ko: "곰, 엘크, 연어, 매, 여우가 사는 북미 태평양 연안의 숲과 강, 산이 배경이에요."
+description:
+  en: "Calm and pretty. Build a landscape and fill it with animals."
+  ko: "잔잔하고 예쁜 게임이에요. 땅을 넓히고 동물들을 불러 모아요."
+whatYouDo:
+  en: "Take one land tile and one animal, then add them to your map. We also have the Landmarks expansion, which you need for 5 or 6 players."
+  ko: "땅 타일 하나와 동물 하나를 가져와 내 지도에 놓아요. 5~6명이 하려면 함께 있는 '랜드마크' 확장이 필요해요."
+pickItIf:
+  en: "You want to chat while you play, and nobody likes being attacked."
+  ko: "수다 떨면서 하고 싶고, 서로 공격하는 게임은 싫은 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=w-r_TekunQI"
+  ko: "https://www.youtube.com/watch?v=lltBkclCDmM"

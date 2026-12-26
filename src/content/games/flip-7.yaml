@@ -1,0 +1,31 @@
+title: "Flip 7"
+titleKo: "플립 7"
+level: 1
+bggId:
+bggWeight:
+players: [3]
+andUp: true
+minutes: { min: 20, max: 20 }
+colour: sun
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "No story, just cards and nerve"
+  ko: "스토리 없이 카드와 배짱으로"
+theme:
+  en: "There's no story here. It's you, a deck of cards, and how lucky you feel."
+  ko: "스토리는 없어요. 카드 한 벌과 여러분의 배짱만 있으면 돼요."
+description:
+  en: "Keep flipping cards, but stop before you get a pair."
+  ko: "카드를 계속 뒤집되, 같은 숫자가 나오기 전에 멈추세요."
+whatYouDo:
+  en: "Take another card or stop and keep your points. Get the same number twice and you score nothing that round."
+  ko: "카드를 한 장 더 받거나, 멈추고 점수를 챙겨요. 같은 숫자가 또 나오면 그 라운드는 0점이에요."
+pickItIf:
+  en: "You want to be playing in two minutes and shouting in five."
+  ko: "2분 만에 시작해서 5분 만에 소리 지르고 싶은 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=PZcjfZJwx4w"
+  ko: "https://www.youtube.com/watch?v=H9ghNlYbI-w"

@@ -1,0 +1,49 @@
+import { z, type ZodType } from 'astro/zod';
+import { COLOUR_NAMES } from './colours';
+import type { PickGame } from './pick';
+
+const line = z.string().trim().min(1, 'is empty');
+const bothLanguages = z.strictObject({ en: line, ko: line });
+const youtube = z
+  .string()
+  .regex(/^https:\/\/(www\.youtube\.com\/watch\?v=|youtu\.be\/)[\w-]{11}/, 'must be a YouTube link starting with https://');
+/** A field left blank in the YAML arrives as null. */
+const optional = <T extends ZodType>(type: T) => type.nullish();
+
+/** The shape of one game file. `photo` differs between the site build and tests. */
+export const gameSchema = <T extends ZodType>(photo: T) =>
+  z.strictObject({
+    title: line,
+    titleKo: optional(line),
+    level: z.literal([1, 2, 3, 4]),
+    bggId: optional(z.number().int().positive()),
+    bggWeight: optional(z.number().min(1).max(5)),
+    players: z.array(z.number().int().positive()).min(1, 'needs at least one player count'),
+    andUp: z.boolean().default(false),
+    minutes: z
+      .strictObject({ min: z.number().int().positive(), max: z.number().int().positive() })
+      .refine(m => m.min <= m.max, 'min must not be larger than max'),
+    colour: z.enum(COLOUR_NAMES),
+    askHost: z.boolean().default(false),
+    photo: optional(photo),
+    location: optional(bothLanguages),
+    themeShort: bothLanguages,
+    theme: bothLanguages,
+    description: bothLanguages,
+    whatYouDo: bothLanguages,
+    pickItIf: bothLanguages,
+    video: z.strictObject({ en: youtube, ko: optional(youtube) }),
+  });
+
+export type Game = z.output<ReturnType<typeof gameSchema<ZodType>>>;
+
+export function toPickGame(id: string, game: Pick<Game, 'level' | 'players' | 'andUp' | 'minutes' | 'askHost'>): PickGame {
+  return {
+    id,
+    level: game.level,
+    players: game.players,
+    andUp: game.andUp,
+    maxMinutes: game.minutes.max,
+    askHost: game.askHost,
+  };
+}
