@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.superpowers/
+.env
+test-results/
+playwright-report/
+.DS_Store
+qr/
