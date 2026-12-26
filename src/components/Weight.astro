@@ -4,11 +4,16 @@ import T from './T.astro';
 import type { Game } from '../lib/game-schema';
 import { LEVELS } from '../lib/levels';
 
-interface Props { game: Pick<Game, 'level'>; }
+interface Props { game: Pick<Game, 'level' | 'bggWeight'>; }
 const { game } = Astro.props;
+const score = game.bggWeight ? (Math.round(game.bggWeight * 10) / 10).toFixed(1) : null;
 ---
 <section class="weight" data-section="weight">
   <h2><T {...LEVELS[game.level]} /></h2>
+  {score && (
+    <p class="score"><T en={`Weight: ${score} out of 5`} ko={`난이도: 5점 중 ${score}`} /></p>
+    <div class="bar" data-weight-bar aria-hidden="true"><div style={`width: ${Number(score) * 20}%`} /></div>
+  )}
   <p>
     <T
       en="Weight is how much thinking a game asks for. Uno sits near 1."
@@ -20,4 +25,7 @@ const { game } = Astro.props;
 <style>
   .weight { padding: 14px 16px; border-radius: 8px; background: var(--mist); }
   p { margin-top: 4px; }
+  .score { font-weight: 700; }
+  .bar { height: 10px; margin: 6px 0 8px; border-radius: 5px; background: #fff; overflow: hidden; }
+  .bar div { height: 100%; background: var(--ink); }
 </style>

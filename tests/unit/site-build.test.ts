@@ -31,3 +31,29 @@ test('a huge sideways phone photo comes out upright, small and without hidden de
   const published = readdirSync(join(dir, 'dist'), { recursive: true }).map(String).filter(f => /box/.test(f));
   expect(published).toHaveLength(1);
 }, 60_000);
+
+function buildWithWeight(weight: string) {
+  clean();
+  mkdirSync(dir, { recursive: true });
+  const game = readFileSync('src/content/games/flip-7.yaml', 'utf8').replace(/^bggWeight:.*$/m, `bggWeight: ${weight}`);
+  writeFileSync(join(dir, 'flip-7.yaml'), game);
+  execFileSync('npx', ['astro', 'build', '--outDir', join(dir, 'dist')], {
+    env: { ...process.env, GAMES_DIR: `./${dir}` }, stdio: 'pipe',
+  });
+  return readFileSync(join(dir, 'dist/games/flip-7/index.html'), 'utf8');
+}
+
+test('a game with a weight shows the score, a bar and the BGG credit', () => {
+  const html = buildWithWeight('1.85');
+  expect(html).toContain('Weight: 1.9 out of 5');
+  expect(html).toContain('난이도: 5점 중 1.9');
+  expect(html).toContain('data-weight-bar');
+  expect(html).toContain('href="https://boardgamegeek.com"');
+}, 60_000);
+
+test('without any weights there is no score and no credit', () => {
+  const html = buildWithWeight('');
+  expect(html).not.toContain('out of 5');
+  expect(html).not.toContain('data-weight-bar');
+  expect(html).not.toContain('boardgamegeek.com');
+}, 60_000);

@@ -80,6 +80,15 @@ Needs Node 22.23.4 or newer.
 | `npm test` | Checks the picking rules |
 | `npm run build && npm run e2e` | Tests the whole site in phone-sized browsers (first run `npx playwright install chromium webkit`) |
 | `npm run qr -- https://yourname.github.io/boardgames/` | Makes a printable QR code in the `qr` folder |
+| `npm run bgg` | Fills in weights from BoardGameGeek; see below |
+
+## Fill in BoardGameGeek weights
+
+1. Give each game its `bggId`.
+2. Run `read -s BGG_TOKEN && export BGG_TOKEN`, paste your token, and press Enter. It won't show on screen. Never save the token in a file here.
+3. Run `npm run bgg`.
+
+It changes only `bggWeight`. If BoardGameGeek has different player counts or times, it lists them for you to decide. Check that the name it prints is the edition you own.
 
 ## Move to another host
 

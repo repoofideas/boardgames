@@ -8,6 +8,8 @@ import '@fontsource/noto-sans-kr/500.css';
 import '@fontsource/noto-sans-kr/700.css';
 import '@fontsource/noto-sans-kr/900.css';
 import '../styles/global.css';
+import T from '../components/T.astro';
+import { allGames } from '../lib/games';
 
 interface Props {
   title: { en: string; ko: string };
@@ -15,6 +17,7 @@ interface Props {
   blue?: boolean;
 }
 const { title, blue = false } = Astro.props;
+const usesBgg = (await allGames()).some(g => g.data.bggWeight);
 ---
 <!doctype html>
 <html lang="en">
@@ -50,6 +53,11 @@ const { title, blue = false } = Astro.props;
         <button type="button" data-set-lang="ko" lang="ko" aria-pressed="false">한국어</button>
       </nav>
       <main><slot /></main>
+      {usesBgg && (
+        <footer class="credit">
+          <a href="https://boardgamegeek.com"><T en="Weights from BoardGameGeek" ko="난이도 점수 출처: BoardGameGeek" /></a>
+        </footer>
+      )}
     </div>
     <script is:inline>
       window.setLang(document.documentElement.lang);
