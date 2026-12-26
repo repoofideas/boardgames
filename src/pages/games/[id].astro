@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import T from '../../components/T.astro';
+import Weight from '../../components/Weight.astro';
+import Page from '../../layouts/Page.astro';
+import { COLOURS } from '../../lib/colours';
+import { minutesText, playersText } from '../../lib/format';
+import { allGames } from '../../lib/games';
+import { href } from '../../lib/href';
+import { ASK_HOST } from '../../lib/levels';
+
+export async function getStaticPaths() {
+  return (await allGames()).map(({ id, data }) => ({ params: { id }, props: { game: data } }));
+}
+const { game } = Astro.props;
+const { background, text } = COLOURS[game.colour];
+---
+<Page title={{ en: game.title, ko: game.titleKo ? `${game.title} ${game.titleKo}` : game.title }}>
+  <div class="photo" data-section="photo" style={`background:${background};color:${text}`}>
+    {game.photo
+      ? <Image src={game.photo} alt="" width={960} loading="eager" />
+      : <span aria-hidden="true">{game.title}</span>}
+  </div>
+
+  <div data-section="title">
+    <h1>{game.title}</h1>
+    {game.titleKo && <p class="title-ko" data-t lang="ko">{game.titleKo}</p>}
+    {game.askHost && (
+      <p class="ask">
+        <strong><T {...ASK_HOST} /></strong>
+        <T en="Playing this changes the game permanently." ko="한 번 플레이하면 게임이 영구적으로 바뀌어요." />
+      </p>
+    )}
+  </div>
+  <p data-section="description"><T {...game.description} /></p>
+
+  <section data-section="theme">
+    <h2><T en="Theme" ko="테마" /></h2>
+    <p><T {...game.theme} /></p>
+  </section>
+
+  <dl class="facts" data-section="facts">
+    <div><dt><T en="Players" ko="인원" /></dt><dd><T en={playersText(game, 'en')} ko={playersText(game, 'ko')} /></dd></div>
+    <div><dt><T en="Time" ko="플레이 시간" /></dt><dd><T en={minutesText(game, 'en')} ko={minutesText(game, 'ko')} /></dd></div>
+  </dl>
+
+  <Weight game={game} />
+
+  <section data-section="what-you-do">
+    <h2><T en="What you do" ko="이렇게 해요" /></h2>
+    <p><T {...game.whatYouDo} /></p>
+  </section>
+  <section data-section="pick-it-if">
+    <h2><T en="Pick it if" ko="이런 분께 추천해요" /></h2>
+    <p><T {...game.pickItIf} /></p>
+  </section>
+  {game.location && (
+    <section data-section="location">
+      <h2><T en="Where it is" ko="어디에 있나요" /></h2>
+      <p><T {...game.location} /></p>
+    </section>
+  )}
+
+  <div class="video" data-section="video">
+    <a class="button" data-t lang="en" href={game.video.en} target="_blank" rel="noopener">Watch how to play</a>
+    <a class="button" data-t lang="ko" href={game.video.ko ?? game.video.en} target="_blank" rel="noopener">
+      {game.video.ko ? '하는 법 영상 보기' : '하는 법 보기 (영어 영상)'}
+    </a>
+  </div>
+  <p class="links"><a href={href('/games/')}><T en="Browse all games" ko="게임 모두 보기" /></a></p>
+</Page>
+
+<style>
+  .photo { display: grid; place-items: center; min-height: 190px; margin: 0 -18px 18px; padding: 0; overflow: hidden; font-size: 34px; font-weight: 900; text-align: center; line-height: 1.1; }
+  .photo span { padding: 24px; }
+  .photo :global(img) { display: block; width: 100%; height: auto; max-height: 60dvh; object-fit: contain; }
+  .title-ko { font-size: 20px; font-weight: 700; }
+  .ask { margin-top: 10px; padding: 12px 14px; border-radius: 8px; background: var(--sun); }
+  .ask strong { display: block; }
+  :global([data-section] + [data-section]) { margin-top: 18px; }
+  [data-section='title'] + [data-section='description'][data-section] { margin-top: 6px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  dt { font-size: 16px; }
+  dd { font-size: 21px; font-weight: 900; line-height: 1.2; }
+</style>

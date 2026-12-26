@@ -1,0 +1,64 @@
+---
+import '@fontsource/gabarito/latin-400.css';
+import '@fontsource/gabarito/latin-500.css';
+import '@fontsource/gabarito/latin-700.css';
+import '@fontsource/gabarito/latin-900.css';
+import '@fontsource/noto-sans-kr/400.css';
+import '@fontsource/noto-sans-kr/500.css';
+import '@fontsource/noto-sans-kr/700.css';
+import '@fontsource/noto-sans-kr/900.css';
+import '../styles/global.css';
+
+interface Props {
+  title: { en: string; ko: string };
+  /** Blue page, used for the questions. */
+  blue?: boolean;
+}
+const { title, blue = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content={blue ? '#2b46c8' : '#ffffff'} />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>" />
+    <title data-en={title.en} data-ko={title.ko}>{title.en}</title>
+    <script is:inline>
+      // Runs before anything is drawn, so guests never see the wrong language flash by.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('lang'); } catch (e) {}
+        window.setLang = function (lang) {
+          document.documentElement.lang = lang;
+          var title = document.querySelector('title');
+          document.title = title.dataset[lang];
+          document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
+          });
+        };
+        var phone = (navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+        window.setLang(saved === 'ko' || saved === 'en' ? saved : phone);
+      })();
+    </script>
+  </head>
+  <body class:list={{ blue }}>
+    <div class="screen">
+      <nav class="lang" aria-label="Language / 언어">
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-set-lang="ko" lang="ko" aria-pressed="false">한국어</button>
+      </nav>
+      <main><slot /></main>
+    </div>
+    <script is:inline>
+      window.setLang(document.documentElement.lang);
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          window.setLang(b.dataset.setLang);
+          try { localStorage.setItem('lang', b.dataset.setLang); } catch (e) {}
+        });
+      });
+    </script>
+  </body>
+</html>

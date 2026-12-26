@@ -1,0 +1,23 @@
+---
+/** Explains how heavy a game is. Without a BoardGameGeek score, it uses words alone. */
+import T from './T.astro';
+import type { Game } from '../lib/game-schema';
+import { LEVELS } from '../lib/levels';
+
+interface Props { game: Pick<Game, 'level'>; }
+const { game } = Astro.props;
+---
+<section class="weight" data-section="weight">
+  <h2><T {...LEVELS[game.level]} /></h2>
+  <p>
+    <T
+      en="Weight is how much thinking a game asks for. Uno sits near 1."
+      ko="난이도는 머리를 얼마나 써야 하는지 나타내는 점수예요. 우노가 1점 정도예요."
+    />
+  </p>
+</section>
+
+<style>
+  .weight { padding: 14px 16px; border-radius: 8px; background: var(--mist); }
+  p { margin-top: 4px; }
+</style>

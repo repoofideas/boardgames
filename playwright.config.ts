@@ -7,7 +7,7 @@ export default defineConfig({
   fullyParallel: true,
   reporter: 'list',
   use: { baseURL: url, trace: 'retain-on-failure' },
-  webServer: { command: 'npx astro preview --port 4329', url, reuseExistingServer: false },
+  webServer: { command: 'npx astro preview --port 4329 --ignore-lock', url, reuseExistingServer: false },
   projects: [
     { name: 'android', use: { ...devices['Pixel 7'] } },
     { name: 'iphone', use: { ...devices['iPhone 14'] } },

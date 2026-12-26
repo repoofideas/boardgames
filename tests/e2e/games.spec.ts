@@ -1,0 +1,80 @@
+import { readdirSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import { expectAccessible } from './helpers';
+
+const ids = readdirSync('src/content/games').filter(f => /^[^_].*\.yaml$/.test(f)).map(f => f.replace('.yaml', ''));
+
+test('browse all lists every game, easiest first', async ({ page }) => {
+  await page.goto('games/');
+  const spines = page.locator('.spine');
+  await expect(spines).toHaveCount(ids.length);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(String(ids.length));
+  const levels = await spines.evaluateAll(els => els.map(e => Number((e as HTMLElement).dataset.level)));
+  expect(levels).toEqual([...levels].sort());
+});
+
+test('heavier games are thicker boxes', async ({ page }) => {
+  await page.goto('games/');
+  const height = async (id: string) => (await page.locator(`[data-game=${id}]`).boundingBox())!.height;
+  expect(await height('cascadia')).toBeGreaterThan(await height('flip-7'));
+  expect(await height('wyrmspan')).toBeGreaterThan(await height('cascadia'));
+});
+
+test('a game page has its sections in order', async ({ page }) => {
+  await page.goto('games/cascadia/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Cascadia/);
+  const order = await page.locator('[data-section]').evaluateAll(els => els.map(e => (e as HTMLElement).dataset.section));
+  expect(order).toEqual(['photo', 'title', 'description', 'theme', 'facts', 'weight', 'what-you-do', 'pick-it-if', 'video']);
+  await expect(page.locator('[data-section=facts]')).toContainText('1 to 6 players');
+  await expect(page.locator('[data-section=facts]')).toContainText('30 to 45 min');
+});
+
+test('no weight score means no number and no bar', async ({ page }) => {
+  await page.goto('games/cascadia/');
+  const weight = page.locator('[data-section=weight]');
+  await expect(weight).toContainText('A small step up');
+  await expect(weight).toContainText('Uno sits near 1.');
+  await expect(weight).not.toContainText('out of 5');
+  await expect(weight.locator('.bar')).toHaveCount(0);
+});
+
+test.describe('in Korean', () => {
+  test.use({ locale: 'ko-KR' });
+  test('uses the Korean video when there is one', async ({ page }) => {
+    await page.goto('games/cascadia/');
+    const link = page.locator('[data-section=video] a:visible');
+    await expect(link).toHaveAttribute('href', /lltBkclCDmM/);
+    await expect(link).not.toContainText('영어');
+  });
+  test('labels the English video when there is no Korean one', async ({ page }) => {
+    await page.goto('games/wyrmspan/');
+    const link = page.locator('[data-section=video] a:visible');
+    await expect(link).toHaveAttribute('href', /sQSkGQV_Pxg/);
+    await expect(link).toContainText('영어 영상');
+  });
+  test('shows the Korean title beside the English one', async ({ page }) => {
+    await page.goto('games/cascadia/');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Cascadia');
+    await expect(page.getByText('캐스캐디아', { exact: true })).toBeVisible();
+  });
+});
+
+test('Pandemic Legacy says to ask the host first', async ({ page }) => {
+  await page.goto('games/pandemic-legacy-season-1/');
+  await expect(page.getByText('Ask the host first')).toBeVisible();
+  await page.goto('games/');
+  await expect(page.locator('[data-game=pandemic-legacy-season-1]')).toContainText('Ask the host first');
+});
+
+for (const path of ['', 'games/', 'games/cascadia/', 'games/flip-7/', 'games/pandemic-legacy-season-1/', 'games/wyrmspan/']) {
+  test(`/${path} is private, self-contained, fits the screen and is accessible`, async ({ page }) => {
+    const outside: string[] = [];
+    page.on('request', r => { if (!r.url().startsWith('http://localhost:4329/boardgames/') && !r.url().startsWith('data:')) outside.push(r.url()); });
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    expect(outside).toEqual([]);
+    await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await expectAccessible(page);
+  });
+}

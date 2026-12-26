@@ -1,0 +1,39 @@
+---
+/** A game drawn as a box lying on the shelf. Heavier games are thicker. */
+import T from './T.astro';
+import { COLOURS } from '../lib/colours';
+import { minutesText, playersText } from '../lib/format';
+import type { Game } from '../lib/game-schema';
+import { href } from '../lib/href';
+import { ASK_HOST, LEVELS } from '../lib/levels';
+
+interface Props { id: string; game: Omit<Game, 'photo'>; }
+const { id, game } = Astro.props;
+const { background, text } = COLOURS[game.colour];
+const label = game.askHost ? ASK_HOST : game.level === 4 ? LEVELS[4] : null;
+---
+<a class="spine" href={href(`/games/${id}/`)} data-game={id} data-level={game.level} style={`background:${background};color:${text}`}>
+  <strong class="name">{game.title}</strong>
+  <span class="theme"><T {...game.themeShort} /></span>
+  <span><T {...game.description} /></span>
+  {label && <span class="label"><T {...label} /></span>}
+  <span class="facts">
+    <span><T en={playersText(game, 'en')} ko={playersText(game, 'ko')} /></span>
+    <span><T en={minutesText(game, 'en')} ko={minutesText(game, 'ko')} /></span>
+  </span>
+</a>
+
+<style>
+  .spine { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 12px 16px; border-radius: 6px; text-decoration: none; font-size: 16px; line-height: 1.35; }
+  .spine[data-level='1'] { min-height: 104px; }
+  .spine[data-level='2'] { min-height: 148px; }
+  .spine[data-level='3'] { min-height: 184px; }
+  .spine[data-level='4'] { min-height: 216px; }
+  /* Boxes in a real stack never line up perfectly. */
+  :global(li:nth-child(3n + 1)) > .spine { margin-right: 7%; }
+  :global(li:nth-child(3n + 2)) > .spine { margin-left: 4%; }
+  .name { font-size: 23px; font-weight: 900; line-height: 1.15; }
+  .theme { font-weight: 700; }
+  .label { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin-top: 4px; font-weight: 700; }
+</style>

@@ -1,0 +1,6 @@
+---
+/** Shows one piece of text in the guest's language. Both are in the page; CSS hides one. */
+interface Props { en: string; ko: string; }
+const { en, ko } = Astro.props;
+---
+<span data-t lang="en">{en}</span><span data-t lang="ko">{ko}</span>
