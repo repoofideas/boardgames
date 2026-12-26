@@ -1,0 +1,31 @@
+title: "Hot Streak"
+titleKo: "핫스트릭"
+level: 1
+bggId:
+bggWeight:
+players: [2, 3, 4, 5, 6, 7, 8, 9]
+andUp: false
+minutes: { min: 20, max: 20 }
+colour: tomato
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Mascots racing at a ball game"
+  ko: "경기장 마스코트들의 달리기"
+theme:
+  en: "It’s half-time, and four people in big mascot costumes are about to race. They aren’t very good at it."
+  ko: "경기 중간 휴식 시간, 커다란 인형 탈을 쓴 마스코트 넷이 달리기를 해요. 다들 잘 달리지는 못해요."
+description:
+  en: "Bet on wobbly mascots, then cheer as they run and fall over."
+  ko: "비틀거리는 마스코트에 돈을 걸고 목청껏 응원하세요."
+whatYouDo:
+  en: "Choose your bets, and slip a card into the race to help your favourite. Then watch the race and shout."
+  ko: "돈을 걸 마스코트를 고르고, 경주에 카드를 몰래 넣어 도와줘요. 그다음엔 지켜보며 소리 지르면 돼요."
+pickItIf:
+  en: "You want something loud and silly that nobody has to be good at."
+  ko: "잘할 필요 없이 시끌벅적하게 놀고 싶은 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=-Ly58BLl6yA"
+  ko: "https://www.youtube.com/watch?v=_Hc3t8RxhE4"

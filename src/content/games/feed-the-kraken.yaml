@@ -1,0 +1,31 @@
+title: "Feed the Kraken"
+titleKo: "피드 더 크라켄"
+level: 2
+bggId: 271601
+bggWeight:
+players: [5, 6, 7, 8, 9, 10, 11]
+andUp: false
+minutes: { min: 45, max: 90 }
+colour: plum
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Traitors aboard a ship"
+  ko: "배 안에 숨은 배신자들"
+theme:
+  en: "Sailors, pirates and a sea-monster cult share one ship. Each group wants to steer it somewhere different."
+  ko: "선원, 해적, 바다 괴물을 섬기는 무리가 한 배에 탔어요. 저마다 가고 싶은 곳이 달라요."
+description:
+  en: "Everyone has a secret side, and nobody can agree where to sail."
+  ko: "모두 비밀 편이 있고, 배를 어디로 몰지 아무도 믿을 수 없어요."
+whatYouDo:
+  en: "The captain picks a crew to steer the ship. Watch where it goes, argue about who to trust, and hide which side you’re on."
+  ko: "선장이 배를 몰 사람들을 골라요. 배가 가는 방향을 보며 누구를 믿을지 다투고, 내 편은 숨겨요."
+pickItIf:
+  en: "You have a big group that enjoys bluffing and accusing friends."
+  ko: "사람이 많고, 마피아 게임처럼 속이고 의심하는 걸 즐기는 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=-GWhoScoDI4"
+  ko:

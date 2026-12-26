@@ -1,0 +1,31 @@
+title: "Horrified"
+titleKo: "호러파이드"
+level: 2
+bggId: 282524
+bggWeight:
+players: [1, 2, 3, 4, 5]
+andUp: false
+minutes: { min: 60, max: 60 }
+colour: tomato
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Classic movie monsters attack"
+  ko: "고전 영화 속 괴물들의 습격"
+theme:
+  en: "Dracula, Frankenstein’s monster and other old movie monsters have come to a small village."
+  ko: "드라큘라, 프랑켄슈타인의 괴물 같은 옛날 영화 속 괴물들이 작은 마을에 나타났어요."
+description:
+  en: "Work together to save the village from famous monsters."
+  ko: "힘을 합쳐 유명한 괴물들로부터 마을을 구하세요."
+whatYouDo:
+  en: "Move around the village, pick up useful items, and walk frightened villagers to safety. Each monster is beaten in its own way."
+  ko: "마을을 돌며 쓸모 있는 물건을 모으고, 겁먹은 주민들을 안전한 곳으로 데려가요. 괴물마다 물리치는 방법이 달라요."
+pickItIf:
+  en: "You want everyone on the same side, and you like old horror films."
+  ko: "모두 한편이 되고 싶고, 옛날 공포 영화를 좋아하는 분들께 추천해요."
+video:
+  en: "https://www.youtube.com/watch?v=Pjp9ve90Q4s"
+  ko: "https://www.youtube.com/watch?v=cpfGk_c7z5I"

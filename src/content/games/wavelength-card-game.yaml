@@ -1,0 +1,31 @@
+title: "Wavelength card game"
+titleKo:
+level: 1
+bggId:
+bggWeight:
+players: [4, 5, 6, 7, 8, 9, 10, 11, 12]
+andUp: false
+minutes: { min: 30, max: 30 }
+colour: plum
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Reading each other’s minds"
+  ko: "서로의 마음 읽기"
+theme:
+  en: "No story, just the question of how alike you think."
+  ko: "스토리는 없어요. 서로 얼마나 비슷하게 생각하는지 알아보는 게임이에요."
+description:
+  en: "Give a clue, and see if your friends land on the same number."
+  ko: "힌트를 하나 주고, 친구들이 같은 숫자를 떠올리는지 보세요."
+whatYouDo:
+  en: "One person sees a secret number and gives a clue for how high or low it is. Everyone else talks it over and guesses."
+  ko: "한 사람이 비밀 숫자를 보고 얼마나 높은지 낮은지 힌트를 줘요. 나머지는 함께 이야기하며 맞혀요."
+pickItIf:
+  en: "You’d rather talk and laugh than learn rules."
+  ko: "규칙을 배우기보다 웃고 떠들고 싶은 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=GSt5_uhKd8c"
+  ko:

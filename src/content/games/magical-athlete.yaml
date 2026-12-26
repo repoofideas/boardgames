@@ -1,0 +1,31 @@
+title: "Magical Athlete"
+titleKo: "야단법석 달리기"
+level: 1
+bggId:
+bggWeight:
+players: [2, 3, 4, 5, 6]
+andUp: false
+minutes: { min: 30, max: 30 }
+colour: pink
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "A racetrack full of oddballs"
+  ko: "괴짜들이 모인 달리기 대회"
+theme:
+  en: "Strange characters line up for a foot race, and each has a magical power that isn’t quite fair."
+  ko: "이상한 캐릭터들이 달리기 시합에 나왔어요. 저마다 조금씩 얄미운 마법 능력이 있어요."
+description:
+  en: "A silly race where every runner breaks the rules."
+  ko: "선수마다 규칙을 깨는 능력이 있는 엉뚱한 달리기예요."
+whatYouDo:
+  en: "Pick a team of runners, then send one into each race. Roll the die, move, and see whose power causes trouble."
+  ko: "선수들을 골라 팀을 만들고 경주마다 한 명씩 내보내요. 주사위를 굴려 달리면서 능력으로 소동을 일으켜요."
+pickItIf:
+  en: "You enjoy luck, chaos and laughing at bad results."
+  ko: "운에 맡기고, 엉망이 되어도 웃을 수 있는 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=OXmNWrHc8xw"
+  ko: "https://www.youtube.com/watch?v=yFpRqW8xDrE"

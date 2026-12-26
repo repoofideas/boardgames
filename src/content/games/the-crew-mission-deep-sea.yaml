@@ -1,0 +1,31 @@
+title: "The Crew: Mission Deep Sea"
+titleKo: "딥 씨 크루"
+level: 2
+bggId:
+bggWeight:
+players: [2, 3, 4, 5]
+andUp: false
+minutes: { min: 20, max: 20 }
+colour: blue
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Divers looking for a lost continent"
+  ko: "사라진 대륙을 찾는 잠수부들"
+theme:
+  en: "You’re a team of divers searching the ocean floor for the lost continent of Mu."
+  ko: "여러분은 바닷속에서 사라진 대륙 ‘무’를 찾는 잠수부 팀이에요."
+description:
+  en: "A card game you win as a team, with almost no talking allowed."
+  ko: "거의 말하지 않고 한 팀으로 이겨야 하는 카드 게임이에요."
+whatYouDo:
+  en: "Each round everyone plays one card, and the highest takes them all. Make sure the right person takes the right cards."
+  ko: "매번 한 장씩 내고 가장 높은 카드를 낸 사람이 모두 가져가요. 알맞은 사람이 알맞은 카드를 가져가게 도와주세요."
+pickItIf:
+  en: "You’ve played Hearts or Spades, or you like working together under pressure."
+  ko: "카드놀이에 익숙하거나, 긴장 속에서 손발 맞추는 걸 좋아하는 분들께 추천해요."
+video:
+  en: "https://www.youtube.com/watch?v=YzPYTr4jx_A"
+  ko: "https://www.youtube.com/watch?v=lcXqJ_ggFIY"

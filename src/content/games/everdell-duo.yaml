@@ -1,0 +1,31 @@
+title: "Everdell Duo"
+titleKo: "에버델 듀오"
+level: 2
+bggId:
+bggWeight:
+players: [1, 2]
+andUp: false
+minutes: { min: 30, max: 45 }
+colour: sun
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Woodland animals building a town"
+  ko: "숲속 동물들의 마을 만들기"
+theme:
+  en: "Deep in the forest, small animals are building a town before the year is over."
+  ko: "깊은 숲속에서 작은 동물들이 한 해가 가기 전에 마을을 짓고 있어요."
+description:
+  en: "Build a storybook town, against each other or together."
+  ko: "동화 같은 마을을 만들어요. 겨뤄도 좋고 함께해도 좋아요."
+whatYouDo:
+  en: "Send a helper to collect berries, wood and other supplies, or spend them to add an animal or building to your town."
+  ko: "일꾼을 보내 열매와 나무 같은 재료를 모으거나, 재료를 써서 마을에 동물이나 건물을 더해요."
+pickItIf:
+  en: "There are two of you, and you like lovely artwork and gentle planning."
+  ko: "둘이서 예쁜 그림을 보며 차분히 계획 세우는 걸 좋아하는 분들께 추천해요."
+video:
+  en: "https://www.youtube.com/watch?v=OhLCVcopiOs"
+  ko: "https://www.youtube.com/watch?v=H4mXTG4ib-Q"

@@ -1,0 +1,31 @@
+title: "Railroad Ink Challenge"
+titleKo:
+level: 1
+bggId:
+bggWeight:
+players: [1, 2, 3, 4]
+andUp: false
+minutes: { min: 15, max: 30 }
+colour: green
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Drawing roads and railways"
+  ko: "도로와 철길 그리기"
+theme:
+  en: "You’re planning a transport network, and the dice decide what you can build today."
+  ko: "여러분은 교통망을 설계하는 사람이에요. 오늘 무엇을 지을지는 주사위가 정해줘요."
+description:
+  en: "Roll the dice, then draw roads and railways on your own board."
+  ko: "주사위를 굴리고, 내 판에 도로와 철길을 그려요."
+whatYouDo:
+  en: "Everyone draws the same dice results at the same time, trying to connect as many exits as they can."
+  ko: "모두가 똑같은 주사위 결과를 동시에 그리면서 출구를 최대한 많이 이어요."
+pickItIf:
+  en: "You like doodling and quiet puzzles, with no waiting for turns."
+  ko: "끄적끄적 그리기와 조용한 퍼즐을 좋아하고, 기다리는 건 싫은 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=HBUIStNLPMg"
+  ko: "https://www.youtube.com/watch?v=PudcobiqXp8"

@@ -1,0 +1,31 @@
+title: "Yahtzee"
+titleKo: "야찌"
+level: 1
+bggId:
+bggWeight:
+players: [2]
+andUp: true
+minutes: { min: 30, max: 30 }
+colour: blue
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "No story, just five dice"
+  ko: "스토리 없이 주사위 다섯 개"
+theme:
+  en: "There’s no story. It’s the dice classic your grandparents may have played."
+  ko: "스토리는 없어요. 오랫동안 사랑받아 온 주사위 게임이에요."
+description:
+  en: "Roll five dice and chase the best combinations."
+  ko: "주사위 다섯 개를 굴려 가장 좋은 조합을 노려요."
+whatYouDo:
+  en: "Roll up to three times, keeping the dice you like. Then choose one line on your score sheet to fill in."
+  ko: "마음에 드는 주사위는 남기면서 세 번까지 굴려요. 그다음 점수표에서 한 칸을 골라 채워요."
+pickItIf:
+  en: "You want an old favourite that everyone can pick up straight away."
+  ko: "누구나 바로 할 수 있는 익숙한 게임이 좋은 분들께 추천해요."
+video:
+  en: "https://www.youtube.com/watch?v=AHDgpuEzopc"
+  ko: "https://www.youtube.com/watch?v=UVoeq6wzZGk"

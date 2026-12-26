@@ -1,0 +1,31 @@
+title: "Magical Athlete: Second Wind"
+titleKo:
+level: 1
+bggId:
+bggWeight:
+players: [2, 3, 4, 5, 6]
+andUp: false
+minutes: { min: 60, max: 60 }
+colour: blue
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "New oddballs, stranger races"
+  ko: "새로운 괴짜들, 더 이상한 경주"
+theme:
+  en: "The magical foot race is back with a new crowd of runners and surprise twists on the track."
+  ko: "마법 달리기 대회가 새로운 선수들과 깜짝 이벤트로 돌아왔어요."
+description:
+  en: "More Magical Athlete, with new runners and surprise twists."
+  ko: "새 선수와 깜짝 이벤트가 더해진 야단법석 달리기예요."
+whatYouDo:
+  en: "It plays like Magical Athlete: pick runners, roll the die, move. Twist cards change the races."
+  ko: "야단법석 달리기처럼 선수를 고르고 주사위를 굴려 달려요. 이벤트 카드가 경주를 바꿔놓아요."
+pickItIf:
+  en: "You liked Magical Athlete and want a longer round of it."
+  ko: "야단법석 달리기가 재미있어서 더 길게 즐기고 싶은 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=8B5Cl2tCuU0"
+  ko: "https://www.youtube.com/watch?v=yFpRqW8xDrE"

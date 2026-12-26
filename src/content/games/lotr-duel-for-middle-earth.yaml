@@ -1,0 +1,31 @@
+title: "The Lord of the Rings: Duel for Middle-earth"
+titleKo: "반지의 제왕: 가운데땅에서의 대결"
+level: 2
+bggId:
+bggWeight:
+players: [2]
+andUp: false
+minutes: { min: 30, max: 45 }
+colour: green
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "The Fellowship against Sauron"
+  ko: "반지 원정대와 사우론의 대결"
+theme:
+  en: "One of you leads the Fellowship to destroy the Ring. The other is Sauron, hunting them down."
+  ko: "한 명은 반지를 없애려는 원정대, 다른 한 명은 그들을 쫓는 사우론이 돼요."
+description:
+  en: "A two-player battle for Middle-earth, with three ways to win."
+  ko: "가운데땅을 두고 둘이서 겨루는 게임이에요. 이기는 방법이 세 가지예요."
+whatYouDo:
+  en: "Take a card from the display to gain skills, move armies, find allies or push the Ring’s journey along."
+  ko: "펼쳐진 카드 중 한 장을 가져와 기술을 얻거나, 군대를 움직이거나, 동맹을 만들거나, 반지의 여정을 진행해요."
+pickItIf:
+  en: "There are two of you, and at least one loves the films."
+  ko: "둘이서 할 게임을 찾고, 반지의 제왕을 좋아하는 분들께 추천해요."
+video:
+  en: "https://www.youtube.com/watch?v=il4GIgBSc28"
+  ko: "https://www.youtube.com/watch?v=pX4GR6qnGiE"

@@ -1,0 +1,31 @@
+title: "Slay the Spire: The Board Game"
+titleKo: "슬레이 더 스파이어: 보드게임"
+level: 3
+bggId: 338960
+bggWeight:
+players: [1, 2, 3, 4]
+andUp: false
+minutes: { min: 60, max: 150 }
+colour: green
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Climbing a tower of monsters"
+  ko: "괴물이 가득한 탑 오르기"
+theme:
+  en: "A strange tower is full of monsters, and you’re climbing it together, floor by floor. It’s based on the video game."
+  ko: "괴물로 가득한 이상한 탑을 함께 한 층씩 올라가요. 비디오 게임이 원작이에요."
+description:
+  en: "Fight up the tower together, with cards that get better as you go."
+  ko: "점점 강해지는 카드로 함께 싸우며 탑을 올라가요."
+whatYouDo:
+  en: "Play cards to attack and defend as a team. After each fight, choose a new card for the next one."
+  ko: "카드를 내서 한 팀으로 공격하고 막아요. 싸움이 끝날 때마다 새 카드를 골라 다음 싸움을 준비해요."
+pickItIf:
+  en: "You like video games, or want a long adventure on the same side. You can stop after any chapter."
+  ko: "비디오 게임을 좋아하거나, 한편이 되어 긴 모험을 하고 싶은 분들께 좋아요. 한 막이 끝날 때마다 멈출 수 있어요."
+video:
+  en: "https://www.youtube.com/watch?v=89e5ZydYci4"
+  ko:

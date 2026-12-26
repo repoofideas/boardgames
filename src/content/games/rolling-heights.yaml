@@ -1,0 +1,31 @@
+title: "Rolling Heights"
+titleKo:
+level: 3
+bggId: 331820
+bggWeight:
+players: [2, 3, 4]
+andUp: false
+minutes: { min: 45, max: 60 }
+colour: tomato
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Building a 1920s city"
+  ko: "1920년대 도시 짓기"
+theme:
+  en: "It’s the 1920s and the city is booming. You run a building company, and some of your workers are lazy."
+  ko: "도시가 한창 커지던 1920년대예요. 여러분은 건설 회사를 운영하는데, 일꾼 몇 명은 게을러요."
+description:
+  en: "Roll little wooden people, then build skyscrapers with the ones who stand up."
+  ko: "나무 사람 말을 굴려서, 일어선 일꾼들로 고층 빌딩을 지어요."
+whatYouDo:
+  en: "Roll your workers. The ones who land standing give you building materials. Roll again for more, but you could lose some."
+  ko: "일꾼 말을 굴려요. 서 있는 일꾼은 건축 재료를 줘요. 더 얻으려고 다시 굴릴 수 있지만 잃을 수도 있어요."
+pickItIf:
+  en: "You like pushing your luck and watching a city grow."
+  ko: "운을 시험하고 도시가 커가는 모습을 보는 걸 좋아하는 분들께 추천해요."
+video:
+  en: "https://www.youtube.com/watch?v=XFN07DE13W8"
+  ko:

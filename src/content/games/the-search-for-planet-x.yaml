@@ -1,0 +1,31 @@
+title: "The Search for Planet X"
+titleKo: "행성 X를 찾아서"
+level: 2
+bggId:
+bggWeight:
+players: [1, 2, 3, 4]
+andUp: false
+minutes: { min: 60, max: 75 }
+colour: plum
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Astronomers hunting a hidden planet"
+  ko: "숨은 행성을 찾는 천문학자들"
+theme:
+  en: "Something large is hiding at the edge of the solar system, and you want to be the astronomer who finds it."
+  ko: "태양계 끝에 커다란 무언가가 숨어 있어요. 가장 먼저 찾아내는 천문학자가 되어보세요."
+description:
+  en: "A logic puzzle in space, and a race to solve it first."
+  ko: "우주를 배경으로 한 논리 퍼즐이에요. 누가 먼저 풀까요?"
+whatYouDo:
+  en: "Search part of the sky with the free phone app, then cross off what can’t be true on your sheet."
+  ko: "무료 앱으로 하늘의 한 부분을 조사하고, 메모지에서 아닌 것을 하나씩 지워가요."
+pickItIf:
+  en: "You love sudoku or logic puzzles, and don’t mind some quiet."
+  ko: "스도쿠나 논리 퍼즐을 좋아하고, 조용히 집중하는 게 좋은 분들께 추천해요."
+video:
+  en: "https://www.youtube.com/watch?v=GbJDDJ5NCOk"
+  ko: "https://www.youtube.com/watch?v=V1EIM2xUfqM"

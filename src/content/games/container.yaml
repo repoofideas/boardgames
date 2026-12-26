@@ -1,0 +1,31 @@
+title: "Container"
+titleKo: "컨테이너"
+level: 2
+bggId:
+bggWeight:
+players: [3, 4, 5]
+andUp: false
+minutes: { min: 45, max: 90 }
+colour: blue
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Rival shipping companies"
+  ko: "경쟁하는 해운 회사들"
+theme:
+  en: "You each run a shipping company, with factories, warehouses and a very large boat."
+  ko: "각자 공장과 창고, 그리고 커다란 배를 가진 해운 회사를 운영해요."
+description:
+  en: "Buy from each other, ship the goods, and sell for a profit."
+  ko: "서로 물건을 사고팔고 배로 실어 날라 돈을 벌어요."
+whatYouDo:
+  en: "Make containers, set your own prices, buy from the others, or sail a full ship to the island and auction what’s on board."
+  ko: "컨테이너를 만들고, 직접 가격을 정하고, 다른 사람 것을 사거나, 배를 섬으로 몰고 가 경매에 부쳐요."
+pickItIf:
+  en: "You like haggling and guessing what your friends will pay."
+  ko: "흥정을 좋아하고, 친구들이 얼마까지 낼지 눈치 보는 게 재미있는 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=95RJahrA6FQ"
+  ko:

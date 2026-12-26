@@ -1,0 +1,31 @@
+title: "Clank! Catacombs"
+titleKo: "클랭크! 카타콤"
+level: 3
+bggId: 365717
+bggWeight:
+players: [2, 3, 4]
+andUp: false
+minutes: { min: 45, max: 90 }
+colour: sun
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Thieves sneaking past a dragon"
+  ko: "용 몰래 보물을 훔치는 도둑들"
+theme:
+  en: "You’re thieves creeping through old tombs full of treasure. A dragon lives there, and it has good ears."
+  ko: "여러분은 보물이 가득한 지하 무덤에 숨어든 도둑이에요. 그곳엔 귀 밝은 용이 살아요."
+description:
+  en: "Grab treasure and get out alive, without making too much noise."
+  ko: "너무 시끄럽게 하지 말고 보물을 챙겨 살아서 나오세요."
+whatYouDo:
+  en: "Play your cards to move, fight and buy better cards. New rooms appear as you explore, and every noise brings the dragon closer."
+  ko: "카드를 써서 움직이고, 싸우고, 더 좋은 카드를 사요. 탐험할수록 새로운 방이 나오고, 소리를 낼 때마다 용이 다가와요."
+pickItIf:
+  en: "You want an adventure, and can’t resist going one room deeper."
+  ko: "모험을 좋아하고, 한 칸만 더 들어가 보고 싶은 분들께 추천해요."
+video:
+  en: "https://www.youtube.com/watch?v=lCoV-fFSAvM"
+  ko: "https://www.youtube.com/watch?v=esxedyvRVU0"

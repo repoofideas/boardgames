@@ -1,0 +1,31 @@
+title: "Bomb Busters"
+titleKo: "봄버스터즈"
+level: 2
+bggId:
+bggWeight:
+players: [2, 3, 4, 5]
+andUp: false
+minutes: { min: 20, max: 40 }
+colour: tomato
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "A bomb squad on the job"
+  ko: "출동한 폭탄 해체반"
+theme:
+  en: "You’re a bomb squad, and every mission has a new tangle of wires to deal with."
+  ko: "여러분은 폭탄 해체반이에요. 임무마다 새롭게 엉킨 전선이 기다리고 있어요."
+description:
+  en: "Work as a team to cut the right wires before it all blows up."
+  ko: "힘을 합쳐 폭탄이 터지기 전에 맞는 전선을 잘라요."
+whatYouDo:
+  en: "Point at a teammate’s hidden wire and say which number you think it is. Get it right, and you both cut that wire."
+  ko: "팀원의 숨겨진 전선을 가리키며 몇 번인지 맞혀요. 맞히면 두 사람 모두 그 전선을 잘라요."
+pickItIf:
+  en: "You like solving things together, with a little tension."
+  ko: "함께 머리를 맞대고 살짝 긴장감도 즐기고 싶은 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=VcQw68Qagwo"
+  ko: "https://www.youtube.com/watch?v=4tV0ArIijuI"

@@ -1,0 +1,31 @@
+title: "Sky Team"
+titleKo: "스카이 팀"
+level: 2
+bggId:
+bggWeight:
+players: [2]
+andUp: false
+minutes: { min: 15, max: 20 }
+colour: pink
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Two pilots landing a plane"
+  ko: "비행기를 착륙시키는 두 조종사"
+theme:
+  en: "One of you is the pilot and the other the co-pilot. The runway is getting closer."
+  ko: "한 명은 기장, 한 명은 부기장이에요. 활주로가 점점 가까워지고 있어요."
+description:
+  en: "Land the plane together, without talking about your dice."
+  ko: "주사위 이야기는 하지 않고 둘이서 비행기를 착륙시켜요."
+whatYouDo:
+  en: "Roll your dice in secret, then take turns placing them on the controls to balance, slow down and clear the way."
+  ko: "주사위를 몰래 굴린 뒤 번갈아 조종석에 놓으면서 균형과 속도를 맞추고 길을 비워요."
+pickItIf:
+  en: "There are two of you, and you want something short and tense."
+  ko: "둘이서 짧고 긴장감 있는 게임을 하고 싶은 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=fl_zE3VWqBM"
+  ko: "https://www.youtube.com/watch?v=xn_mGd_2B1U"

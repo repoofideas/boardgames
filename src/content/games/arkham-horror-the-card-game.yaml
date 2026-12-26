@@ -1,0 +1,31 @@
+title: "Arkham Horror: The Card Game"
+titleKo: "아컴 호러: 카드 게임"
+level: 4
+bggId:
+bggWeight:
+players: [1, 2]
+andUp: false
+minutes: { min: 60, max: 120 }
+colour: green
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "Detectives facing old horrors"
+  ko: "오래된 공포에 맞서는 수사관들"
+theme:
+  en: "It’s the 1920s in a small American town, and something ancient and terrible is waking up."
+  ko: "1920년대 미국의 작은 마을, 오래되고 무시무시한 무언가가 깨어나고 있어요."
+description:
+  en: "Investigate a creepy mystery together, and try to stay sane."
+  ko: "함께 으스스한 사건을 조사하며 제정신을 지키세요."
+whatYouDo:
+  en: "Move between places, look for clues, and fight or hide from whatever you find. Your choices carry on into the next chapter."
+  ko: "여러 장소를 다니며 단서를 찾고, 마주친 것과 싸우거나 숨어요. 선택한 결과는 다음 이야기로 이어져요."
+pickItIf:
+  en: "You love a dark story and plenty of reading, and won’t mind losing."
+  ko: "어두운 이야기와 글 읽기를 좋아하고, 져도 괜찮은 분들께 추천해요."
+video:
+  en: "https://www.youtube.com/watch?v=-rky2dKIDfY"
+  ko: "https://www.youtube.com/watch?v=69QcYTqSeIc"

@@ -1,0 +1,31 @@
+title: "Clue"
+titleKo: "클루"
+level: 1
+bggId:
+bggWeight:
+players: [3, 4, 5, 6]
+andUp: false
+minutes: { min: 45, max: 45 }
+colour: plum
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "A murder in a mansion"
+  ko: "저택에서 벌어진 살인 사건"
+theme:
+  en: "Someone has been murdered in a grand old house, and everyone in the room is a suspect."
+  ko: "오래된 대저택에서 살인 사건이 일어났어요. 그곳에 있던 모두가 용의자예요."
+description:
+  en: "Work out who did it, where, and with what."
+  ko: "누가, 어디서, 무엇으로 했는지 알아내세요."
+whatYouDo:
+  en: "Move between rooms and suggest who did it. The others show you cards that prove you wrong, until only one answer is left."
+  ko: "방을 옮겨 다니며 범인을 추리해요. 다른 사람들이 아니라는 증거 카드를 보여주면서 답이 하나씩 좁혀져요."
+pickItIf:
+  en: "You like detective stories and taking notes nobody else can see."
+  ko: "추리 소설을 좋아하고, 몰래 메모하는 재미를 아는 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=LTUFY0URGQo"
+  ko: "https://www.youtube.com/watch?v=fov3pMQS3fQ"

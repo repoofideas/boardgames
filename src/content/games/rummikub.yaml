@@ -1,0 +1,31 @@
+title: "Rummikub"
+titleKo: "루미큐브"
+level: 1
+bggId:
+bggWeight:
+players: [2, 3, 4]
+andUp: false
+minutes: { min: 20, max: 60 }
+colour: sun
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "No story, just numbered tiles"
+  ko: "스토리 없이 숫자 타일로"
+theme:
+  en: "There’s no story, only colourful number tiles and the click they make on the table."
+  ko: "스토리는 없어요. 알록달록한 숫자 타일과 달그락거리는 소리가 매력이에요."
+description:
+  en: "Be the first to place all your tiles in runs and matching sets."
+  ko: "숫자를 이어 붙이거나 같은 숫자끼리 모아 타일을 먼저 다 내려놓으세요."
+whatYouDo:
+  en: "Put down tiles in groups of three or more, and rearrange what’s already on the table to fit more in. If you can’t, draw one."
+  ko: "타일을 세 개 이상씩 모아 내려놓고, 바닥의 타일을 다시 짜 맞춰 더 내려놓아요. 낼 것이 없으면 하나를 가져와요."
+pickItIf:
+  en: "You like card games such as rummy, or tidy little puzzles."
+  ko: "숫자 맞추기나 퍼즐을 좋아하는 분들께 좋아요."
+video:
+  en: "https://www.youtube.com/watch?v=D1jlATEWAqg"
+  ko: "https://www.youtube.com/watch?v=79oDLA89xEg"

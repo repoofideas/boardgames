@@ -1,0 +1,31 @@
+title: "Arcs"
+titleKo: "아크스"
+level: 4
+bggId:
+bggWeight:
+players: [2, 3, 4]
+andUp: false
+minutes: { min: 60, max: 120 }
+colour: tomato
+askHost: false
+photo:
+location:
+
+themeShort:
+  en: "A crumbling empire in space"
+  ko: "무너져가는 우주 제국"
+theme:
+  en: "An old space empire is falling apart, and you each command a fleet that could take its place."
+  ko: "오래된 우주 제국이 무너지고 있어요. 각자 함대를 이끌고 그 자리를 노려요."
+description:
+  en: "Fight for space with a hand of cards that never does quite what you want."
+  ko: "마음대로 되지 않는 카드로 우주를 차지하려고 싸워요."
+whatYouDo:
+  en: "One player leads with a card and the rest follow it. Your card decides whether you can build, move, fight or steal."
+  ko: "한 명이 카드를 내면 나머지가 따라 내요. 낸 카드에 따라 짓고, 움직이고, 싸우고, 훔칠 수 있어요."
+pickItIf:
+  en: "You’ve played big games before and don’t mind friends attacking you."
+  ko: "큰 게임을 해본 적 있고, 친구에게 공격받아도 괜찮은 분들께 추천해요."
+video:
+  en: "https://www.youtube.com/watch?v=xv_aXuTTil8"
+  ko: "https://www.youtube.com/watch?v=6UezheFAKL0"
