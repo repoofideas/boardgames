@@ -7,6 +7,7 @@ players: [1, 2, 3, 4]
 andUp: false
 minutes: { min: 60, max: 75 }
 colour: plum
+art: planet
 askHost: false
 photo:
 location:

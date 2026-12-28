@@ -1,0 +1,8 @@
+---
+/** The picture on a box. Decoration only, so screen readers skip it. */
+import { ART, type ArtName } from '../lib/art';
+
+interface Props { art?: ArtName | null | undefined; }
+const name = Astro.props.art ?? 'meeple';
+---
+<svg class="art" data-art={name} viewBox="0 0 120 120" aria-hidden="true" set:html={ART[name]} />

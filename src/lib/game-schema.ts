@@ -1,4 +1,5 @@
 import { z, type ZodType } from 'astro/zod';
+import { ART_NAMES } from './art';
 import { COLOUR_NAMES } from './colours';
 import type { PickGame } from './pick';
 
@@ -29,6 +30,7 @@ export const gameSchema = <T extends ZodType>(photo: T) =>
       .strictObject({ min: z.number().int().positive(), max: z.number().int().positive() })
       .refine(m => m.min <= m.max, 'min must not be larger than max'),
     colour: z.enum(COLOUR_NAMES),
+    art: optional(z.enum(ART_NAMES)),
     askHost: z.boolean().default(false),
     photo: optional(photo),
     location: optional(bothLanguages),

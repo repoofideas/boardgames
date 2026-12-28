@@ -7,6 +7,7 @@ players: [3, 4, 5]
 andUp: false
 minutes: { min: 90, max: 120 }
 colour: blue
+art: cargo
 askHost: false
 photo:
 location:

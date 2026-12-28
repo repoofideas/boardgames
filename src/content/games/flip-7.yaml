@@ -7,6 +7,7 @@ players: [3]
 andUp: true
 minutes: { min: 20, max: 20 }
 colour: sun
+art: cards
 askHost: false
 photo:
 location:

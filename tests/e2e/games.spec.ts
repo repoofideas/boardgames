@@ -22,6 +22,11 @@ test('heavier games are thicker boxes', async ({ page }) => {
   expect(await height('wyrmspan')).toBeGreaterThan(await height('cascadia'));
 });
 
+test('every box has a picture', async ({ page }) => {
+  await page.goto('games/');
+  await expect(page.locator('.spine svg[data-art]')).toHaveCount(ids.length);
+});
+
 test('a game page has its sections in order', async ({ page }) => {
   await page.goto('games/cascadia/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Cascadia/);

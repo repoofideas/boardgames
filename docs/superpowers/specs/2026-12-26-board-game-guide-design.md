@@ -62,7 +62,7 @@ The host asked for this choice; the wording is **my call**. Switching to a short
 
 ### 3. Suggestions
 
-**Half an hour, or about an hour:** up to four games as a stack of box spines, easiest at the top. Thicker boxes are heavier games. Each box shows the title, a one-line theme, a one-line description, player count and time.
+**Half an hour, or about an hour:** up to four games as a stack of box spines, easiest at the top. Thicker boxes are heavier games. Each box has a small picture drawn for this site that hints at the setting, a visible lid edge, and symbols beside players and time. Games without a photo show the same picture on their page. Each box shows the title, a one-line theme, a one-line description, player count and time.
 
 **One big game:** up to three big games in the same stack.
 

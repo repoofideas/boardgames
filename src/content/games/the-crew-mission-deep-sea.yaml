@@ -7,6 +7,7 @@ players: [2, 3, 4, 5]
 andUp: false
 minutes: { min: 20, max: 20 }
 colour: blue
+art: helmet
 askHost: false
 photo:
 location:

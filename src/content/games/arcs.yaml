@@ -7,6 +7,7 @@ players: [2, 3, 4]
 andUp: false
 minutes: { min: 60, max: 120 }
 colour: tomato
+art: rocket
 askHost: false
 photo:
 location:

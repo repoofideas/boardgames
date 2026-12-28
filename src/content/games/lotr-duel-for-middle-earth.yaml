@@ -7,6 +7,7 @@ players: [2]
 andUp: false
 minutes: { min: 30, max: 45 }
 colour: green
+art: ring
 askHost: false
 photo:
 location:

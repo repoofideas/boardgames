@@ -7,6 +7,7 @@ players: [1, 2]
 andUp: false
 minutes: { min: 30, max: 45 }
 colour: sun
+art: treehouse
 askHost: false
 photo:
 location:

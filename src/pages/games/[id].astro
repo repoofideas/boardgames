@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import BoxArt from '../../components/BoxArt.astro';
 import T from '../../components/T.astro';
 import Weight from '../../components/Weight.astro';
 import Page from '../../layouts/Page.astro';
@@ -13,13 +14,13 @@ export async function getStaticPaths() {
   return (await allGames()).map(({ id, data }) => ({ params: { id }, props: { game: data } }));
 }
 const { game } = Astro.props;
-const { background, text } = COLOURS[game.colour];
+const { background, text, panel } = COLOURS[game.colour];
 ---
 <Page title={{ en: game.title, ko: game.titleKo ? `${game.title} ${game.titleKo}` : game.title }}>
-  <div class="photo" data-section="photo" style={`background:${background};color:${text}`}>
+  <div class="photo" data-section="photo" style={`--box:${background};--panel:${panel};color:${text}`}>
     {game.photo
       ? <Image src={game.photo} alt="" width={960} loading="eager" />
-      : <span aria-hidden="true">{game.title}</span>}
+      : <div class="cover" aria-hidden="true"><BoxArt art={game.art} /><span>{game.title}</span></div>}
   </div>
 
   <div data-section="title">
@@ -71,8 +72,10 @@ const { background, text } = COLOURS[game.colour];
 </Page>
 
 <style>
-  .photo { display: grid; place-items: center; min-height: 190px; margin: 0 -18px 18px; padding: 0; overflow: hidden; font-size: 34px; font-weight: 900; text-align: center; line-height: 1.1; }
-  .photo span { padding: 24px; }
+  .photo { margin: 0 -18px 18px; overflow: hidden; background: var(--box); }
+  .cover { display: grid; justify-items: center; background: var(--panel); }
+  .cover :global(.art) { width: 190px; margin: 18px 0; }
+  .cover span { width: 100%; padding: 14px 24px; background: var(--box); font-size: 30px; font-weight: 900; line-height: 1.1; text-align: center; text-wrap: balance; }
   .photo :global(img) { display: block; width: 100%; height: auto; max-height: 60dvh; object-fit: contain; }
   .title-ko { font-size: 20px; font-weight: 700; }
   .ask { margin-top: 10px; padding: 12px 14px; border-radius: 8px; background: var(--sun); }
