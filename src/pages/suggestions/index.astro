@@ -1,4 +1,5 @@
 ---
+import { ART } from '../../lib/art';
 import Spine from '../../components/Spine.astro';
 import T from '../../components/T.astro';
 import Page from '../../layouts/Page.astro';
@@ -10,22 +11,43 @@ const games = await allGames();
 const data = games.map(({ id, data }) => ({ ...toPickGame(id, data), minMinutes: data.minutes.min }));
 
 const headings = [
-  { n: 1, en: 'Good games for one', ko: '혼자 하기 좋은 게임' },
-  ...['두', '세', '네', '다섯', '여섯'].map((ko, i) => ({ n: i + 2, en: `Good games for the ${i + 2} of you`, ko: `${ko} 분께 딱 맞는 게임` })),
-  { n: 7, en: 'Good games for a big group', ko: '여럿이 하기 좋은 게임' },
+  { n: 1, en: 'Just you? No waiting for turns', ko: '혼자세요? 차례 안 기다려도 돼요' },
+  { n: 2, en: 'Two of you? Time for a duel', ko: '두 분이세요? 한판 붙어볼까요' },
+  { n: 3, en: 'Three of you? No ganging up', ko: '세 분이세요? 편먹기 없기예요' },
+  { n: 4, en: 'Four of you? The perfect table', ko: '네 분이세요? 딱 좋은 인원이에요' },
+  { n: 5, en: 'Five of you? Squeeze in', ko: '다섯 분이세요? 조금씩 붙어 앉으세요' },
+  { n: 6, en: 'Six of you? Grab another chair', ko: '여섯 분이세요? 의자 하나 더 가져오세요' },
+  { n: 7, en: 'Seven or more? This will get loud', ko: '일곱 분 이상이세요? 꽤 시끌벅적하겠네요' },
 ];
 ---
-<Page title={{ en: 'Games for you', ko: '추천 게임' }}>
+<Page title={{ en: 'Games for you', ko: '추천 게임' }} table>
   <div id="results" data-home={href('/')}>
-    <h1>
+    <div class="wall">
+    <h1 aria-live="polite">
       <noscript><T en="Pick a game" ko="게임 고르기" /></noscript>
-      {headings.map(({ n, en, ko }) => <span data-heading={n} hidden><T en={en} ko={ko} /></span>)}
+      {headings.map(({ n, en, ko }) => (
+        <span data-heading={n} hidden>
+          {Object.entries({ en, ko }).map(([lang, text]) => (
+            <span data-t lang={lang}>{text.split(/(?<=\?) /).map(part => <span class="part">{part} </span>)}</span>
+          ))}
+        </span>
+      ))}
+      <span id="tonight" hidden><T en="" ko="" /></span>
     </h1>
     <p class="lead" data-note="list" hidden><T en="Easiest at the top. Tap a box to learn more." ko="위에 있을수록 쉬워요. 박스를 눌러보세요." /></p>
     <p class="lead" data-note="stretched" hidden><T en="These run a little longer" ko="조금 더 걸리는 게임이에요" /></p>
     <p class="lead" data-note="pair" hidden aria-live="polite"><T en="" ko="" /></p>
 
+    <div class="props" hidden><svg viewBox="0 0 120 52" aria-hidden="true">
+      <g transform="translate(0 2) scale(0.42)" set:html={ART.meeple.replace(/fill="#\w+"/, 'fill="#c93a21"')} />
+      <g transform="translate(58 16)"><rect width="34" height="34" rx="7" fill="#fff" stroke="#1c1b4d" stroke-width="2" /><circle cx="10" cy="10" r="3.4" fill="#1c1b4d" /><circle cx="17" cy="17" r="3.4" fill="#1c1b4d" /><circle cx="24" cy="24" r="3.4" fill="#1c1b4d" /></g>
+    </svg></div>
     <ul class="stack" id="picks" role="list"></ul>
+    </div>
+    <p class="choose"><button type="button" class="button" id="choose" hidden>
+      <span data-first><T en="You pick for us" ko="대신 골라주세요" /></span>
+      <span data-again hidden><T en="Pick again" ko="다시 골라주세요" /></span>
+    </button></p>
     <p class="links" id="another" hidden><button type="button"><T en="Show another pair" ko="다른 조합 보기" /></button></p>
     <p class="links">
       <a href={href('/')} id="change"><T en="Change answers" ko="다시 고르기" /></a>
@@ -38,6 +60,7 @@ const headings = [
       <li data-id={id}>
         <p class="when" data-when="opener" hidden><T en="Start with" ko="먼저" /></p>
         <p class="when" data-when="big" hidden><T en="Then" ko="그다음" /></p>
+        <p class="when" data-when="others" hidden><T en="Or one of these" ko="이것도 좋아요" /></p>
         <Spine id={id} game={data} />
       </li>
     ))}
@@ -46,10 +69,23 @@ const headings = [
 </Page>
 
 <style>
+  #results { flex: 1; display: flex; flex-direction: column; }
+  /* The wall fills everything above the table's edge, right across the screen. Border images can spill over without making the page wider. */
+  .wall { position: relative; }
+  .wall::before { content: ''; position: absolute; z-index: -1; inset: 0; border-image: linear-gradient(var(--mist) 0 0) fill 0 / / 100vh 100vw 0; }
+  .wall::after { content: ''; position: absolute; z-index: -1; inset: 100% 0 auto; height: 15px; border-image: linear-gradient(#b56a3c 80%, #6d3818 80%) fill 0 / / 0 100vw; }
+  .props { display: block; width: 104px; height: 45px; margin: 18px 0 0 26px; }
+  .props svg { display: block; }
+  .props + .stack { margin-top: -1px; }
+  .part { display: inline-block; }
+  .choose { margin-top: 34px; }
+  #choose { width: 100%; background: var(--sun); color: var(--ink); }
+  li:global(.winner) { margin-bottom: 14px; }
   /* Boxes land on the shelf from the bottom up. Heavier ones press down more and bounce less. */
   @media (prefers-reduced-motion: no-preference) {
     #picks > :global(li.drop) { transform-origin: 50% 100%; animation: drop 560ms calc(var(--turn) * 130ms) both; --bounce: -9px; --squash: 0.985; --tilt: -2.5deg; }
     #picks > :global(li.drop:nth-child(even)) { --tilt: 2deg; }
+    .props:global(.drop) { transform-origin: 50% 100%; animation: drop 560ms calc(var(--turn) * 130ms) both; --bounce: -12px; --squash: 0.96; --tilt: 14deg; }
     #picks > :global(li.drop:has([data-level='2'])) { --bounce: -6px; --squash: 0.975; }
     #picks > :global(li.drop:has([data-level='3'])) { --bounce: -3px; --squash: 0.96; }
     #picks > :global(li.drop:has([data-level='4'])) { --bounce: -1px; --squash: 0.945; }
@@ -69,6 +105,7 @@ const headings = [
   import { fromQuery, toQuery } from '../../lib/answers';
   import { minutesText, type Lang } from '../../lib/format';
   import { pick, type PickGame } from '../../lib/pick';
+  import { shuffleTo } from '../../lib/shuffle-boxes';
 
   type ShelfGame = PickGame & { minMinutes: number };
   const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
@@ -96,9 +133,56 @@ const headings = [
     $(`[data-heading="${answers.players}"]`).hidden = false;
     $<HTMLAnchorElement>('#change').href = home + toQuery(answers, seed);
 
+    const choose = $<HTMLButtonElement>('#choose');
+    const name = (li: HTMLElement) => li.querySelector('.name')!.textContent!;
+    /** Swaps the greeting for the verdict, or back again. */
+    const announce = (words: { en: string; ko: string } | null) => {
+      for (const lang of ['en', 'ko'] as const) $(`#tonight [lang=${lang}]`).textContent = words?.[lang] ?? '';
+      $('#tonight').hidden = !words;
+      $(`[data-heading="${answers.players}"]`).hidden = !!words;
+      choose.querySelector<HTMLElement>('[data-first]')!.hidden = !!words;
+      choose.querySelector<HTMLElement>('[data-again]')!.hidden = !words;
+    };
+    const other = <X,>(from: X[], not: X | undefined) => {
+      const rest = from.filter(x => x !== not);
+      return rest[Math.floor(Math.random() * rest.length)]!;
+    };
+
     if (picks.kind === 'list') {
-      place(picks.ids.map(id => items.get(id)!), arriving);
-      $(`[data-note=${picks.stretched ? 'stretched' : 'list'}]`).hidden = false;
+      const boxes = picks.ids.map(id => items.get(id)!);
+      const note = $(`[data-note=${picks.stretched ? 'stretched' : 'list'}]`);
+      const props = $('.props');
+      props.hidden = false;
+      props.style.setProperty('--turn', String(boxes.length));
+      props.classList.toggle('drop', arriving);
+      let winner: HTMLElement | undefined;
+
+      const settle = (chosen: HTMLElement) => {
+        winner = chosen;
+        const rest = boxes.filter(b => b !== chosen);
+        boxes.forEach(b => {
+          b.classList.toggle('winner', b === chosen);
+          b.querySelector<HTMLElement>('[data-when=others]')!.hidden = b !== rest[0];
+        });
+        place([chosen, ...rest], false);
+        note.hidden = true;
+        announce({ en: `Tonight you’re playing ${name(chosen)}!`, ko: `오늘의 게임은 ${name(chosen)}!` });
+        // Kept in the address, so opening the game and coming back doesn't lose it.
+        history.replaceState(null, '', `#${chosen.dataset.id}`);
+      };
+
+      const kept = boxes.find(b => b.dataset.id === location.hash.slice(1));
+      if (kept) settle(kept);
+      else { place(boxes, arriving); note.hidden = false; }
+
+      choose.hidden = boxes.length < 2;
+      choose.addEventListener('click', async () => {
+        choose.disabled = true;
+        const chosen = other(boxes, winner);
+        await shuffleTo($('#picks'), chosen, () => settle(chosen));
+        choose.disabled = false;
+        choose.focus({ preventScroll: true });
+      });
       return;
     }
 
@@ -124,7 +208,17 @@ const headings = [
     };
     $('#picks').dataset.pairs = String(picks.pairs.length);
     $('#another').hidden = picks.pairs.length < 2;
+    choose.hidden = picks.pairs.length < 2;
+    choose.addEventListener('click', () => {
+      current = other([...picks.pairs.keys()], current);
+      showPair(true);
+      const pair = picks.pairs[current]!;
+      const [opener, big] = [name(items.get(pair.opener)!), name(items.get(pair.big)!)];
+      announce({ en: `Tonight: ${opener}, then ${big}!`, ko: `오늘은 ${opener} 먼저, 그다음 ${big}!` });
+      scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
     $('#another button').addEventListener('click', () => {
+      announce(null);
       current = (current + 1) % picks.pairs.length;
       showPair(true);
     });

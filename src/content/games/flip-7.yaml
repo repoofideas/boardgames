@@ -9,6 +9,7 @@ minutes: { min: 20, max: 20 }
 colour: sun
 art: cards
 askHost: false
+hostPick: true
 photo:
 location:
 

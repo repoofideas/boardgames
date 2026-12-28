@@ -9,6 +9,7 @@ minutes: { min: 20, max: 20 }
 colour: tomato
 art: hotdog
 askHost: false
+hostPick: true
 photo:
 location:
 

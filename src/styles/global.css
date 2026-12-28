@@ -41,3 +41,9 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 }
 ::view-transition-group(box-art) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; }
+
+/* The suggestions sit on a wooden table: the page is the wood, and the wall is drawn above it. */
+body.table { --edge: #fff; color: var(--ink); overflow-x: clip; background: #87451f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='168'%3E%3Cg fill='none' stroke='%236d3818' stroke-width='2' opacity='.55'%3E%3Cpath d='M0 83h480M0 167h480' stroke-width='3'/%3E%3Cpath d='M0 22q120 10 240 0t240 0M0 50q90-14 200 0t280 0M0 108q140 12 260 0t220 0M0 140q100-10 220 2t260-2'/%3E%3Cellipse cx='350' cy='36' rx='22' ry='6'/%3E%3Cellipse cx='110' cy='124' rx='18' ry='5'/%3E%3C/g%3E%3C/svg%3E"); }
+.table .screen { isolation: isolate; }
+.table .links, .table .credit { color: #fff; }
+.table .choose :focus-visible, .table .links :focus-visible, .table .credit :focus-visible { outline-color: #fff; }

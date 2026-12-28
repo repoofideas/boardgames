@@ -1,0 +1,22 @@
+---
+/** The seal on games the host recommends. */
+import T from './T.astro';
+
+interface Props { size?: number; }
+const { size = 60 } = Astro.props;
+const points = Array.from({ length: 32 }, (_, i) => {
+  const [r, a] = [i % 2 ? 44 : 50, (i / 32) * 2 * Math.PI];
+  return `${(50 + r * Math.cos(a)).toFixed(1)},${(50 + r * Math.sin(a)).toFixed(1)}`;
+}).join(' ');
+---
+<span class="sticker" style={`--size:${size}px`}>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points={points} /><circle cx="50" cy="50" r="38" /></svg>
+  <span class="words"><T en="Host’s pick" ko="집주인 추천" /></span>
+</span>
+
+<style>
+  .sticker { position: relative; display: grid; place-items: center; width: var(--size); height: var(--size); transform: rotate(11deg); color: var(--ink); }
+  svg { position: absolute; inset: 0; fill: var(--sun); filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.3)); }
+  circle { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3; }
+  .words { position: relative; width: min-content; font-size: calc(var(--size) * 0.215); font-weight: 900; line-height: 1; overflow-wrap: normal; text-align: center; }
+</style>

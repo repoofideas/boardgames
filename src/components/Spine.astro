@@ -1,6 +1,7 @@
 ---
 /** A game drawn as a box lying on the shelf. Heavier games are thicker. */
 import BoxArt from './BoxArt.astro';
+import Sticker from './Sticker.astro';
 import T from './T.astro';
 import { COLOURS } from '../lib/colours';
 import { minutesText, playersText } from '../lib/format';
@@ -15,6 +16,7 @@ const label = game.askHost ? ASK_HOST : game.level === 4 ? LEVELS[4] : null;
 ---
 <a class="spine" href={href(`/games/${id}/`)} data-game={id} data-level={game.level} style={`--box:${background};--panel:${panel};color:${text}`}>
   <span class="picture"><BoxArt art={game.art} /></span>
+  {game.hostPick && <span class="seal"><Sticker /></span>}
   <strong class="name">{game.title}</strong>
   <span class="theme"><T {...game.themeShort} /></span>
   <span><T {...game.description} /></span>
@@ -44,6 +46,7 @@ const label = game.askHost ? ASK_HOST : game.level === 4 ? LEVELS[4] : null;
   :global(li:nth-child(3n + 2)) > .spine { margin-left: 3%; }
   .picture { position: absolute; inset: 0 0 0 auto; width: 98px; display: grid; place-items: center; padding: 6px 4px 6px 14px; border-radius: 0 5px 5px 0; background: var(--panel); clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); }
   .picture :global(.art) { display: block; width: 100%; max-height: 100%; }
+  .seal { position: absolute; top: -9px; right: -9px; }
   .name { font-size: 23px; font-weight: 900; line-height: 1.1; text-wrap: balance; }
   .theme { font-weight: 700; }
   .label { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }

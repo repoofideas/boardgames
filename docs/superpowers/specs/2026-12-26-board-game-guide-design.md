@@ -62,6 +62,12 @@ The host asked for this choice; the wording is **my call**. Switching to a short
 
 ### 3. Suggestions
 
+**The table:** suggestions stand on a wooden table, with a small player piece and a die on top of the list. The heading greets the group by size, such as "Four of you? The perfect table".
+
+**"You pick for us"** shuffles the boxes, puts one on top and announces "Tonight you're playing …!" On a long visit it chooses a pair. It never picks the same one twice in a row.
+
+**Host's pick:** games marked `hostPick` wear a sticker.
+
 **Half an hour, or about an hour:** up to four games as a stack of box spines, easiest at the top. Thicker boxes are heavier games. Each box has a small picture drawn for this site that hints at the setting, a visible lid edge, and symbols beside players and time. Games without a photo show the same picture on their page. Each box shows the title, a one-line theme, a one-line description, player count and time.
 
 **One big game:** up to three big games in the same stack.

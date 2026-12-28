@@ -15,8 +15,10 @@ interface Props {
   title: { en: string; ko: string };
   /** Blue page, used for the questions. */
   blue?: boolean;
+  /** Wooden table, used for the suggestions. */
+  table?: boolean;
 }
-const { title, blue = false } = Astro.props;
+const { title, blue = false, table = false } = Astro.props;
 const usesBgg = (await allGames()).some(g => g.data.bggWeight);
 ---
 <!doctype html>
@@ -25,7 +27,7 @@ const usesBgg = (await allGames()).some(g => g.data.bggWeight);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content={blue ? '#2b46c8' : '#ffffff'} />
+    <meta name="theme-color" content={blue ? '#2b46c8' : table ? '#dfe7f5' : '#ffffff'} />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>" />
     <title data-en={title.en} data-ko={title.ko}>{title.en}</title>
     <script is:inline>
@@ -63,7 +65,7 @@ const usesBgg = (await allGames()).some(g => g.data.bggWeight);
       })();
     </script>
   </head>
-  <body class:list={{ blue }}>
+  <body class:list={{ blue, table }}>
     <div class="screen">
       <nav class="lang" aria-label="Language / 언어">
         <button type="button" data-set-lang="en" lang="en" aria-pressed="true">English</button>

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BoxArt from '../../components/BoxArt.astro';
+import Sticker from '../../components/Sticker.astro';
 import T from '../../components/T.astro';
 import Weight from '../../components/Weight.astro';
 import Page from '../../layouts/Page.astro';
@@ -21,6 +22,7 @@ const { background, text, panel } = COLOURS[game.colour];
     {game.photo
       ? <Image src={game.photo} alt="" width={960} loading="eager" />
       : <div class="cover" aria-hidden="true"><BoxArt art={game.art} /><span>{game.title}</span></div>}
+    {game.hostPick && <div class="seal"><Sticker size={84} /></div>}
   </div>
 
   <div data-section="title">
@@ -72,7 +74,8 @@ const { background, text, panel } = COLOURS[game.colour];
 </Page>
 
 <style>
-  .photo { margin: 0 -18px 18px; overflow: hidden; background: var(--box); }
+  .seal { position: absolute; top: 14px; right: 16px; }
+  .photo { position: relative; margin: 0 -18px 18px; overflow: hidden; background: var(--box); }
   .cover { display: grid; justify-items: center; background: var(--panel); }
   .cover :global(.art) { width: 190px; margin: 18px 0; view-transition-name: box-art; }
   .cover span { width: 100%; padding: 14px 24px; background: var(--box); font-size: 30px; font-weight: 900; line-height: 1.1; text-align: center; text-wrap: balance; }

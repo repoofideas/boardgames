@@ -12,6 +12,7 @@ minutes: { min: 30, max: 45 }
 colour: green         # sun, pink, green, tomato, blue or plum
 art:                  # The picture on the box, such as dice or castle. The README lists them. Blank shows a wooden player piece.
 askHost: false        # true = never suggested, and marked "Ask the host first"
+hostPick: false       # true = wears a "Host's pick" sticker
 photo:                # Such as ./photos/ticket-to-ride.jpg. You can leave this blank.
 location:             # Such as { en: "Top shelf, on the left", ko: "맨 위 칸 왼쪽" }. You can leave this blank.
 

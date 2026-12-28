@@ -9,6 +9,7 @@ minutes: { min: 45, max: 90 }
 colour: sun
 art: chest
 askHost: false
+hostPick: true
 photo:
 location:
 

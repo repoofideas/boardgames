@@ -9,6 +9,7 @@ minutes: { min: 60, max: 60 }
 colour: blue
 art: flag
 askHost: false
+hostPick: true
 photo:
 location:
 

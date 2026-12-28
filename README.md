@@ -30,6 +30,7 @@ To change a game, open its file, click the pencil, edit, and commit.
 | `colour` | `sun`, `pink`, `green`, `tomato`, `blue` or `plum` |
 | `art` | The picture on the box: `meeple`, `cards`, `minds`, `hotdog`, `shoe`, `flag`, `dice`, `magnifier`, `tiles`, `rails`, `mountains`, `helmet`, `bomb`, `castle`, `plane`, `ring`, `kraken`, `planet`, `treehouse`, `cargo`, `skyline`, `chest`, `dragon`, `spire`, `globe`, `rocket`, `dunes`, `book`. Can be blank. |
 | `askHost` | `true` means the site never suggests it and tells guests to ask you first |
+| `hostPick` | `true` puts a "Host's pick" sticker on the box. Can be left out. |
 | `photo` | See "Add a photo". Can be blank. |
 | `location` | Where the box is, such as `{ en: "Top shelf, on the left", ko: "맨 위 칸 왼쪽" }`. Can be blank. |
 | `themeShort` | The setting in a few words, 40 characters at most |

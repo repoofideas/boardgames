@@ -32,6 +32,7 @@ export const gameSchema = <T extends ZodType>(photo: T) =>
     colour: z.enum(COLOUR_NAMES),
     art: optional(z.enum(ART_NAMES)),
     askHost: z.boolean().default(false),
+    hostPick: z.boolean().default(false),
     photo: optional(photo),
     location: optional(bothLanguages),
     themeShort: short(40),
