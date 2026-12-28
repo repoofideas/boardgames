@@ -48,11 +48,11 @@ Guests scan a QR code and the site opens in the browser. It starts in Korean if 
 | | Lots, bring on the big boxes | 많이 해봤어요. 큰 박스로 주세요 |
 | How long do you want to play? / 얼마나 놀다 가실래요? | Half an hour | 30분 정도 |
 | | About an hour | 1시간 정도 |
-| | We live here now | 오늘 집에 안 가요 |
+| | 1+ hours | 1시간 이상 |
 
 Nothing is preselected **(my call)**. The "Show us some games / 게임 추천받기" button is enabled once every visible question is answered.
 
-**"We live here now" reveals a fourth question** on the same screen:
+**"1+ hours" reveals a fourth question** on the same screen:
 
 - "How should the evening go? / 오늘 밤은 어떻게 놀까요?"
 - "A warm-up, then a big one" / "가볍게 몸 풀고, 큰 게임 하나"

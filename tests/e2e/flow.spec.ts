@@ -13,7 +13,7 @@ async function answer(page: Page, ...answers: string[]) {
   await expect(page.locator('#picks .spine').first()).toBeVisible();
 }
 const SHORT = ['4', 'Monopoly, Uno, that sort of thing', 'About an hour'];
-const PAIR = ['4', 'Monopoly, Uno, that sort of thing', 'We live here now', 'A warm-up, then a big one'];
+const PAIR = ['4', 'Monopoly, Uno, that sort of thing', '1+ hours', 'A warm-up, then a big one'];
 
 test('the button waits for every visible question', async ({ page }) => {
   await page.goto('');
@@ -31,14 +31,14 @@ test('a long evening asks one more question, and forgets it again', async ({ pag
   await expect(extra).toBeHidden();
   await choose(page, '4');
   await choose(page, 'Monopoly, Uno, that sort of thing');
-  await choose(page, 'We live here now');
+  await choose(page, '1+ hours');
   await expect(extra).toBeVisible();
   await expect(go(page)).toBeDisabled();
   await choose(page, 'Straight to one big game');
   await expect(go(page)).toBeEnabled();
   await choose(page, 'About an hour');
   await expect(extra).toBeHidden();
-  await choose(page, 'We live here now');
+  await choose(page, '1+ hours');
   await expect(go(page)).toBeDisabled();
 });
 
@@ -98,7 +98,7 @@ test('another pair is offered only when there is one', async ({ page }) => {
 });
 
 test('one big game shows a list without pair labels', async ({ page }) => {
-  await answer(page, '4', 'Monopoly, Uno, that sort of thing', 'We live here now', 'Straight to one big game');
+  await answer(page, '4', 'Monopoly, Uno, that sort of thing', '1+ hours', 'Straight to one big game');
   await expect(page.locator('#picks .spine').first()).toHaveAttribute('data-level', '3');
   await expect(page.locator('.when:visible')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Show another pair' })).toBeHidden();
