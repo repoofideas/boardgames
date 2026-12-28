@@ -38,6 +38,6 @@ test('videos match the agreed list', () => {
 
 test('details the host gave', () => {
   expect(byTitle.get('Pandemic Legacy: Season 1')!.askHost).toBe(true);
-  expect(byTitle.get('Dune: Imperium – Uprising')!.players).not.toContain(5);
+  expect(byTitle.get('Dune: Imperium – Uprising')!.players).toEqual([2, 3, 4]);
   expect(byTitle.get('Magical Athlete')!.titleKo).toBe('야단법석 달리기');
 });

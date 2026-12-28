@@ -99,7 +99,7 @@ Each game has a **level** set by the host. The BGG weight is displayed but never
 
 The host approved these groupings. The selection rules below are **my call**:
 
-1. **Never** suggest a game outside its supported player counts. "7+" means the game must allow at least 7. Counts can have gaps: Dune: Imperium – Uprising appears to be 1 to 4 or 6, not 5. Confirm this in the rulebook.
+1. **Never** suggest a game outside its supported player counts. "7+" means the game must allow at least 7. Counts can have gaps. The host lists Dune: Imperium – Uprising as 2 to 4.
 2. **Never** suggest an "ask the host first" game. It appears only in Browse all.
 3. Match level to experience, and time to the game's maximum listed playing time:
 

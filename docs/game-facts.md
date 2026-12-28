@@ -20,12 +20,12 @@ Checked December 2026. BoardGameGeek numbers will be compared with these once th
 | Horrified | 1 to 5 | 60 | Publisher, https://www.ravensburger.us/en-US/products/games/board-games/horrified-universal-monsters-60001836 |
 | Arcs | 2 to 4 | 60 to 120 | https://www.asmodee.co.uk/products/led06000-arcs |
 | Sky Team | 2 | 15 to 20 | https://asmodee.co.uk/products/csgsky-sky-team |
-| Clue | 3 to 6 | 45 | Publisher (2013 edition), https://consumercare.hasbro.com/product/clue-game-2013-edition/9BCB9C5E-5056-9047-F505-6D1166C5961E and https://www.boardgamebliss.com/products/clue. **Depends on edition:** newer ones also allow 2. |
+| Clue | 2 to 6 | 45 | Players from the host. Time from https://www.boardgamebliss.com/products/clue |
 | Slay the Spire: The Board Game | 1 to 4 | 60 to 150 | Rulebook (60 to 90 per act) and https://coopboardgames.com/cooperative-board-game-reviews/slay-the-spire/ |
-| Dune: Imperium – Uprising | 1 to 4, or 6 | 60 to 120 | https://meeplerules.com/en/games/dune-imperium-uprising (setup exists for 1 to 4 and 6 only) and https://asmodee.co.uk/products/dwd01015-dune-imperium-uprising |
+| Dune: Imperium – Uprising | 2 to 4 | 60 to 120 | Players from the host. Time from https://asmodee.co.uk/products/dwd01015-dune-imperium-uprising |
 | Clank! Catacombs | 2 to 4 | 45 to 90 | https://www.asmodee.co.uk/products/dwd02006-clank-catacombs |
 | Rolling Heights | 2 to 4 | 45 to 60 | https://www.lib.uidaho.edu/games/items/games_0121.html. Playing alone needs separate rules from the publisher, so it is left out. |
-| Arkham Horror: The Card Game | 1 to 2 | 60 to 120 | https://www.nobleknight.com/P/2147667987 (original 2016 set). **Depends on edition:** the 2021 and 2026 sets allow 1 to 4. |
+| Arkham Horror: The Card Game | 1 to 4 | 60 to 120 | Players from the host. Time from https://www.nobleknight.com/P/2147667987 |
 | Yahtzee | 2 or more | 30 | Publisher, https://consumercare.hasbro.com/en-ca/product/yahtzee-classic/8F0B984E-6D40-1014-8BF0-9EFBF894F9D4 (players); https://en.wikipedia.org/wiki/Yahtzee (time) |
 | Rummikub | 2 to 4 | 20 to 60 | Publisher instructions, https://cdn.shopify.com/s/files/1/1144/4282/files/Rummikub_Game_Instructions_PDF.pdf (players); shops list 20 to 60 minutes |
 | The Lord of the Rings: Duel for Middle-earth | 2 | 30 to 45 | https://www.nobleknight.com/P/2148195704 |
@@ -38,4 +38,5 @@ BoardGameGeek weights as shown on https://www.boardgamesbot.com on 27 December 2
 
 - Wavelength 1-10 and Magical Athlete: Second Wind had no weight yet.
 - Railroad Ink Challenge is the Shining Yellow edition (2.0).
-- Arkham Horror uses the original 2016 set.
+- Arkham Horror uses the 2016 set's weight and `bggId`, because the later 1 to 4 player set has no weight listed.
+- Second Wind can be played without the original Magical Athlete (confirmed by the host).

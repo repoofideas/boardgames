@@ -3,7 +3,7 @@ titleKo: "듄: 임페리움 – 봉기"
 level: 4
 bggId: 397598
 bggWeight: 3.52
-players: [1, 2, 3, 4, 6]
+players: [2, 3, 4]
 andUp: false
 minutes: { min: 60, max: 120 }
 colour: sun
@@ -24,8 +24,8 @@ whatYouDo:
   en: "Send agents to places on the board to gather spice, allies and troops. Buy better cards, then commit soldiers to a battle each round."
   ko: "요원을 보내 스파이스와 동맹, 병력을 모아요. 더 좋은 카드를 사고, 라운드마다 전투에 병사를 보내요."
 pickItIf:
-  en: "You love Dune, or you like a long evening of plotting. Six people play as two teams."
-  ko: "듄을 좋아하거나, 긴 시간 계략을 꾸미는 게 즐거운 분들께 추천해요. 6명이면 두 팀으로 나눠서 해요."
+  en: "You love Dune, or you like a long evening of plotting."
+  ko: "듄을 좋아하거나, 긴 시간 계략을 꾸미는 게 즐거운 분들께 추천해요."
 video:
   en: "https://www.youtube.com/watch?v=q9DbD87Aqhs"
   ko: "https://www.youtube.com/watch?v=qO3k5VEE-_Q"
