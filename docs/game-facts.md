@@ -10,7 +10,7 @@ Checked December 2026. BoardGameGeek numbers will be compared with these once th
 | Pandemic Legacy: Season 1 | 2 to 4 | 45 to 60 | Publisher, https://zmangames.com/en/products/pandemic-legacy-season-1 and co-designer, https://leacock.com/pandemic-legacy |
 | Wavelength card game | 2 to 6 or more | 15 | Publisher listing for Wavelength 1-10, https://www.cmyk.games/products/wavelength-1-10 |
 | The Crew: Mission Deep Sea | 2 to 5 | 20 | https://www.boardgames.ca/the-crew-mission-deep-sea.html |
-| Container | 3 to 5 | 45 to 90 | https://www.boardgamebliss.com/products/container-1 (another shop lists 90 to 120 for the deluxe edition) |
+| Container | 3 to 5 | 90 to 120 | The host says well over an hour; matches https://www.nobleknight.com/P/2148492791/Container-Deluxe-Edition (other shops list 45 to 90) |
 | The Search for Planet X | 1 to 4 | 60 to 75 | Publisher, https://renegadegamestudios.com/the-search-for-planet-x/ |
 | Feed the Kraken | 5 to 11 | 45 to 90 | https://dicetower.com/board-game/271601 |
 | Bomb Busters | 2 to 5 | 20 to 40 | Publisher, https://pegasus.de/en/bombbusters |
@@ -37,5 +37,5 @@ Checked December 2026. BoardGameGeek numbers will be compared with these once th
 BoardGameGeek weights as shown on https://www.boardgamesbot.com on 27 December 2026, copied by hand while the BoardGameGeek token is pending. Some were rounded there to one decimal. `npm run bgg` will replace them with BoardGameGeek's own figures.
 
 - Wavelength 1-10 and Magical Athlete: Second Wind had no weight yet.
-- Railroad Ink Challenge uses the Lush Green figure (2.1); Shining Yellow is 2.0. Its `bggId` is blank until the edition is known.
+- Railroad Ink Challenge is the Shining Yellow edition (2.0).
 - Arkham Horror uses the original 2016 set.

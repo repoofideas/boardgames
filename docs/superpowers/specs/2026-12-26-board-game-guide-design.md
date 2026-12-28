@@ -93,8 +93,8 @@ Each game has a **level** set by the host. The BGG weight is displayed but never
 | Level | Games |
 |---|---|
 | 1. Jump right in | Flip 7, Wavelength card game, Hot Streak, Magical Athlete, Magical Athlete: Second Wind, Yahtzee, Clue, Rummikub, Railroad Ink Challenge |
-| 2. A small step up | Cascadia, The Crew: Mission Deep Sea, Bomb Busters, Horrified, Sky Team, The Lord of the Rings: Duel for Middle-earth, Feed the Kraken, The Search for Planet X, Everdell Duo, Container |
-| 3. Settle in for the evening | Rolling Heights, Clank! Catacombs, Wyrmspan, Slay the Spire, Pandemic Legacy: Season 1 |
+| 2. A small step up | Cascadia, The Crew: Mission Deep Sea, Bomb Busters, Horrified, Sky Team, The Lord of the Rings: Duel for Middle-earth, Feed the Kraken, The Search for Planet X |
+| 3. Settle in for the evening | Rolling Heights, Clank! Catacombs, Wyrmspan, Slay the Spire, Pandemic Legacy: Season 1, Everdell Duo, Container |
 | 4. Best with the host teaching | Arcs, Dune: Imperium – Uprising, Arkham Horror: The Card Game |
 
 The host approved these groupings. The selection rules below are **my call**:

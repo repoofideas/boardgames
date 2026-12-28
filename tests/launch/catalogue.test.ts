@@ -16,8 +16,8 @@ const byTitle = new Map([...games.values()].map(g => [g.title, g]));
 // afterwards the host is free to change, rename or remove any of them.
 const LEVELS: Record<number, string[]> = {
   1: ['Flip 7', 'Wavelength card game', 'Hot Streak', 'Magical Athlete', 'Magical Athlete: Second Wind', 'Yahtzee', 'Clue', 'Rummikub', 'Railroad Ink Challenge'],
-  2: ['Cascadia', 'The Crew: Mission Deep Sea', 'Bomb Busters', 'Horrified', 'Sky Team', 'The Lord of the Rings: Duel for Middle-earth', 'Feed the Kraken', 'The Search for Planet X', 'Everdell Duo', 'Container'],
-  3: ['Rolling Heights', 'Clank! Catacombs', 'Wyrmspan', 'Slay the Spire: The Board Game', 'Pandemic Legacy: Season 1'],
+  2: ['Cascadia', 'The Crew: Mission Deep Sea', 'Bomb Busters', 'Horrified', 'Sky Team', 'The Lord of the Rings: Duel for Middle-earth', 'Feed the Kraken', 'The Search for Planet X'],
+  3: ['Rolling Heights', 'Clank! Catacombs', 'Wyrmspan', 'Slay the Spire: The Board Game', 'Pandemic Legacy: Season 1', 'Everdell Duo', 'Container'],
   4: ['Arcs', 'Dune: Imperium – Uprising', 'Arkham Horror: The Card Game'],
 };
 
