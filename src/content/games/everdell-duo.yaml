@@ -1,8 +1,8 @@
 title: "Everdell Duo"
 titleKo: "에버델 듀오"
 level: 2
-bggId:
-bggWeight:
+bggId: 425005
+bggWeight: 2.7
 players: [1, 2]
 andUp: false
 minutes: { min: 30, max: 45 }

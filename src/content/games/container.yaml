@@ -1,8 +1,8 @@
 title: "Container"
 titleKo: "컨테이너"
 level: 2
-bggId:
-bggWeight:
+bggId: 453740
+bggWeight: 2.9
 players: [3, 4, 5]
 andUp: false
 minutes: { min: 45, max: 90 }

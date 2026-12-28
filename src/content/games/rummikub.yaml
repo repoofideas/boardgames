@@ -1,8 +1,8 @@
 title: "Rummikub"
 titleKo: "루미큐브"
 level: 1
-bggId:
-bggWeight:
+bggId: 811
+bggWeight: 1.7
 players: [2, 3, 4]
 andUp: false
 minutes: { min: 20, max: 60 }

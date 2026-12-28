@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { expectAccessible } from './helpers';
 
@@ -29,13 +29,15 @@ test('a game page has its sections in order', async ({ page }) => {
   await expect(page.locator('[data-section=facts]')).toContainText('30 to 45 min');
 });
 
-test('no weight score means no number and no bar', async ({ page }) => {
-  await page.goto('games/cascadia/');
-  const weight = page.locator('[data-section=weight]');
-  await expect(weight).toContainText('A small step up');
-  await expect(weight).toContainText('Uno sits near 1.');
-  await expect(weight).not.toContainText('out of 5');
-  await expect(weight.locator('.bar')).toHaveCount(0);
+test('every game explains its weight, with a number and bar only when it has a score', async ({ page }) => {
+  for (const id of ids) {
+    const scored = /^bggWeight:\s*\d/m.test(readFileSync(`src/content/games/${id}.yaml`, 'utf8'));
+    await page.goto(`games/${id}/`);
+    const weight = page.locator('[data-section=weight]');
+    await expect(weight).toContainText('Uno sits near 1.');
+    await expect(weight.getByText(/^Weight: [1-5]\.\d out of 5$/), id).toHaveCount(scored ? 1 : 0);
+    await expect(weight.locator('[data-weight-bar]'), id).toHaveCount(scored ? 1 : 0);
+  }
 });
 
 test.describe('in Korean', () => {

@@ -1,8 +1,8 @@
 title: "Arcs"
 titleKo: "아크스"
 level: 4
-bggId:
-bggWeight:
+bggId: 359871
+bggWeight: 3.4
 players: [2, 3, 4]
 andUp: false
 minutes: { min: 60, max: 120 }

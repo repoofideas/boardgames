@@ -1,8 +1,8 @@
 title: "Clue"
 titleKo: "클루"
 level: 1
-bggId:
-bggWeight:
+bggId: 1294
+bggWeight: 1.6
 players: [3, 4, 5, 6]
 andUp: false
 minutes: { min: 45, max: 45 }

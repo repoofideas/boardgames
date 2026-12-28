@@ -2,7 +2,7 @@ title: "Railroad Ink Challenge"
 titleKo:
 level: 1
 bggId:
-bggWeight:
+bggWeight: 2.1
 players: [1, 2, 3, 4]
 andUp: false
 minutes: { min: 15, max: 30 }

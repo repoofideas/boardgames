@@ -1,8 +1,8 @@
 title: "Pandemic Legacy: Season 1"
 titleKo: "팬데믹 레거시: 시즌 1"
 level: 3
-bggId:
-bggWeight:
+bggId: 161936
+bggWeight: 2.83
 players: [2, 3, 4]
 andUp: false
 minutes: { min: 45, max: 60 }

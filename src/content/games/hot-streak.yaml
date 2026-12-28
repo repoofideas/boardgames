@@ -1,8 +1,8 @@
 title: "Hot Streak"
 titleKo: "핫스트릭"
 level: 1
-bggId:
-bggWeight:
+bggId: 446497
+bggWeight: 1.19
 players: [2, 3, 4, 5, 6, 7, 8, 9]
 andUp: false
 minutes: { min: 20, max: 20 }

@@ -1,8 +1,8 @@
 title: "The Search for Planet X"
 titleKo: "행성 X를 찾아서"
 level: 2
-bggId:
-bggWeight:
+bggId: 279537
+bggWeight: 2.4
 players: [1, 2, 3, 4]
 andUp: false
 minutes: { min: 60, max: 75 }

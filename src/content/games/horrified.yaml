@@ -2,7 +2,7 @@ title: "Horrified"
 titleKo: "호러파이드"
 level: 2
 bggId: 282524
-bggWeight:
+bggWeight: 2.0
 players: [1, 2, 3, 4, 5]
 andUp: false
 minutes: { min: 60, max: 60 }

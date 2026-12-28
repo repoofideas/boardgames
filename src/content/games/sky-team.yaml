@@ -1,8 +1,8 @@
 title: "Sky Team"
 titleKo: "스카이 팀"
 level: 2
-bggId:
-bggWeight:
+bggId: 373106
+bggWeight: 2.04
 players: [2]
 andUp: false
 minutes: { min: 15, max: 20 }

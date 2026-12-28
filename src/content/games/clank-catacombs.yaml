@@ -2,7 +2,7 @@ title: "Clank! Catacombs"
 titleKo: "클랭크! 카타콤"
 level: 3
 bggId: 365717
-bggWeight:
+bggWeight: 2.49
 players: [2, 3, 4]
 andUp: false
 minutes: { min: 45, max: 90 }

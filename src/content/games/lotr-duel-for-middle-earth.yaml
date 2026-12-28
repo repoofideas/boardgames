@@ -1,8 +1,8 @@
 title: "The Lord of the Rings: Duel for Middle-earth"
 titleKo: "반지의 제왕: 가운데땅에서의 대결"
 level: 2
-bggId:
-bggWeight:
+bggId: 421006
+bggWeight: 2.1
 players: [2]
 andUp: false
 minutes: { min: 30, max: 45 }

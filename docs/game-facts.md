@@ -8,7 +8,7 @@ Checked December 2026. BoardGameGeek numbers will be compared with these once th
 | Flip 7 | 3 or more | 20 | Retail listing, https://www.target.com/p/-/A-94179127 |
 | Wyrmspan | 1 to 5 | 90 | Publisher, https://store.stonemaiergames.com/products/wyrmspan |
 | Pandemic Legacy: Season 1 | 2 to 4 | 45 to 60 | Publisher, https://zmangames.com/en/products/pandemic-legacy-season-1 and co-designer, https://leacock.com/pandemic-legacy |
-| Wavelength card game | 4 to 12 | 30 | **Unconfirmed.** The publisher’s page for Wavelength 1-10 was unavailable. These come from listings for the original game. Check the box. |
+| Wavelength card game | 2 to 6 or more | 15 | Publisher listing for Wavelength 1-10, https://www.cmyk.games/products/wavelength-1-10 |
 | The Crew: Mission Deep Sea | 2 to 5 | 20 | https://www.boardgames.ca/the-crew-mission-deep-sea.html |
 | Container | 3 to 5 | 45 to 90 | https://www.boardgamebliss.com/products/container-1 (another shop lists 90 to 120 for the deluxe edition) |
 | The Search for Planet X | 1 to 4 | 60 to 75 | Publisher, https://renegadegamestudios.com/the-search-for-planet-x/ |
@@ -31,3 +31,11 @@ Checked December 2026. BoardGameGeek numbers will be compared with these once th
 | The Lord of the Rings: Duel for Middle-earth | 2 | 30 to 45 | https://www.nobleknight.com/P/2148195704 |
 | Everdell Duo | 1 to 2 | 30 to 45 | https://shop.asmodee.ca/en/stg2698en |
 | Railroad Ink Challenge | 1 to 4 | 15 to 30 | https://www.boardgameoracle.com/en-NZ/boardgame/price/oIlI04-plq/railroad-ink-challenge-lush-green-edition |
+
+## Weights
+
+BoardGameGeek weights as shown on https://www.boardgamesbot.com on 27 December 2026, copied by hand while the BoardGameGeek token is pending. Some were rounded there to one decimal. `npm run bgg` will replace them with BoardGameGeek's own figures.
+
+- Wavelength 1-10 and Magical Athlete: Second Wind had no weight yet.
+- Railroad Ink Challenge uses the Lush Green figure (2.1); Shining Yellow is 2.0. Its `bggId` is blank until the edition is known.
+- Arkham Horror uses the original 2016 set.

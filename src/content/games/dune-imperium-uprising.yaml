@@ -2,7 +2,7 @@ title: "Dune: Imperium – Uprising"
 titleKo: "듄: 임페리움 – 봉기"
 level: 4
 bggId: 397598
-bggWeight:
+bggWeight: 3.52
 players: [1, 2, 3, 4, 6]
 andUp: false
 minutes: { min: 60, max: 120 }
