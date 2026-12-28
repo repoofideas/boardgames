@@ -88,7 +88,7 @@ All games as the same box spines, easiest first. No search or filters at this si
 
 ## How games are picked
 
-Each game has a **level** set by the host. The BGG weight is displayed but never changes the level.
+Each game has a **level** set by the host. The BGG weight is displayed and sets the order of every list, but never changes the level. Games without a weight are placed among typical games of their level.
 
 | Level | Games |
 |---|---|

@@ -42,10 +42,11 @@ export const gameSchema = <T extends ZodType>(photo: T) =>
 
 export type Game = z.output<ReturnType<typeof gameSchema<ZodType>>>;
 
-export function toPickGame(id: string, game: Pick<Game, 'level' | 'players' | 'andUp' | 'minutes' | 'askHost'>): PickGame {
+export function toPickGame(id: string, game: Pick<Game, 'level' | 'bggWeight' | 'players' | 'andUp' | 'minutes' | 'askHost'>): PickGame {
   return {
     id,
     level: game.level,
+    weight: game.bggWeight ?? null,
     players: game.players,
     andUp: game.andUp,
     maxMinutes: game.minutes.max,

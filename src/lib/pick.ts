@@ -6,6 +6,8 @@ export type Plan = 'pair' | 'single';
 export interface PickGame {
   id: string;
   level: Level;
+  /** BoardGameGeek weight, when there is one. Used only for ordering. */
+  weight?: number | null;
   /** Supported player counts. May have gaps. */
   players: number[];
   /** Any count above the largest listed also works. */
@@ -30,6 +32,15 @@ const WARM_UP_MINUTES = 30;
 const LIMIT = { half: 30, hour: 60 };
 const MAX_SHORT = 4;
 const MAX_BIG = 3;
+
+/** Where a game with no weight yet goes: among typical games of its level. */
+const TYPICAL_WEIGHT: Record<Level, number> = { 1: 1.3, 2: 2.1, 3: 2.7, 4: 3.5 };
+
+/** Sorts the easiest first. */
+export function byWeight(a: Pick<PickGame, 'id' | 'level' | 'weight'>, b: Pick<PickGame, 'id' | 'level' | 'weight'>): number {
+  const weight = (g: typeof a) => g.weight ?? TYPICAL_WEIGHT[g.level];
+  return weight(a) - weight(b) || a.level - b.level || a.id.localeCompare(b.id);
+}
 
 export function fits(game: PickGame, players: Answers['players']): boolean {
   const most = Math.max(...game.players);
@@ -94,7 +105,7 @@ function pairUp(pool: PickGame[], big: PickGame[], random: () => number) {
 }
 
 function list(games: PickGame[], stretched = false): Picks {
-  const ids = [...games].sort((a, b) => a.level - b.level || a.id.localeCompare(b.id)).map(g => g.id);
+  const ids = [...games].sort(byWeight).map(g => g.id);
   return { kind: 'list', ids, stretched };
 }
 

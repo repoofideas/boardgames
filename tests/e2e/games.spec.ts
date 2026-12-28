@@ -9,8 +9,10 @@ test('browse all lists every game, easiest first', async ({ page }) => {
   const spines = page.locator('.spine');
   await expect(spines).toHaveCount(ids.length);
   await expect(page.getByRole('heading', { level: 1 })).toContainText(String(ids.length));
-  const levels = await spines.evaluateAll(els => els.map(e => Number((e as HTMLElement).dataset.level)));
-  expect(levels).toEqual([...levels].sort());
+  const shown = await spines.evaluateAll(els => els.map(e => (e as HTMLElement).dataset.game!));
+  const weights = shown.map(id => Number(readFileSync(`src/content/games/${id}.yaml`, 'utf8').match(/^bggWeight:\s*([\d.]+)/m)?.[1])).filter(Boolean);
+  expect(weights.length).toBeGreaterThan(1);
+  expect(weights).toEqual([...weights].sort((a, b) => a - b));
 });
 
 test('heavier games are thicker boxes', async ({ page }) => {

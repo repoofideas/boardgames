@@ -34,7 +34,7 @@ test('blank and missing optional fields are both valid', () => {
 
 test('toPickGame keeps what the picker needs', () => {
   expect(toPickGame('cascadia', schema.parse(validGame()))).toEqual({
-    id: 'cascadia', level: 2, players: [1, 2, 3, 4], andUp: false, maxMinutes: 45, askHost: false,
+    id: 'cascadia', level: 2, weight: null, players: [1, 2, 3, 4], andUp: false, maxMinutes: 45, askHost: false,
   });
 });
 

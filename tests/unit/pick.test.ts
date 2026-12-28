@@ -148,3 +148,15 @@ test('empty catalogue gives an empty list', () => {
   expect(pick([], ask(), 1)).toEqual({ kind: 'list', ids: [], stretched: false });
   expect(pick([], ask({ time: 'evening', plan: 'pair' }), 1)).toEqual({ kind: 'list', ids: [], stretched: false });
 });
+
+test('games are ordered by weight, and by level when a game has no weight yet', () => {
+  const base = { players: [2], andUp: false, maxMinutes: 20, askHost: false };
+  const games: PickGame[] = [
+    { ...base, id: 'heavier-easy', level: 1, weight: 2 },
+    { ...base, id: 'lighter-step-up', level: 2, weight: 1.8 },
+    { ...base, id: 'easy-no-weight', level: 1, weight: null },
+    { ...base, id: 'lightest', level: 1, weight: 1 },
+  ];
+  const picks = pick(games, { players: 2, experience: 'new', time: 'half' }, 1);
+  expect(picks).toMatchObject({ kind: 'list', ids: ['lightest', 'easy-no-weight', 'lighter-step-up', 'heavier-easy'] });
+});
