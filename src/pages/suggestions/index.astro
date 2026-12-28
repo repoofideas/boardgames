@@ -46,6 +46,22 @@ const headings = [
 </Page>
 
 <style>
+  /* Boxes land on the shelf from the bottom up. Heavier ones press down more and bounce less. */
+  @media (prefers-reduced-motion: no-preference) {
+    #picks > :global(li.drop) { transform-origin: 50% 100%; animation: drop 560ms calc(var(--turn) * 130ms) both; --bounce: -9px; --squash: 0.985; --tilt: -2.5deg; }
+    #picks > :global(li.drop:nth-child(even)) { --tilt: 2deg; }
+    #picks > :global(li.drop:has([data-level='2'])) { --bounce: -6px; --squash: 0.975; }
+    #picks > :global(li.drop:has([data-level='3'])) { --bounce: -3px; --squash: 0.96; }
+    #picks > :global(li.drop:has([data-level='4'])) { --bounce: -1px; --squash: 0.945; }
+  }
+  @keyframes drop {
+    0% { transform: translateY(-340px) rotate(var(--tilt)); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+    18% { opacity: 1; }
+    56% { transform: none; animation-timing-function: ease-out; }
+    68% { transform: scaleY(var(--squash)); animation-timing-function: ease-out; }
+    84% { transform: translateY(var(--bounce)); animation-timing-function: ease-in; }
+    100% { transform: none; opacity: 1; }
+  }
   .when { margin: 8px 0 6px; font-size: 19px; font-weight: 700; }
 </style>
 
@@ -58,6 +74,16 @@ const headings = [
   const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
   const home = $('#results').dataset.home!;
   const asked = fromQuery(location.search);
+  const arriving = performance.getEntriesByType('navigation').every(n => (n as PerformanceNavigationTiming).type === 'navigate');
+
+  /** Puts boxes on the shelf. The bottom one lands first, as in a real stack. */
+  function place(boxes: HTMLElement[], drop: boolean) {
+    boxes.forEach((li, i) => {
+      li.classList.toggle('drop', drop);
+      li.style.setProperty('--turn', String(boxes.length - 1 - i));
+    });
+    $('#picks').replaceChildren(...boxes);
+  }
 
   if (asked) show(asked);
   else location.replace(home);
@@ -71,13 +97,13 @@ const headings = [
     $<HTMLAnchorElement>('#change').href = home + toQuery(answers, seed);
 
     if (picks.kind === 'list') {
-      $('#picks').append(...picks.ids.map(id => items.get(id)!));
+      place(picks.ids.map(id => items.get(id)!), arriving);
       $(`[data-note=${picks.stretched ? 'stretched' : 'list'}]`).hidden = false;
       return;
     }
 
     let current = 0;
-    const showPair = () => {
+    const showPair = (drop: boolean) => {
       const pair = picks.pairs[current]!;
       for (const li of items.values()) for (const p of li.querySelectorAll<HTMLElement>('.when')) p.hidden = true;
       const chosen = (['opener', 'big'] as const).map(role => {
@@ -85,7 +111,7 @@ const headings = [
         li.querySelector<HTMLElement>(`[data-when=${role}]`)!.hidden = false;
         return li;
       });
-      $('#picks').replaceChildren(...chosen);
+      place(chosen, drop);
 
       const both = games.filter(g => g.id === pair.opener || g.id === pair.big);
       const minutes = { min: 0, max: 0 };
@@ -100,8 +126,8 @@ const headings = [
     $('#another').hidden = picks.pairs.length < 2;
     $('#another button').addEventListener('click', () => {
       current = (current + 1) % picks.pairs.length;
-      showPair();
+      showPair(true);
     });
-    showPair();
+    showPair(arriving);
   }
 </script>

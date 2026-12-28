@@ -2,6 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 
 export async function expectAccessible(page: Page) {
+  // Judge the page as guests read it, once everything has stopped moving.
+  await page.evaluate(() => Promise.allSettled(document.getAnimations().map(a => a.finished)).then(() => {}));
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map(v => `${v.id}: ${v.nodes.map(n => n.target).join(', ')}`)).toEqual([]);
 }

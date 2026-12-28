@@ -43,6 +43,23 @@ const usesBgg = (await allGames()).some(g => g.data.bggWeight);
         };
         var phone = (navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
         window.setLang(saved === 'ko' || saved === 'en' ? saved : phone);
+
+        // The picture that travels between a box and its game's page. Only one box may have the name at a time.
+        function carry(box) {
+          document.querySelectorAll('.spine .art').forEach(function (art) { art.style.viewTransitionName = ''; });
+          if (box) box.querySelector('.art').style.viewTransitionName = 'box-art';
+        }
+        document.addEventListener('click', function (e) {
+          var box = e.target.closest('.spine');
+          if (box) carry(box);
+        }, true);
+        window.addEventListener('pagereveal', function (e) {
+          if (!e.viewTransition || document.querySelector('.cover')) return;
+          var from = window.navigation && navigation.activation && navigation.activation.from;
+          var id = from && from.url && (from.url.match(/\/games\/([^/?#]+)\//) || [])[1];
+          carry(id && document.querySelector('.stack .spine[data-game="' + id + '"]'));
+          e.viewTransition.finished.finally(function () { carry(null); });
+        });
       })();
     </script>
   </head>

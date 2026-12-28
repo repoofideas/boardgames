@@ -74,7 +74,7 @@ const { background, text, panel } = COLOURS[game.colour];
 <style>
   .photo { margin: 0 -18px 18px; overflow: hidden; background: var(--box); }
   .cover { display: grid; justify-items: center; background: var(--panel); }
-  .cover :global(.art) { width: 190px; margin: 18px 0; }
+  .cover :global(.art) { width: 190px; margin: 18px 0; view-transition-name: box-art; }
   .cover span { width: 100%; padding: 14px 24px; background: var(--box); font-size: 30px; font-weight: 900; line-height: 1.1; text-align: center; text-wrap: balance; }
   .photo :global(img) { display: block; width: 100%; height: auto; max-height: 60dvh; object-fit: contain; }
   .title-ko { font-size: 20px; font-weight: 700; }
