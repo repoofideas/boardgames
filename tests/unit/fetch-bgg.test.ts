@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, vi } from 'vitest';
-import { differences, fetchThings, parseThings, setWeight } from '../../scripts/fetch-bgg';
+import { differences, fetchThings, parseThings, setList, setWeight } from '../../scripts/fetch-bgg';
 import { gameSchema } from '../../src/lib/game-schema';
 import { validGame } from './fixture';
 import { z } from 'astro/zod';
@@ -10,7 +10,7 @@ const [cascadia, unrated] = parseThings(xml);
 const game = (over = {}) => gameSchema(z.any()).parse({ ...validGame(), ...over });
 
 test('reads a reply, and treats a weight of 0 as no score yet', () => {
-  expect(cascadia).toEqual({ bggId: 295947, name: 'Cascadia', weight: 1.85, minPlayers: 1, maxPlayers: 4, minMinutes: 30, maxMinutes: 45 });
+  expect(cascadia).toEqual({ bggId: 295947, name: 'Cascadia', weight: 1.85, minPlayers: 1, maxPlayers: 4, minMinutes: 30, maxMinutes: 45, bestWith: [2, 3], lessWith: [4] });
   expect(unrated!.weight).toBeNull();
 });
 
@@ -59,4 +59,9 @@ test('ignores a weight only a few people have voted on', () => {
   const votes = (n: number) => parseThings(xml.replace(/<numweights value="\d+"/g, `<numweights value="${n}"`))[0]!.weight;
   expect(votes(9)).toBeNull();
   expect(votes(10)).toBe(1.85);
+});
+
+test('fills in group sizes, adding the line when a file has none', () => {
+  expect(setList('players: [1, 2]\nbestWith: []   # note\n', 'bestWith', [2])).toBe('players: [1, 2]\nbestWith: [2]   # note\n');
+  expect(setList('players: [1, 2] # all\nx: 1\n', 'bestWith', [2])).toBe('players: [1, 2] # all\nbestWith: [2]\nx: 1\n');
 });

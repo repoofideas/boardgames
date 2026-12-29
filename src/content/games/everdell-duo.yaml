@@ -4,8 +4,11 @@ level: 3
 bggId: 425005
 bggWeight: 2.71
 players: [1, 2]
+bestWith: [2]
+lessWith: []
 andUp: false
 minutes: { min: 30, max: 45 }
+moods: [rivals, puzzle]
 colour: sun
 art: treehouse
 askHost: false

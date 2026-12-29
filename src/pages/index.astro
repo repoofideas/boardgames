@@ -10,8 +10,9 @@ const heading = { en: 'Let’s find you a game', ko: '어떤 게임을 해볼까
 const turns = [
   { en: 'Question 1: players', ko: '질문 1: 인원' },
   { en: 'Question 2: experience', ko: '질문 2: 게임 경험' },
-  { en: 'Question 3: time', ko: '질문 3: 시간' },
-  { en: 'Question 4: the evening', ko: '질문 4: 오늘 밤 계획' },
+  { en: 'Question 3: mood', ko: '질문 3: 분위기' },
+  { en: 'Question 4: time', ko: '질문 4: 시간' },
+  { en: 'Question 5: the evening', ko: '질문 5: 오늘 밤 계획' },
 ];
 const counts = ['1', '2', '3', '4', '5', '6', '7+'];
 ---
@@ -23,7 +24,7 @@ const counts = ['1', '2', '3', '4', '5', '6', '7+'];
       <span class="piece" aria-hidden="true"><svg viewBox="0 0 120 120" set:html={ART.meeple.replace(/fill="#\w+"/, 'fill="#f7bf2a"')} /></span>
       <ol role="list">
         {turns.map((turn, i) => (
-          <li hidden={i === 3}><button type="button"><span aria-hidden="true">{i + 1}</span><span class="spoken"><T {...turn} /></span></button></li>
+          <li hidden={i === 4}><button type="button"><span aria-hidden="true">{i + 1}</span><span class="spoken"><T {...turn} /></span></button></li>
         ))}
         <li class="finish" aria-hidden="true"><svg viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="7" fill="#fff" stroke="#1c1b4d" stroke-width="2" />{[[10, 10], [24, 10], [17, 17], [10, 24], [24, 24]].map(([cx, cy]) => <circle cx={cx} cy={cy} r="3.2" fill="#1c1b4d" />)}</svg></li>
       </ol>
@@ -42,6 +43,18 @@ const counts = ['1', '2', '3', '4', '5', '6', '7+'];
         { value: 'new', en: 'Monopoly, Uno, that sort of thing', ko: '모노폴리, 우노 정도요' },
         { value: 'some', en: 'A few newer ones, like Catan', ko: '카탄 같은 게임도 몇 번 해봤어요' },
         { value: 'lots', en: 'Lots, bring on the big boxes', ko: '많이 해봤어요. 큰 박스로 주세요' },
+      ]}
+    />
+    <Question
+      name="mood"
+      columns={2}
+      question={{ en: 'What are you in the mood for?', ko: '어떤 게임이 끌리세요?' }}
+      options={[
+        { value: 'team', en: 'Working as a team', ko: '한 팀으로 힘 합치기' },
+        { value: 'rivals', en: 'Beating each other', ko: '서로 겨루기' },
+        { value: 'risk', en: 'Luck and bluffing', ko: '운과 배짱' },
+        { value: 'puzzle', en: 'Solving a puzzle', ko: '차분히 머리 쓰기' },
+        { value: 'any', en: 'Surprise us', ko: '아무거나 좋아요' },
       ]}
     />
     <Question
@@ -147,6 +160,7 @@ const counts = ['1', '2', '3', '4', '5', '6', '7+'];
     // The big box is always at the bottom, so stacks grow upwards from it.
     lit('[data-box]', d => Number(d.box) > 3 - boxes);
     lit('[data-when]', d => d.when === answers.get('t'));
+    lit('[data-mood]', d => d.mood === answers.get('mood'));
     lit('[data-plan]', d => d.plan === answers.get('plan'));
   }
 
@@ -160,8 +174,8 @@ const counts = ['1', '2', '3', '4', '5', '6', '7+'];
     button.disabled = !form.checkValidity();
     setTable(new FormData(form));
 
-    const last = evening ? 3 : 2;
-    spaces[3]!.hidden = !evening;
+    const last = evening ? 4 : 3;
+    spaces[4]!.hidden = !evening;
     // A space opens once every question before it has an answer.
     let open = true;
     spaces.forEach((space, i) => {
@@ -182,8 +196,8 @@ const counts = ['1', '2', '3', '4', '5', '6', '7+'];
 
   const earlier = fromQuery(location.search);
   if (earlier) {
-    const { players, experience, time, plan: evening } = earlier.answers;
-    const values = { n: String(players), xp: experience, t: time, plan: evening };
+    const { players, experience, time, plan: evening, mood = 'any' } = earlier.answers;
+    const values = { n: String(players), xp: experience, t: time, plan: evening, mood };
     for (const input of form.querySelectorAll<HTMLInputElement>('input[type=radio]')) {
       input.checked = values[input.name as keyof typeof values] === input.value;
     }

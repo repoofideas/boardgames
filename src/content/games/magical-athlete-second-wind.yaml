@@ -4,8 +4,11 @@ level: 1
 bggId: 482837
 bggWeight: 1.33
 players: [2, 3, 4, 5, 6]
+bestWith: [5, 6]
+lessWith: [2]
 andUp: false
 minutes: { min: 60, max: 60 }
+moods: [risk, rivals]
 colour: blue
 art: flag
 askHost: false

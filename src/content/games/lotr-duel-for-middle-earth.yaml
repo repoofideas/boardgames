@@ -4,8 +4,11 @@ level: 2
 bggId: 421006
 bggWeight: 2.07
 players: [2]
+bestWith: [2]
+lessWith: []
 andUp: false
 minutes: { min: 30, max: 45 }
+moods: [rivals]
 colour: green
 art: ring
 askHost: false

@@ -4,8 +4,11 @@ level: 2
 bggId: 324856
 bggWeight: 2.06
 players: [2, 3, 4, 5]
+bestWith: [4]
+lessWith: [2]
 andUp: false
 minutes: { min: 20, max: 20 }
+moods: [team, puzzle]
 colour: blue
 art: helmet
 askHost: false

@@ -4,8 +4,11 @@ level: 4
 bggId: 359871
 bggWeight: 3.47
 players: [2, 3, 4]
+bestWith: [3, 4]
+lessWith: []
 andUp: false
 minutes: { min: 60, max: 120 }
+moods: [rivals]
 colour: tomato
 art: rocket
 askHost: false

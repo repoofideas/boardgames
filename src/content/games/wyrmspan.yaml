@@ -4,8 +4,11 @@ level: 3
 bggId: 410201
 bggWeight: 2.83
 players: [1, 2, 3, 4, 5]
+bestWith: [3]
+lessWith: [5]
 andUp: false
 minutes: { min: 90, max: 90 }
+moods: [puzzle]
 colour: plum
 art: dragon
 askHost: false

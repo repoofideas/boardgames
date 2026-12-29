@@ -28,6 +28,8 @@ test('the table fills up with the guests and their games', async ({ page }) => {
   await expect(guests(page)).toHaveCount(3);
   await choose(page, 'Lots, bring on the big boxes');
   await expect(boxes(page)).toHaveCount(3);
+  await choose(page, 'Solving a puzzle');
+  await expect(page.locator('.scene g[data-mood=puzzle]')).toBeVisible();
   await choose(page, '1+ hours');
   await expect(page.locator('.scene g[data-when=evening]')).toBeVisible();
 });
@@ -67,7 +69,7 @@ for (const locale of ['en-US', 'ko-KR']) {
     test.use({ locale });
     test('every turn is accessible and keeps the button on screen', async ({ page }) => {
       await page.goto('?n=7&xp=lots&t=evening&plan=pair&s=1');
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 5; i++) {
         await page.locator('#track button').nth(i).click();
         await expectAccessible(page);
         await expect(page.locator('#questions [type=submit]')).toBeInViewport({ ratio: 1 });

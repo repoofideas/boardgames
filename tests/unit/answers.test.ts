@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { fromQuery, toQuery } from '../../src/lib/answers';
 import { allAnswers } from './all-answers';
 
-test('there are 84 answer sets', () => expect(allAnswers).toHaveLength(84));
+test('there are 420 answer sets', () => expect(allAnswers).toHaveLength(420));
 
 test('every answer set survives the trip through the address', () => {
   for (const answers of allAnswers) {
@@ -18,4 +18,10 @@ test.each([
 
 test('ignores a leftover plan on shorter visits', () => {
   expect(fromQuery('?n=4&xp=new&t=hour&plan=pair&s=1')!.answers).toEqual({ players: 4, experience: 'new', time: 'hour' });
+});
+
+test('a link without a mood, or with an unknown one, still works', () => {
+  for (const extra of ['', '&mood=any', '&mood=sleepy']) {
+    expect(fromQuery(`?n=4&xp=new&t=hour${extra}&s=1`)!.answers).toEqual({ players: 4, experience: 'new', time: 'hour' });
+  }
 });

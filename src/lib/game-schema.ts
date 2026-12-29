@@ -1,7 +1,7 @@
 import { z, type ZodType } from 'astro/zod';
 import { ART_NAMES } from './art';
 import { COLOUR_NAMES } from './colours';
-import type { PickGame } from './pick';
+import { MOODS, type PickGame } from './pick';
 
 const line = z.string().trim().min(1, 'is empty');
 const bothLanguages = z.strictObject({ en: line, ko: line });
@@ -26,6 +26,9 @@ export const gameSchema = <T extends ZodType>(photo: T) =>
     bggWeight: optional(z.number().min(1).max(5)),
     players: z.array(z.number().int().positive()).min(1, 'needs at least one player count'),
     andUp: z.boolean().default(false),
+    bestWith: optional(z.array(z.number().int().positive())),
+    lessWith: optional(z.array(z.number().int().positive())),
+    moods: optional(z.array(z.enum(MOODS))),
     minutes: z
       .strictObject({ min: z.number().int().positive(), max: z.number().int().positive() })
       .refine(m => m.min <= m.max, 'min must not be larger than max'),
@@ -45,7 +48,7 @@ export const gameSchema = <T extends ZodType>(photo: T) =>
 
 export type Game = z.output<ReturnType<typeof gameSchema<ZodType>>>;
 
-export function toPickGame(id: string, game: Pick<Game, 'level' | 'bggWeight' | 'players' | 'andUp' | 'minutes' | 'askHost'>): PickGame {
+export function toPickGame(id: string, game: Pick<Game, 'level' | 'bggWeight' | 'players' | 'andUp' | 'minutes' | 'askHost' | 'bestWith' | 'lessWith' | 'moods'>): PickGame {
   return {
     id,
     level: game.level,
@@ -54,5 +57,8 @@ export function toPickGame(id: string, game: Pick<Game, 'level' | 'bggWeight' | 
     andUp: game.andUp,
     maxMinutes: game.minutes.max,
     askHost: game.askHost,
+    bestWith: game.bestWith ?? [],
+    lessWith: game.lessWith ?? [],
+    moods: game.moods ?? [],
   };
 }

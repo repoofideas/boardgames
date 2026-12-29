@@ -4,8 +4,11 @@ level: 4
 bggId: 397598
 bggWeight: 3.54
 players: [2, 3, 4]
+bestWith: [4]
+lessWith: []
 andUp: false
 minutes: { min: 60, max: 120 }
+moods: [rivals]
 colour: sun
 art: dunes
 askHost: false

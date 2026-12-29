@@ -4,8 +4,11 @@ level: 3
 bggId: 338960
 bggWeight: 2.91
 players: [1, 2, 3, 4]
+bestWith: [2]
+lessWith: []
 andUp: false
 minutes: { min: 60, max: 150 }
+moods: [team]
 colour: green
 art: spire
 askHost: false

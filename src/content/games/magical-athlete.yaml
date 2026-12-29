@@ -4,8 +4,11 @@ level: 1
 bggId: 454103
 bggWeight: 1.17
 players: [2, 3, 4, 5, 6]
+bestWith: [5, 6]
+lessWith: [2]
 andUp: false
 minutes: { min: 30, max: 30 }
+moods: [risk, rivals]
 colour: pink
 art: shoe
 askHost: false

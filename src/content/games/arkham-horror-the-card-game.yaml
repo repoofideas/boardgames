@@ -4,8 +4,11 @@ level: 4
 bggId: 359609
 bggWeight: 3.75
 players: [1, 2, 3, 4]
+bestWith: [2]
+lessWith: []
 andUp: false
 minutes: { min: 60, max: 120 }
+moods: [team]
 colour: green
 art: book
 askHost: false

@@ -36,6 +36,7 @@ const headings = [
     </h1>
     <p class="lead" data-note="list" hidden><T en="Easiest at the top. Tap a box to learn more." ko="위에 있을수록 쉬워요. 박스를 눌러보세요." /></p>
     <p class="lead" data-note="stretched" hidden><T en="These run a little longer" ko="조금 더 걸리는 게임이에요" /></p>
+    <p class="lead" data-note="missed" hidden><T en="Not much here matches that mood for your group, so we added other favourites." ko="원하신 분위기에 맞는 게임이 적어서, 다른 게임도 함께 골랐어요." /></p>
     <p class="lead" data-note="pair" hidden aria-live="polite"><T en="" ko="" /></p>
 
     <div class="props" hidden><svg viewBox="0 0 120 52" aria-hidden="true">
@@ -77,6 +78,8 @@ const headings = [
   .props { display: block; width: 104px; height: 45px; margin: 18px 0 0 26px; }
   .props svg { display: block; }
   .props + .stack { margin-top: -1px; }
+  /* This group is exactly the size the game is best with. */
+  :global(.fact.perfect) { padding: 1px 8px 1px 6px; border-radius: 6px; background: #fff; color: var(--ink); }
   .part { display: inline-block; }
   .choose { margin-top: 34px; }
   #choose { width: 100%; background: var(--sun); color: var(--ink); }
@@ -104,7 +107,7 @@ const headings = [
 <script>
   import { fromQuery, toQuery } from '../../lib/answers';
   import { minutesText, type Lang } from '../../lib/format';
-  import { pick, type PickGame } from '../../lib/pick';
+  import { isBest, pick, type PickGame } from '../../lib/pick';
   import { shuffleTo } from '../../lib/shuffle-boxes';
 
   type ShelfGame = PickGame & { minMinutes: number };
@@ -129,6 +132,8 @@ const headings = [
     const games: ShelfGame[] = JSON.parse($('#games').textContent!);
     const items = new Map([...document.querySelectorAll<HTMLElement>('#shelf > li')].map(li => [li.dataset.id!, li]));
     const picks = pick(games, answers, seed);
+    for (const game of games) items.get(game.id)!.querySelector('.best')?.classList.toggle('perfect', isBest(game, answers.players));
+    $('[data-note=missed]').hidden = !picks.missed;
 
     $(`[data-heading="${answers.players}"]`).hidden = false;
     $<HTMLAnchorElement>('#change').href = home + toQuery(answers, seed);

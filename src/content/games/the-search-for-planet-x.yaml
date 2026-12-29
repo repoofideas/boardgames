@@ -4,8 +4,11 @@ level: 2
 bggId: 279537
 bggWeight: 2.43
 players: [1, 2, 3, 4]
+bestWith: [2, 3]
+lessWith: []
 andUp: false
 minutes: { min: 60, max: 75 }
+moods: [puzzle]
 colour: plum
 art: planet
 askHost: false

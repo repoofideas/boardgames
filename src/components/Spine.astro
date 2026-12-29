@@ -4,7 +4,7 @@ import BoxArt from './BoxArt.astro';
 import Sticker from './Sticker.astro';
 import T from './T.astro';
 import { COLOURS } from '../lib/colours';
-import { minutesText, playersText } from '../lib/format';
+import { bestText, minutesText, playersText } from '../lib/format';
 import type { Game } from '../lib/game-schema';
 import { href } from '../lib/href';
 import { ASK_HOST, LEVELS } from '../lib/levels';
@@ -30,6 +30,12 @@ const label = game.askHost ? ASK_HOST : game.level === 4 ? LEVELS[4] : null;
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1h14v3c0 3-3 4-5 6 2 2 5 3 5 6v3H3v-3c0-3 3-4 5-6-2-2-5-3-5-6z" /></svg>
       <T en={minutesText(game, 'en')} ko={minutesText(game, 'ko')} />
     </span>
+    {!!game.bestWith?.length && (game.andUp || game.players.length > 1) && (
+      <span class="fact best">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.8 5.8 6.2.8-4.5 4.4 1.1 6.3L10 15.3l-5.6 3 1.1-6.3L1 7.6l6.2-.8z" /></svg>
+        <T en={bestText(game.bestWith, 'en')} ko={bestText(game.bestWith, 'ko')} />
+      </span>
+    )}
   </span>
 </a>
 

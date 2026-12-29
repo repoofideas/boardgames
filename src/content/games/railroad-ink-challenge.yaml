@@ -4,8 +4,11 @@ level: 1
 bggId: 306882
 bggWeight: 2
 players: [1, 2, 3, 4]
+bestWith: [2]
+lessWith: []
 andUp: false
 minutes: { min: 15, max: 30 }
+moods: [puzzle]
 colour: green
 art: rails
 askHost: false

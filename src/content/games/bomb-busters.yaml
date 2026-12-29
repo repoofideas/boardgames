@@ -4,8 +4,11 @@ level: 2
 bggId: 413246
 bggWeight: 2.01
 players: [2, 3, 4, 5]
+bestWith: [4]
+lessWith: [2]
 andUp: false
 minutes: { min: 20, max: 40 }
+moods: [team, puzzle]
 colour: tomato
 art: bomb
 askHost: false

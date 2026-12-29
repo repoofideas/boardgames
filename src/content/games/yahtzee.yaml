@@ -4,8 +4,11 @@ level: 1
 bggId: 2243
 bggWeight: 1.17
 players: [2]
+bestWith: [3, 4]
+lessWith: [7, 8, 9, 10]
 andUp: true
 minutes: { min: 30, max: 30 }
+moods: [risk]
 colour: blue
 art: dice
 askHost: false

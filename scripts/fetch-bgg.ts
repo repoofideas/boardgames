@@ -1,4 +1,5 @@
 /** Copies weights from BoardGameGeek into the game files, and lists anything else that differs. */
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +12,7 @@ const FOLDER = 'src/content/games';
 const PER_REQUEST = 20;
 /** Fewer votes than this say more about the voters than the game. */
 const ENOUGH_VOTES = 10;
+const ENOUGH_SIZE_VOTES = 5;
 
 export interface Thing {
   bggId: number;
@@ -21,9 +23,27 @@ export interface Thing {
   maxPlayers: number;
   minMinutes: number;
   maxMinutes: number;
+  /** Player counts most voters like best, and those most of them advise against. */
+  bestWith: number[];
+  lessWith: number[];
 }
 
-const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '', isArray: tag => tag === 'item' || tag === 'name' });
+const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '', isArray: (tag, _path, _leaf, isAttribute) => !isAttribute && ['item', 'name', 'poll', 'poll-summary', 'results', 'result'].includes(tag) });
+
+/** Reads BGG's vote on player counts. Counts like "4+" are left out: BGG means "more than the box says". */
+function groupSizes(item: any): Pick<Thing, 'bestWith' | 'lessWith'> {
+  const named = (list: any[] | undefined) => list?.find(p => p.name === 'suggested_numplayers');
+  const rows: { count: number; votes: number[] }[] = (named(item.poll)?.results ?? [])
+    .filter((r: any) => /^\d+$/.test(r.numplayers))
+    .map((r: any) => ({ count: Number(r.numplayers), votes: (r.result ?? []).map((v: any) => Number(v.numvotes)) }))
+    .filter((r: any) => r.votes.reduce((a: number, b: number) => a + b, 0) >= ENOUGH_SIZE_VOTES);
+  const best = String(named(item['poll-summary'])?.result?.find((r: any) => r.name === 'bestwith')?.value ?? '');
+  const ranges = [...best.matchAll(/(\d+)(?:[–-](\d+))?/g)].map(m => [Number(m[1]), Number(m[2] ?? m[1])] as const);
+  return {
+    bestWith: rows.map(r => r.count).filter(n => ranges.some(([a, b]) => n >= a && n <= b)),
+    lessWith: rows.filter(({ votes: [b = 0, r = 0, no = 0] }) => no > b + r).map(r => r.count),
+  };
+}
 
 export function parseThings(xml: string): Thing[] {
   const items: any[] = parser.parse(xml).items?.item ?? [];
@@ -36,6 +56,7 @@ export function parseThings(xml: string): Thing[] {
     maxPlayers: Number(item.maxplayers?.value),
     minMinutes: Number(item.minplaytime?.value),
     maxMinutes: Number(item.maxplaytime?.value),
+    ...groupSizes(item),
   }));
 }
 
@@ -59,6 +80,24 @@ export function setWeight(yaml: string, weight: number): string {
   return yaml.replace(line, m => `bggWeight: ${weight}${/[ \t]{2,}$/.test(m) ? m.match(/[ \t]+$/)![0] : ''}`);
 }
 
+/** Like setWeight, for a list. Older files may not have the line yet, so it goes under `players`. */
+export function setList(yaml: string, field: 'bestWith' | 'lessWith', counts: number[]): string {
+  const value = `${field}: [${counts.join(', ')}]`;
+  const line = new RegExp(`^${field}:[ \\t]*(\\[[^\\]]*\\])?`, 'm');
+  return line.test(yaml) ? yaml.replace(line, value) : yaml.replace(/^players:.*$/m, m => `${m}\n${value}`);
+}
+
+/** From BGG_TOKEN, or from the host's Mac Keychain. Never from a file in this public project. */
+function findToken(): string | undefined {
+  if (process.env.BGG_TOKEN) return process.env.BGG_TOKEN;
+  if (process.platform !== 'darwin') return undefined;
+  try {
+    return execFileSync('security', ['find-generic-password', '-s', 'bgg-token', '-w'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return undefined;
+  }
+}
+
 export async function fetchThings(ids: number[], token: string, get: typeof fetch = fetch, pauseMs = 5000): Promise<Thing[]> {
   const things: Thing[] = [];
   for (let i = 0; i < ids.length; i += PER_REQUEST) {
@@ -73,7 +112,7 @@ export async function fetchThings(ids: number[], token: string, get: typeof fetc
 }
 
 async function main() {
-  const token = process.env.BGG_TOKEN;
+  const token = findToken();
   if (!token) throw new Error('No token found. Put your BoardGameGeek token in BGG_TOKEN first; see the README.');
 
   const schema = gameSchema(z.any());
@@ -90,7 +129,11 @@ async function main() {
       console.log(`${game.title}: skipped, ${game.bggId ? 'BGG has no game with that number' : 'bggId is blank'}`);
       continue;
     }
-    if (thing.weight) writeFileSync(path, setWeight(text, thing.weight));
+    const plays = (n: number) => game.players.includes(n) || (game.andUp && n > Math.max(...game.players));
+    let changed = thing.weight ? setWeight(text, thing.weight) : text;
+    changed = setList(changed, 'lessWith', thing.lessWith.filter(plays));
+    changed = setList(changed, 'bestWith', thing.bestWith.filter(plays));
+    writeFileSync(path, changed);
     console.log(`${game.title}: weight ${thing.weight ?? 'not rated yet'} (BGG calls it "${thing.name}")`);
     for (const d of differences(game, thing)) console.log(`  not changed, please check ${d}`);
   }

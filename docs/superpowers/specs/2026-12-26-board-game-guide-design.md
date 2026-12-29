@@ -48,13 +48,14 @@ Guests scan a QR code and the site opens in the browser. It starts in Korean if 
 | What have you played before? / 어떤 게임을 해보셨어요? | Monopoly, Uno, that sort of thing | 모노폴리, 우노 정도요 |
 | | A few newer ones, like Catan | 카탄 같은 게임도 몇 번 해봤어요 |
 | | Lots, bring on the big boxes | 많이 해봤어요. 큰 박스로 주세요 |
+| What are you in the mood for? / 어떤 게임이 끌리세요? | Working as a team, Beating each other, Luck and bluffing, Solving a puzzle, Surprise us | 한 팀으로 힘 합치기, 서로 겨루기, 운과 배짱, 차분히 머리 쓰기, 아무거나 좋아요 |
 | How long do you want to play? / 얼마나 놀다 가실래요? | Half an hour | 30분 정도 |
 | | About an hour | 1시간 정도 |
 | | 1+ hours | 1시간 이상 |
 
 Nothing is preselected **(my call)**. The "Show us some games / 게임 추천받기" button is enabled once every visible question is answered.
 
-**"1+ hours" adds a fourth question** and a fourth space on the track:
+**"1+ hours" adds a fifth question** and a fifth space on the track:
 
 - "How should the evening go? / 오늘 밤은 어떻게 놀까요?"
 - "A warm-up, then a big one" / "가볍게 몸 풀고, 큰 게임 하나"
@@ -69,6 +70,10 @@ The host asked for this choice; the wording is **my call**. Switching to a short
 **"You pick for us"** shuffles the boxes, puts one on top and announces "Tonight you're playing …!" On a long visit it chooses a pair. It never picks the same one twice in a row.
 
 **Host's pick:** games marked `hostPick` wear a sticker.
+
+**Best group size:** BoardGameGeek voters say which player counts each game is best with, and which it isn't good with. The first come up more often for groups of that size, the second less often. Neither rules a game out.
+
+**Mood** picks among the games that already fit the group, time and experience. With fewer than two matches, other games fill the list and a note says so. Older links without a mood mean "Surprise us".
 
 **Half an hour, or about an hour:** up to four games as a stack of box spines, easiest at the top. Thicker boxes are heavier games. Each box has a small picture drawn for this site that hints at the setting, a visible lid edge, and symbols beside players and time. Games without a photo show the same picture on their page. Each box shows the title, a one-line theme, a one-line description, player count and time.
 

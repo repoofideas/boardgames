@@ -4,8 +4,11 @@ level: 2
 bggId: 373106
 bggWeight: 2.04
 players: [2]
+bestWith: [2]
+lessWith: []
 andUp: false
 minutes: { min: 15, max: 20 }
+moods: [team]
 colour: pink
 art: plane
 askHost: false

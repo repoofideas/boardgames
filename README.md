@@ -26,7 +26,10 @@ To change a game, open its file, click the pencil, edit, and commit.
 | `bggWeight` | The game's BoardGameGeek weight, from 1 to 5. Can be blank. |
 | `players` | Every number of players that works, such as `[2, 3, 4]` |
 | `andUp` | `true` if any larger number works too, otherwise `false` |
+| `bestWith` | Player counts it's best with, such as `[3, 4]`. The site suggests it more often to those groups. Can be left out. |
+| `lessWith` | Player counts it allows but isn't good with. The site suggests it less often to those groups. Can be left out. |
 | `minutes` | Shortest and longest playing time. Use the same number twice if there's only one. |
+| `moods` | How it feels to play: `team` working together, `rivals` beating each other, `risk` luck and bluffing, `puzzle` thinking it through. List all that fit. |
 | `colour` | `sun`, `pink`, `green`, `tomato`, `blue` or `plum` |
 | `art` | The picture on the box: `meeple`, `cards`, `minds`, `hotdog`, `shoe`, `flag`, `dice`, `magnifier`, `tiles`, `rails`, `mountains`, `helmet`, `bomb`, `castle`, `plane`, `ring`, `kraken`, `planet`, `treehouse`, `cargo`, `skyline`, `chest`, `dragon`, `spire`, `globe`, `rocket`, `dunes`, `book`. Can be blank. |
 | `askHost` | `true` means the site never suggests it and tells guests to ask you first |
@@ -40,7 +43,7 @@ To change a game, open its file, click the pencil, edit, and commit.
 | `pickItIf` | Who will enjoy it |
 | `video` | A YouTube link for each language. Leave `ko` blank to show Korean guests the English video. |
 
-The site picks games using `level`, `players`, `minutes` and `askHost`, so those matter most.
+The site picks games using `level`, `players`, `minutes`, `moods` and `askHost`, so those matter most.
 
 ## Add a photo
 
@@ -85,15 +88,15 @@ Needs Node 22.23.4 or newer.
 | `npm test` | Checks the picking rules |
 | `npm run build && npm run e2e` | Tests the whole site in phone-sized browsers (first run `npx playwright install chromium webkit`) |
 | `npm run qr -- https://yourname.github.io/boardgames/` | Makes a printable QR code in the `qr` folder |
-| `npm run bgg` | Fills in weights from BoardGameGeek; see below |
+| `npm run bgg` | Fills in weights and best group sizes from BoardGameGeek; see below |
 
 ## Fill in BoardGameGeek weights
 
 1. Give each game its `bggId`.
-2. Run `read -s BGG_TOKEN && export BGG_TOKEN`, paste your token, and press Enter. It won't show on screen. Never save the token in a file here.
+2. On a Mac, save your token once in the Keychain: run `security add-generic-password -U -a "$USER" -s bgg-token -w`, then paste it when asked. On another computer, run `read -s BGG_TOKEN && export BGG_TOKEN` and paste it. Never save the token in a file here.
 3. Run `npm run bgg`.
 
-It changes only `bggWeight`. If BoardGameGeek has different player counts or times, it lists them for you to decide. Check that the name it prints is the edition you own.
+It changes only `bggWeight`, `bestWith` and `lessWith`. If BoardGameGeek has different player counts or times, it lists them for you to decide. Check that the name it prints is the edition you own.
 
 ## Move to another host
 

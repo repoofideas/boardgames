@@ -4,8 +4,11 @@ level: 3
 bggId: 161936
 bggWeight: 2.83
 players: [2, 3, 4]
+bestWith: [4]
+lessWith: []
 andUp: false
 minutes: { min: 45, max: 60 }
+moods: [team]
 colour: blue
 art: globe
 askHost: true

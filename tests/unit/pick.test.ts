@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { fits, pick, type Answers, type PickGame } from '../../src/lib/pick';
+import { fits, isBest, pick, type Answers, type PickGame } from '../../src/lib/pick';
 
 const g = (id: string, level: PickGame['level'], players: number[], maxMinutes: number, extra: Partial<PickGame> = {}): PickGame => ({
   id, level, players, maxMinutes, andUp: false, askHost: false, ...extra,
@@ -159,4 +159,49 @@ test('games are ordered by weight, and by level when a game has no weight yet', 
   ];
   const picks = pick(games, { players: 2, experience: 'new', time: 'half' }, 1);
   expect(picks).toMatchObject({ kind: 'list', ids: ['lightest', 'easy-no-weight', 'lighter-step-up', 'heavier-easy'] });
+});
+
+describe('best group size', () => {
+  const best = g('best', 1, [2, 3, 4], 20, { bestWith: [4] });
+  const less = g('less', 1, [2, 3, 4], 20, { lessWith: [4] });
+  const plain = ['p1', 'p2', 'p3', 'p4', 'p5'].map(id => g(id, 1, [2, 3, 4], 20));
+  const times = (id: string) => seeds.filter(s => listed([best, less, ...plain], ask(), s).ids.includes(id)).length;
+  test('favours games that shine at this size, without hiding the rest', () => {
+    expect(times('best')).toBeGreaterThan(times('p1'));
+    expect(times('p1')).toBeGreaterThan(times('less'));
+    expect(listed([less], ask()).ids).toEqual(['less']);
+  });
+  test('7 or more counts every larger size', () => {
+    expect(isBest(g('kraken', 2, [5, 6, 7, 8, 9], 90, { bestWith: [8, 9] }), 7)).toBe(true);
+    expect(isBest(g('flip', 1, [3], 20, { andUp: true, bestWith: [5, 6] }), 7)).toBe(false);
+  });
+});
+
+test('a game that only struggles with far bigger groups is not held back for 7', () => {
+  const flip = g('flip', 1, [3], 20, { andUp: true, lessWith: [10, 11] });
+  const plain = ['p1', 'p2', 'p3', 'p4', 'p5'].map(id => g(id, 1, [3], 20, { andUp: true }));
+  expect(seeds.filter(s => listed([flip, ...plain], ask({ players: 7 }), s).ids.includes('flip')).length).toBeGreaterThan(8);
+});
+
+describe('mood', () => {
+  const team = (id: string, level: PickGame['level'] = 1) => g(id, level, [4], 25, { moods: ['team'] });
+  const other = (id: string, level: PickGame['level'] = 1) => g(id, level, [4], 25, { moods: ['risk'] });
+  test('shows only matching games when there are at least two', () => {
+    const r = listed([team('a'), team('b'), other('c')], ask({ mood: 'team' }));
+    expect(r.ids).toEqual(['a', 'b']);
+    expect(r.missed).toBeUndefined();
+  });
+  test('fills up with others when only one matches, and says so', () => {
+    const r = listed([team('a'), other('b'), other('c'), other('d')], ask({ mood: 'team' }));
+    expect(r.ids).toContain('a');
+    expect(r.ids).toHaveLength(3);
+    expect(r.missed).toBe(true);
+  });
+  test('never beats what the group can handle', () => {
+    expect(listed([team('hard', 4), other('easy')], ask({ mood: 'team' }))).toMatchObject({ ids: ['easy'], missed: true });
+  });
+  test('chooses the big game of a pair by mood', () => {
+    const pairs = paired([other('warm'), other('x', 3), team('y', 3), team('z', 3)], ask({ time: 'evening', plan: 'pair', mood: 'team' }));
+    expect(new Set(pairs.map(p => p.big))).toEqual(new Set(['y', 'z']));
+  });
 });

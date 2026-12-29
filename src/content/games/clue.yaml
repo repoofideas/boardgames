@@ -4,8 +4,11 @@ level: 1
 bggId: 1294
 bggWeight: 1.64
 players: [2, 3, 4, 5, 6]
+bestWith: [4, 5]
+lessWith: [2]
 andUp: false
 minutes: { min: 45, max: 45 }
+moods: [puzzle, rivals]
 colour: plum
 art: magnifier
 askHost: false

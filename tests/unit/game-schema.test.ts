@@ -14,6 +14,7 @@ test.each([
   ['unknown colour', { colour: 'beige' }, 'colour'],
   ['half a location', { location: { en: 'Top shelf', ko: null } }, 'location.ko'],
   ['non-YouTube video', { video: { en: 'https://example.com' } }, 'video.en'],
+  ['unknown mood', { moods: ['sleepy'] }, 'moods.0'],
   ['weight above 5', { bggWeight: 6 }, 'bggWeight'],
 ])('rejects %s', (_name, change, path) => {
   const result = schema.safeParse({ ...validGame(), ...change });
@@ -34,7 +35,7 @@ test('blank and missing optional fields are both valid', () => {
 
 test('toPickGame keeps what the picker needs', () => {
   expect(toPickGame('cascadia', schema.parse(validGame()))).toEqual({
-    id: 'cascadia', level: 2, weight: null, players: [1, 2, 3, 4], andUp: false, maxMinutes: 45, askHost: false,
+    id: 'cascadia', level: 2, weight: null, players: [1, 2, 3, 4], andUp: false, maxMinutes: 45, askHost: false, bestWith: [], lessWith: [], moods: [],
   });
 });
 

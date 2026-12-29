@@ -12,14 +12,15 @@ async function answer(page: Page, ...answers: string[]) {
   await expect(page).toHaveURL(/suggestions/);
   await expect(page.locator('#picks .spine').first()).toBeVisible();
 }
-const SHORT = ['4', 'Monopoly, Uno, that sort of thing', 'About an hour'];
-const PAIR = ['4', 'Monopoly, Uno, that sort of thing', '1+ hours', 'A warm-up, then a big one'];
+const SHORT = ['4', 'Monopoly, Uno, that sort of thing', 'Surprise us', 'About an hour'];
+const PAIR = ['4', 'Monopoly, Uno, that sort of thing', 'Surprise us', '1+ hours', 'A warm-up, then a big one'];
 
 test('the button waits for every visible question', async ({ page }) => {
   await page.goto('');
   await expect(go(page)).toBeDisabled();
   await choose(page, '4');
   await choose(page, 'Monopoly, Uno, that sort of thing');
+  await choose(page, 'Surprise us');
   await expect(go(page)).toBeDisabled();
   await choose(page, 'About an hour');
   await expect(go(page)).toBeEnabled();
@@ -31,12 +32,13 @@ test('a long evening asks one more question, and forgets it again', async ({ pag
   await expect(extra).toBeHidden();
   await choose(page, '4');
   await choose(page, 'Monopoly, Uno, that sort of thing');
+  await choose(page, 'Surprise us');
   await choose(page, '1+ hours');
   await expect(extra).toBeVisible();
   await expect(go(page)).toBeDisabled();
   await choose(page, 'Straight to one big game');
   await expect(go(page)).toBeEnabled();
-  await page.getByRole('button', { name: /^Question 3/ }).click();
+  await page.getByRole('button', { name: /^Question 4/ }).click();
   await choose(page, 'About an hour');
   await expect(extra).toBeHidden();
   await choose(page, '1+ hours');
@@ -76,7 +78,7 @@ test('an evening pair shows what to start with, what comes next, and the total',
   await expect(items.nth(1)).toContainText('Then');
   // The total is the two boxes' own times added together.
   const range = async (i: number) => {
-    const n = (await items.nth(i).locator('.facts [lang=en]').last().innerText()).match(/\d+/g)!.map(Number);
+    const n = (await items.nth(i).locator('.fact:nth-child(2) [lang=en]').innerText()).match(/\d+/g)!.map(Number);
     return [n[0]!, n.at(-1)!] as const;
   };
   const [a, b] = [await range(0), await range(1)];
@@ -99,7 +101,7 @@ test('another pair is offered only when there is one', async ({ page }) => {
 });
 
 test('one big game shows a list without pair labels', async ({ page }) => {
-  await answer(page, '4', 'Monopoly, Uno, that sort of thing', '1+ hours', 'Straight to one big game');
+  await answer(page, '4', 'Monopoly, Uno, that sort of thing', 'Surprise us', '1+ hours', 'Straight to one big game');
   await expect(page.locator('#picks .spine').first()).toHaveAttribute('data-level', '3');
   await expect(page.locator('.when:visible')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Show another pair' })).toBeHidden();
@@ -111,14 +113,14 @@ test('says so when games run longer than asked', async ({ page }) => {
     const response = await route.fetch();
     await route.fulfill({ response, body: (await response.text()).replace(/"maxMinutes":\d+/g, '"maxMinutes":200') });
   });
-  await answer(page, '4', 'Monopoly, Uno, that sort of thing', 'Half an hour');
+  await answer(page, '4', 'Monopoly, Uno, that sort of thing', 'Surprise us', 'Half an hour');
   await expect(page.getByText('These run a little longer')).toBeVisible();
   await expect(page.getByText('Easiest at the top.')).toBeHidden();
 });
 
 for (const [n, heading] of [['1', 'Just you'], ['7+', 'Seven or more']] as const) {
   test(`heading for ${n}`, async ({ page }) => {
-    await answer(page, n, 'Monopoly, Uno, that sort of thing', 'About an hour');
+    await answer(page, n, 'Monopoly, Uno, that sort of thing', 'Surprise us', 'About an hour');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(new RegExp(heading), { useInnerText: true });
   });
 }
@@ -136,7 +138,7 @@ test('works by keyboard alone', async ({ page }, info) => {
   await page.getByLabel('1', { exact: true }).focus();
   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
   await expect(page.getByLabel('4', { exact: true })).toBeChecked();
-  for (const question of ['What have you played before?', 'How long do you want to play?']) {
+  for (const question of ['What have you played before?', 'What are you in the mood for?', 'How long do you want to play?']) {
     await page.keyboard.press('Tab');
     await expect(page.getByRole('button', { name: 'Next' })).toBeFocused();
     await page.keyboard.press('Enter');
@@ -169,4 +171,31 @@ test.describe('without JavaScript', () => {
     await page.goto('suggestions/');
     await expect(page.getByRole('link', { name: /^Browse all \d+ games$/ })).toBeVisible();
   });
+});
+
+test('the mood shapes the suggestions, and is remembered', async ({ page }) => {
+  await answer(page, '4', 'Monopoly, Uno, that sort of thing', 'Working as a team', 'About an hour');
+  await expect(page).toHaveURL(/mood=team/);
+  const games = JSON.parse((await page.locator('#games').textContent())!) as { id: string; moods: string[] }[];
+  for (const id of await shown(page)) expect(games.find(g => g.id === id)!.moods).toContain('team');
+  await page.getByRole('link', { name: 'Change answers' }).click();
+  await expect(page.getByLabel('Working as a team')).toBeChecked();
+});
+
+test('says so when few games match the mood', async ({ page }) => {
+  await page.route('**/suggestions/**', async route => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace(/"moods":\[[^\]]*\]/g, '"moods":[]') });
+  });
+  await page.goto('suggestions/?n=4&xp=new&t=hour&mood=team&s=1');
+  await expect(page.getByText('Not much here matches that mood')).toBeVisible();
+});
+
+test('points out games that are best at this group size', async ({ page }) => {
+  await page.goto('suggestions/?n=4&xp=new&t=hour&s=1');
+  await expect(page.locator('#picks .spine').first()).toBeVisible();
+  const games = JSON.parse((await page.locator('#games').textContent())!) as { id: string; bestWith: number[] }[];
+  const best = (await shown(page)).filter(id => games.find(g => g.id === id)!.bestWith.includes(4));
+  const marked = await page.locator('#picks .spine:has(.perfect)').evaluateAll(els => els.map(e => (e as HTMLElement).dataset.game));
+  expect(marked).toEqual(best);
 });

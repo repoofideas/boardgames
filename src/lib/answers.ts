@@ -1,4 +1,4 @@
-import type { Answers, Experience, Plan, Time } from './pick';
+import { MOODS, type Answers, type Experience, type Plan, type Time } from './pick';
 
 const EXPERIENCES: Experience[] = ['new', 'some', 'lots'];
 const TIMES: Time[] = ['half', 'hour', 'evening'];
@@ -8,6 +8,7 @@ const PLANS: Plan[] = ['pair', 'single'];
 export function toQuery(answers: Answers, seed: number): string {
   const query = new URLSearchParams({ n: String(answers.players), xp: answers.experience, t: answers.time });
   if (answers.time === 'evening' && answers.plan) query.set('plan', answers.plan);
+  if (answers.mood) query.set('mood', answers.mood);
   query.set('s', String(seed));
   return `?${query}`;
 }
@@ -27,5 +28,8 @@ export function fromQuery(search: string): { answers: Answers; seed: number } | 
     if (!plan) return null;
     answers.plan = plan;
   }
+  // Older links have no mood, and guests may not mind: both mean anything goes.
+  const mood = MOODS.find(x => x === query.get('mood'));
+  if (mood) answers.mood = mood;
   return { answers, seed: Number(s) };
 }

@@ -4,8 +4,11 @@ level: 3
 bggId: 453740
 bggWeight: 2.88
 players: [3, 4, 5]
+bestWith: [5]
+lessWith: [3]
 andUp: false
 minutes: { min: 90, max: 120 }
+moods: [rivals]
 colour: blue
 art: cargo
 askHost: false

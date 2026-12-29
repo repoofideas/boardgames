@@ -8,7 +8,10 @@ bggId:                # The number in the game's BoardGameGeek address. You can 
 bggWeight:            # BoardGameGeek weight, from 1 to 5. You can leave this blank.
 players: [2, 3, 4]    # Every number of players that works
 andUp: false          # true if it also works with any larger number
+bestWith: []          # Player counts it's best with. `npm run bgg` fills this in, or you can.
+lessWith: []          # Player counts it works with, but not well
 minutes: { min: 30, max: 45 }
+moods: []             # Any of team, rivals, risk, puzzle. Such as [team, puzzle]
 colour: green         # sun, pink, green, tomato, blue or plum
 art:                  # The picture on the box, such as dice or castle. The README lists them. Blank shows a wooden player piece.
 askHost: false        # true = never suggested, and marked "Ask the host first"

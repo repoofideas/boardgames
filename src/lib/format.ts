@@ -17,6 +17,12 @@ export function playersText(game: { players: number[]; andUp: boolean }, lang: L
   return `${parts.join(', or ')} ${counts.length === 1 && counts[0] === 1 ? 'player' : 'players'}`;
 }
 
+export function bestText(bestWith: number[], lang: Lang): string {
+  const [first, last] = [Math.min(...bestWith), Math.max(...bestWith)];
+  if (lang === 'ko') return `${first === last ? first : `${first}~${last}`}명이 딱 좋아요`;
+  return `Best with ${first === last ? first : `${first} ${last === first + 1 ? 'or' : 'to'} ${last}`}`;
+}
+
 export function minutesText(game: { minutes: { min: number; max: number } }, lang: Lang): string {
   const { min, max } = game.minutes;
   if (lang === 'ko') return min === max ? `${min}분` : `${min}~${max}분`;

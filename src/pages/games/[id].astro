@@ -6,7 +6,7 @@ import T from '../../components/T.astro';
 import Weight from '../../components/Weight.astro';
 import Page from '../../layouts/Page.astro';
 import { COLOURS } from '../../lib/colours';
-import { minutesText, playersText } from '../../lib/format';
+import { bestText, minutesText, playersText } from '../../lib/format';
 import { allGames } from '../../lib/games';
 import { href } from '../../lib/href';
 import { ASK_HOST } from '../../lib/levels';
@@ -43,7 +43,8 @@ const { background, text, panel } = COLOURS[game.colour];
   </section>
 
   <dl class="facts" data-section="facts">
-    <div><dt><T en="Players" ko="인원" /></dt><dd><T en={playersText(game, 'en')} ko={playersText(game, 'ko')} /></dd></div>
+    <div><dt><T en="Players" ko="인원" /></dt><dd><T en={playersText(game, 'en')} ko={playersText(game, 'ko')} /></dd>
+      {!!game.bestWith?.length && (game.andUp || game.players.length > 1) && <dd class="best"><T en={bestText(game.bestWith, 'en')} ko={bestText(game.bestWith, 'ko')} /></dd>}</div>
     <div><dt><T en="Time" ko="플레이 시간" /></dt><dd><T en={minutesText(game, 'en')} ko={minutesText(game, 'ko')} /></dd></div>
   </dl>
 
@@ -88,4 +89,5 @@ const { background, text, panel } = COLOURS[game.colour];
   .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   dt { font-size: 16px; }
   dd { font-size: 21px; font-weight: 900; line-height: 1.2; }
+  dd.best { font-size: 16px; font-weight: 500; margin-top: 2px; }
 </style>

@@ -4,8 +4,11 @@ level: 3
 bggId: 365717
 bggWeight: 2.49
 players: [2, 3, 4]
+bestWith: [3]
+lessWith: []
 andUp: false
 minutes: { min: 45, max: 90 }
+moods: [risk, rivals]
 colour: sun
 art: chest
 askHost: false

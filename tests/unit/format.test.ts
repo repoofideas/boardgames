@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { minutesText, playersText } from '../../src/lib/format';
+import { bestText, minutesText, playersText } from '../../src/lib/format';
 
 test.each([
   [[1, 2, 3, 4], false, '1 to 4 players', '1~4명'],
@@ -21,4 +21,11 @@ test.each([
 ])('minutesText %i-%i', (min, max, en, ko) => {
   expect(minutesText({ minutes: { min, max } }, 'en')).toBe(en);
   expect(minutesText({ minutes: { min, max } }, 'ko')).toBe(ko);
+});
+
+test.each([
+  [[4], '4', '4명'], [[3, 4], '3 or 4', '3~4명'], [[8, 9, 10, 11], '8 to 11', '8~11명'],
+])('bestText %j', (counts, en, ko) => {
+  expect(bestText(counts, 'en')).toBe(`Best with ${en}`);
+  expect(bestText(counts, 'ko')).toBe(`${ko}이 딱 좋아요`);
 });
