@@ -2,7 +2,7 @@ title: "Rolling Heights"
 titleKo:
 level: 3
 bggId: 331820
-bggWeight: 2.6
+bggWeight: 2.56
 players: [2, 3, 4]
 andUp: false
 minutes: { min: 45, max: 60 }

@@ -54,3 +54,9 @@ test('says plainly when the token is refused, without showing it', async () => {
   expect((error as Error).message).toContain('refused the token');
   expect((error as Error).message).not.toContain('secret');
 });
+
+test('ignores a weight only a few people have voted on', () => {
+  const votes = (n: number) => parseThings(xml.replace(/<numweights value="\d+"/g, `<numweights value="${n}"`))[0]!.weight;
+  expect(votes(9)).toBeNull();
+  expect(votes(10)).toBe(1.85);
+});

@@ -2,7 +2,7 @@ title: "Wyrmspan"
 titleKo:
 level: 3
 bggId: 410201
-bggWeight: 2.82
+bggWeight: 2.83
 players: [1, 2, 3, 4, 5]
 andUp: false
 minutes: { min: 90, max: 90 }

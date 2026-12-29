@@ -2,7 +2,7 @@ title: "Flip 7"
 titleKo: "플립 7"
 level: 1
 bggId: 420087
-bggWeight: 1.0
+bggWeight: 1.04
 players: [3]
 andUp: true
 minutes: { min: 20, max: 20 }

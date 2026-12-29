@@ -2,7 +2,7 @@ title: "Magical Athlete"
 titleKo: "야단법석 달리기"
 level: 1
 bggId: 454103
-bggWeight: 1.15
+bggWeight: 1.17
 players: [2, 3, 4, 5, 6]
 andUp: false
 minutes: { min: 30, max: 30 }

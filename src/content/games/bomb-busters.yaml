@@ -2,7 +2,7 @@ title: "Bomb Busters"
 titleKo: "봄버스터즈"
 level: 2
 bggId: 413246
-bggWeight: 2.0
+bggWeight: 2.01
 players: [2, 3, 4, 5]
 andUp: false
 minutes: { min: 20, max: 40 }

@@ -9,11 +9,13 @@ import { gameSchema, type Game } from '../src/lib/game-schema';
 
 const FOLDER = 'src/content/games';
 const PER_REQUEST = 20;
+/** Fewer votes than this say more about the voters than the game. */
+const ENOUGH_VOTES = 10;
 
 export interface Thing {
   bggId: number;
   name: string;
-  /** Null when nobody has rated it yet. */
+  /** Null when too few people have rated it. */
   weight: number | null;
   minPlayers: number;
   maxPlayers: number;
@@ -25,10 +27,11 @@ const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '',
 
 export function parseThings(xml: string): Thing[] {
   const items: any[] = parser.parse(xml).items?.item ?? [];
+  const weight = (ratings: any) => Number(ratings?.numweights?.value ?? 0) < ENOUGH_VOTES ? null : Math.round(Number(ratings.averageweight.value) * 100) / 100 || null;
   return items.map(item => ({
     bggId: Number(item.id),
     name: String(item.name?.find((n: any) => n.type === 'primary')?.value ?? ''),
-    weight: Math.round(Number(item.statistics?.ratings?.averageweight?.value ?? 0) * 100) / 100 || null,
+    weight: weight(item.statistics?.ratings),
     minPlayers: Number(item.minplayers?.value),
     maxPlayers: Number(item.maxplayers?.value),
     minMinutes: Number(item.minplaytime?.value),

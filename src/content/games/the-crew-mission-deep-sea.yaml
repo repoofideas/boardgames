@@ -2,7 +2,7 @@ title: "The Crew: Mission Deep Sea"
 titleKo: "딥 씨 크루"
 level: 2
 bggId: 324856
-bggWeight: 2.05
+bggWeight: 2.06
 players: [2, 3, 4, 5]
 andUp: false
 minutes: { min: 20, max: 20 }

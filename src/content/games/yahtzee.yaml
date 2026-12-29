@@ -2,7 +2,7 @@ title: "Yahtzee"
 titleKo: "야찌"
 level: 1
 bggId: 2243
-bggWeight: 1.2
+bggWeight: 1.17
 players: [2]
 andUp: true
 minutes: { min: 30, max: 30 }

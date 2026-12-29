@@ -34,9 +34,9 @@ Checked December 2026. BoardGameGeek numbers will be compared with these once th
 
 ## Weights
 
-BoardGameGeek weights as shown on https://www.boardgamesbot.com on 27 December 2026, copied by hand while the BoardGameGeek token is pending. Some were rounded there to one decimal. `npm run bgg` will replace them with BoardGameGeek's own figures.
+BoardGameGeek weights fetched from its own API with `npm run bgg` on 29 December 2026.
 
-- Wavelength 1-10 and Magical Athlete: Second Wind had no weight yet.
+- Wavelength 1-10 has no weight: only one person had voted. Scores need at least 10 votes.
 - Railroad Ink Challenge is the Shining Yellow edition (2.0).
-- Arkham Horror uses the 2016 set's weight and `bggId`, because the later 1 to 4 player set has no weight listed.
+- Arkham Horror is the Revised Core Set, the one for 1 to 4 players.
 - Second Wind can be played without the original Magical Athlete (confirmed by the host).

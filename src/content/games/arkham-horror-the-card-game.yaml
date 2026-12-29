@@ -1,8 +1,8 @@
 title: "Arkham Horror: The Card Game"
 titleKo: "아컴 호러: 카드 게임"
 level: 4
-bggId: 205637
-bggWeight: 3.57
+bggId: 359609
+bggWeight: 3.75
 players: [1, 2, 3, 4]
 andUp: false
 minutes: { min: 60, max: 120 }

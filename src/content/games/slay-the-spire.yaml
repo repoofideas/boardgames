@@ -2,7 +2,7 @@ title: "Slay the Spire: The Board Game"
 titleKo: "슬레이 더 스파이어: 보드게임"
 level: 3
 bggId: 338960
-bggWeight: 2.9
+bggWeight: 2.91
 players: [1, 2, 3, 4]
 andUp: false
 minutes: { min: 60, max: 150 }

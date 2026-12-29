@@ -2,7 +2,7 @@ title: "Container"
 titleKo: "컨테이너"
 level: 3
 bggId: 453740
-bggWeight: 2.9
+bggWeight: 2.88
 players: [3, 4, 5]
 andUp: false
 minutes: { min: 90, max: 120 }

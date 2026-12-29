@@ -2,7 +2,7 @@ title: "Arcs"
 titleKo: "아크스"
 level: 4
 bggId: 359871
-bggWeight: 3.4
+bggWeight: 3.47
 players: [2, 3, 4]
 andUp: false
 minutes: { min: 60, max: 120 }

@@ -2,7 +2,7 @@ title: "Magical Athlete: Second Wind"
 titleKo:
 level: 1
 bggId: 482837
-bggWeight:
+bggWeight: 1.33
 players: [2, 3, 4, 5, 6]
 andUp: false
 minutes: { min: 60, max: 60 }

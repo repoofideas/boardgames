@@ -47,3 +47,7 @@ body.table { --edge: #fff; color: var(--ink); overflow-x: clip; background: #874
 .table .screen { isolation: isolate; }
 .table .links, .table .credit { color: #fff; }
 .table .choose :focus-visible, .table .links :focus-visible, .table .credit :focus-visible { outline-color: #fff; }
+
+/* BoardGameGeek asks for its logo wherever its data is shown. Its dark lettering needs a white tile. */
+.credit a { display: inline-grid; justify-items: center; gap: 6px; }
+.credit img { padding: 6px 10px; box-sizing: content-box; border-radius: 8px; background: #fff; }

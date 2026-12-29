@@ -8,6 +8,7 @@ import '@fontsource/noto-sans-kr/500.css';
 import '@fontsource/noto-sans-kr/700.css';
 import '@fontsource/noto-sans-kr/900.css';
 import '../styles/global.css';
+import bggLogo from '../assets/powered-by-bgg.png';
 import T from '../components/T.astro';
 import { allGames } from '../lib/games';
 
@@ -74,7 +75,7 @@ const usesBgg = (await allGames()).some(g => g.data.bggWeight);
       <main><slot /></main>
       {usesBgg && (
         <footer class="credit">
-          <a href="https://boardgamegeek.com"><T en="Weights from BoardGameGeek" ko="난이도 점수 출처: BoardGameGeek" /></a>
+          <a href="https://boardgamegeek.com"><img src={bggLogo.src} width="150" height="44" alt="Powered by BGG" /><T en="Weights from BoardGameGeek" ko="난이도 점수 출처: BoardGameGeek" /></a>
         </footer>
       )}
     </div>
