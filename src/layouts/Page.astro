@@ -67,7 +67,7 @@ const usesBgg = (await allGames()).some(g => g.data.bggWeight || coverFor(g.data
   <body class:list={{ wide }}>
     <div class="screen">
       <header class="top">
-      {!home && <a class="brand" href={href('/')}><T en="Let’s play" ko="게임할까요?" /></a>}
+      {!home && <a class="brand" href={href('/')}><T en="Let’s play" ko="놀아볼까요?" /></a>}
       <nav class="lang" aria-label="Language / 언어">
         <button type="button" data-set-lang="en" lang="en" aria-pressed="true">English</button>
         <button type="button" data-set-lang="ko" lang="ko" aria-pressed="false">한국어</button>
