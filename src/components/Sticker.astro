@@ -3,15 +3,11 @@
 import T from './T.astro';
 
 interface Props { size?: number; }
-const { size = 60 } = Astro.props;
+const { size = 62 } = Astro.props;
 ---
-<span class="sticker" style={`--size:${size}px`}>
-  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="48" fill="#7d5516" /><circle cx="50" cy="48" r="48" fill="#d6a859" /><circle cx="50" cy="48" r="41" fill="none" stroke="#101c33" stroke-width="1.6" /><path d="M7 38A44 44 0 0 1 58 5L30 87A44 44 0 0 1 7 38z" fill="#fff" opacity="0.22" /></svg>
-  <span class="words"><T en="Host’s pick" ko="집주인 추천" /></span>
-</span>
+<span class="sticker" style={`--size:${size}px`}><T en="Host’s pick" ko="집주인 추천" /></span>
 
 <style>
-  .sticker { position: relative; display: grid; place-items: center; width: var(--size); height: var(--size); transform: rotate(7deg); color: var(--ink); }
-  svg { position: absolute; inset: 0; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.45)); }
-  .words { position: relative; width: min-content; font-size: calc(var(--size) * 0.2); font-family: var(--display); font-weight: 700; line-height: 1; overflow-wrap: normal; text-align: center; }
+  .sticker { display: grid; place-items: center; width: var(--size); height: var(--size); border-radius: 50%; background: var(--accent); color: #fff; font-size: calc(var(--size) * 0.215); font-weight: 700; line-height: 1; letter-spacing: -0.03em; text-align: center; text-transform: uppercase; transform: rotate(-9deg); }
+  .sticker :global([data-t]) { width: min-content; overflow-wrap: normal; }
 </style>

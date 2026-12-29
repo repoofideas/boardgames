@@ -16,17 +16,17 @@ const turns = [
 ];
 const counts = ['1', '2', '3', '4', '5', '6', '7+'];
 ---
-<Page title={heading} dark>
+<Page title={heading} home>
   <form action={href('/suggestions/')} method="get" id="questions">
-    <h1><T {...heading} /></h1>
+    <h1><T en="Let’s play" ko="게임할까요?" /></h1>
     <OpeningScene />
     <div id="track" hidden>
-      <span class="piece" aria-hidden="true"><svg viewBox="0 0 120 120" set:html={ART.meeple.replace(/fill="#\w+"/, 'fill="#d6a859"')} /></span>
+      <span class="piece" aria-hidden="true"><svg viewBox="0 0 120 120" set:html={ART.meeple.replace(/fill="#\w+"/, 'fill="#1f3bff"')} /></span>
       <ol role="list">
         {turns.map((turn, i) => (
           <li hidden={i === 4}><button type="button"><span aria-hidden="true">{i + 1}</span><span class="spoken"><T {...turn} /></span></button></li>
         ))}
-        <li class="finish" aria-hidden="true"><svg viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="7" fill="#fff" stroke="#1c1b4d" stroke-width="2" />{[[10, 10], [24, 10], [17, 17], [10, 24], [24, 24]].map(([cx, cy]) => <circle cx={cx} cy={cy} r="3.2" fill="#1c1b4d" />)}</svg></li>
+        <li class="finish" aria-hidden="true"><svg viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="7" fill="#fff" stroke="#0a0a0a" stroke-width="2" />{[[10, 10], [24, 10], [17, 17], [10, 24], [24, 24]].map(([cx, cy]) => <circle cx={cx} cy={cy} r="3.2" fill="#0a0a0a" />)}</svg></li>
       </ol>
     </div>
     <div class="turns">
@@ -80,34 +80,39 @@ const counts = ['1', '2', '3', '4', '5', '6', '7+'];
       <button type="button" id="next" hidden><T en="Next" ko="다음" /></button>
     </div>
     <input type="hidden" name="s" value="1" />
-    <button class="button brass" type="submit"><T en="Show us some games" ko="게임 추천받기" /></button>
+    <button class="button" type="submit"><T en="Show us some games" ko="게임 추천받기" /></button>
   </form>
   <p class="links"><a href={href('/games/')}><T en="Browse all games" ko="게임 모두 보기" /></a></p>
 </Page>
 
 <style>
   form { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  /* The name fills the page from edge to edge. */
+  h1 { --page: min(100vw, 480px) - 36px; font-size: calc((var(--page)) * 0.2185); line-height: 0.86; letter-spacing: -0.06em; white-space: nowrap; }
+  html[lang='ko'] h1 { font-size: calc((var(--page)) * 0.218); line-height: 1; letter-spacing: -0.07em; }
   .turns { position: relative; }
-  .button { margin-top: auto; }
-  #next { position: absolute; top: -9px; right: 0; min-height: 44px; padding: 0 4px; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-  #track { position: relative; padding-top: 30px; }
+  .button { width: 100%; }
+  .button:disabled { background: #ececec; color: #6b6b6b; cursor: default; }
+  #next { position: absolute; top: -13px; right: 0; min-height: 44px; padding: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  #track { position: relative; padding-top: 24px; }
   ol { list-style: none; padding: 0; display: flex; }
   li { position: relative; flex: 1; display: flex; justify-content: center; }
-  li:not(.finish)::after { content: ''; position: absolute; top: 21px; left: calc(50% + 22px); right: calc(-50% + 22px); border-top: 1.5px solid rgb(255 255 255 / 0.35); }
-  li button { width: 44px; height: 44px; border-radius: 50%; background: var(--moss); color: #fff; font-family: var(--display); font-weight: 700; }
+  li:not(.finish)::after { content: ''; position: absolute; top: 21px; left: calc(50% + 17px); right: calc(-50% + 17px); border-top: var(--line); }
+  li button { display: grid; place-items: center; width: 44px; height: 44px; background: none; font-size: 15px; font-weight: 700; }
+  li button > span:first-child { display: grid; place-items: center; width: 30px; height: 30px; border: var(--line); border-radius: 50%; background: var(--paper); }
   li button:disabled { cursor: default; }
-  li.answered button { background: var(--brass); color: var(--ink); }
-  li button[aria-current] { box-shadow: 0 0 0 3px #0d2521, 0 0 0 5px var(--brass); }
-  .finish svg { width: 40px; height: 44px; }
+  li button:disabled > span:first-child { border-color: #9a9a9a; color: #6b6b6b; }
+  li.answered button > span:first-child { background: var(--ink); color: #fff; }
+  li button[aria-current] > span:first-child { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .finish svg { width: 30px; height: 44px; }
   .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .piece { position: absolute; z-index: 1; top: 0; left: calc((var(--at, 0) + 0.5) / var(--spaces, 4) * 100%); width: 36px; margin-left: -18px; pointer-events: none; }
+  .piece { position: absolute; z-index: 1; top: 0; left: calc((var(--at, 0) + 0.5) / var(--spaces, 4) * 100%); width: 32px; margin-left: -16px; pointer-events: none; }
   .piece svg { display: block; }
   @media (prefers-reduced-motion: no-preference) {
-    .piece { transition: left 380ms ease-in-out; }
-    .turns.step :global(fieldset:not([hidden])) { animation: deal 320ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+    .piece { transition: left 380ms cubic-bezier(0.6, 0, 0.2, 1); }
+    .turns.step :global(fieldset:not([hidden])) { animation: deal 340ms cubic-bezier(0.2, 0.8, 0.2, 1); }
   }
-  @keyframes deal { from { transform: translateX(60px) rotate(2deg); opacity: 0; } }
-  .button:disabled { box-shadow: none; background: var(--moss); color: #fff; cursor: default; }
+  @keyframes deal { from { transform: translateX(28px); opacity: 0; } }
 </style>
 
 <script>
@@ -156,8 +161,8 @@ const counts = ['1', '2', '3', '4', '5', '6', '7+'];
     const lit = (selector: string, on: (data: DOMStringMap) => boolean) =>
       scene.querySelectorAll<SVGElement>(selector).forEach(el => el.classList.toggle('on', on(el.dataset)));
     lit('[data-guest]', d => Number(d.guest) <= Number(answers.get('n')));
-    // The big box is always at the bottom, so stacks grow upwards from it.
-    lit('[data-box]', d => Number(d.box) > 3 - boxes);
+    // More experience brings out bigger games.
+    lit('[data-box]', d => Number(d.box) <= boxes);
     lit('[data-when]', d => d.when === answers.get('t'));
     lit('[data-mood]', d => d.mood === answers.get('mood'));
     lit('[data-plan]', d => d.plan === answers.get('plan'));

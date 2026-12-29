@@ -15,9 +15,9 @@ test('browse all lists every game, easiest first', async ({ page }) => {
   expect(weights).toEqual([...weights].sort((a, b) => a - b));
 });
 
-test('heavier games are thicker boxes', async ({ page }) => {
+test('heavier games stand on thicker lines', async ({ page }) => {
   await page.goto('games/');
-  const depth = (id: string) => page.locator(`[data-game=${id}]`).evaluate(e => parseFloat(getComputedStyle(e, '::after').height));
+  const depth = (id: string) => page.locator(`[data-game=${id}] .picture`).evaluate(e => parseFloat(getComputedStyle(e, '::after').height));
   const [flip, cascadia, wyrmspan, arcs] = await Promise.all(['flip-7', 'cascadia', 'wyrmspan', 'arcs'].map(depth));
   expect([flip, cascadia, wyrmspan, arcs]).toEqual([flip, cascadia, wyrmspan, arcs].sort((a, b) => a! - b!));
   expect(new Set([flip, cascadia, wyrmspan, arcs]).size).toBe(4);
@@ -39,7 +39,7 @@ test('a game page has its sections in order', async ({ page }) => {
   await page.goto('games/cascadia/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Cascadia/);
   const order = await page.locator('[data-section]').evaluateAll(els => els.map(e => (e as HTMLElement).dataset.section));
-  expect(order).toEqual(['photo', 'title', 'description', 'theme', 'facts', 'weight', 'what-you-do', 'pick-it-if', 'video']);
+  expect(order).toEqual(['title', 'description', 'photo', 'facts', 'weight', 'theme', 'what-you-do', 'pick-it-if', 'video']);
   await expect(page.locator('[data-section=facts]')).toContainText('1 to 6 players');
   await expect(page.locator('[data-section=facts]')).toContainText('30 to 45 min');
 });

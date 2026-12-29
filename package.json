@@ -18,7 +18,7 @@
     "test:launch": "vitest run --config vitest.launch.config.ts"
   },
   "dependencies": {
-    "@fontsource/hahmlet": "^6.0.1",
+    "@fontsource-variable/host-grotesk": "^6.0.0",
     "@fontsource/ibm-plex-sans-kr": "^6.0.1",
     "astro": "^7.5.3"
   },

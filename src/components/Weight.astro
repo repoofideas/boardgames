@@ -23,9 +23,10 @@ const score = game.bggWeight ? (Math.round(game.bggWeight * 10) / 10).toFixed(1)
 </section>
 
 <style>
-  .weight { padding: 14px 0; border-block: 1.5px solid var(--brass); }
-  p { margin-top: 4px; }
+  .weight { margin-top: 26px; }
+  p { margin-top: 3px; }
   .score { font-weight: 600; }
-  .bar { height: 9px; margin: 6px 0 10px; background: #c9d4cd; /* Five steps, one for each point. */ mask: repeating-linear-gradient(90deg, #000 0 calc(20% - 5px), transparent calc(20% - 5px) 20%); }
-  .bar div { height: 100%; background: var(--forest); }
+  /* Five steps, one for each point. */
+  .bar { height: 10px; margin: 8px 0 10px; background: #d9d9d9; mask: repeating-linear-gradient(90deg, #000 0 calc(20% - 3px), transparent calc(20% - 3px) 20%); }
+  .bar div { height: 100%; background: var(--ink); }
 </style>

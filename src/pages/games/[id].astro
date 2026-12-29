@@ -4,8 +4,6 @@ import Sticker from '../../components/Sticker.astro';
 import T from '../../components/T.astro';
 import Weight from '../../components/Weight.astro';
 import Page from '../../layouts/Page.astro';
-import { coverFor } from '../../lib/covers';
-import { COLOURS } from '../../lib/colours';
 import { minutesText, playersText } from '../../lib/format';
 import { allGames } from '../../lib/games';
 import { href } from '../../lib/href';
@@ -16,17 +14,8 @@ export async function getStaticPaths() {
 }
 const { game } = Astro.props;
 const best = { players: game.bestWith ?? [], andUp: false };
-const { background, text, panel } = COLOURS[game.colour];
 ---
 <Page title={{ en: game.title, ko: game.titleKo ? `${game.title} ${game.titleKo}` : game.title }}>
-  <div class="photo" data-section="photo" style={`--box:${background};--panel:${panel};color:${text}`}>
-    <div class="cover" aria-hidden="true">
-      <BoxArt game={game} large />
-      {!game.photo && !coverFor(game.bggId) && <span>{game.title}</span>}
-    </div>
-    {game.hostPick && <div class="seal"><Sticker size={84} /></div>}
-  </div>
-
   <div data-section="title">
     <h1>{game.title}</h1>
     {game.titleKo && <p class="title-ko" data-t lang="ko">{game.titleKo}</p>}
@@ -39,10 +28,12 @@ const { background, text, panel } = COLOURS[game.colour];
   </div>
   <p data-section="description"><T {...game.description} /></p>
 
-  <section data-section="theme">
-    <h2><T en="Theme" ko="테마" /></h2>
-    <p><T {...game.theme} /></p>
-  </section>
+  <div class="photo" data-section="photo">
+    <div class="cover" aria-hidden="true">
+      <BoxArt game={game} large />
+    </div>
+    {game.hostPick && <div class="seal"><Sticker size={86} /></div>}
+  </div>
 
   <dl class="facts" data-section="facts">
     <div><dt><T en="Players" ko="인원" /></dt><dd><T en={playersText(game, 'en')} ko={playersText(game, 'ko')} /></dd></div>
@@ -53,6 +44,11 @@ const { background, text, panel } = COLOURS[game.colour];
   </dl>
 
   <Weight game={game} />
+
+  <section data-section="theme">
+    <h2><T en="Theme" ko="테마" /></h2>
+    <p><T {...game.theme} /></p>
+  </section>
 
   <section data-section="what-you-do">
     <h2><T en="What you do" ko="이렇게 해요" /></h2>
@@ -79,22 +75,20 @@ const { background, text, panel } = COLOURS[game.colour];
 </Page>
 
 <style>
-  .seal { position: absolute; z-index: 1; bottom: -24px; right: 18px; }
-  .photo { position: relative; margin: 0 -18px 22px; }
-  .cover { display: grid; justify-items: center; gap: 14px; padding: 22px 24px 26px; background: radial-gradient(circle at 50% 25%, var(--box), var(--panel) 78%); }
-  .cover :global(.art) { view-transition-name: box-art; }
-  .cover :global(img.art) { width: auto; height: auto; max-width: 100%; max-height: min(300px, 42dvh); border-radius: 3px; box-shadow: 5px 7px 0 rgb(0 0 0 / 0.4), 0 18px 30px rgb(0 0 0 / 0.5); }
-  .cover :global(svg.art) { width: 190px; }
-  .cover span { font-family: var(--display); font-size: 28px; font-weight: 700; line-height: 1.15; text-align: center; text-wrap: balance; }
-  .title-ko { font-size: 20px; font-weight: 700; }
-  .ask { margin-top: 10px; padding: 12px 14px; border-radius: 4px; background: var(--brass); }
+  [data-section='title'] { padding-top: 26px; text-align: center; }
+  .title-ko { margin-top: 6px; font-size: 20px; font-weight: 700; }
+  [data-section='description'] { max-width: 320px; margin: 10px auto 0; text-align: center; text-wrap: balance; }
+  .ask { margin-top: 14px; padding: 12px 14px; background: var(--accent); color: #fff; }
   .ask strong { display: block; }
-  :global([data-section] + [data-section]) { margin-top: 18px; }
-  [data-section='title'] + [data-section='description'][data-section] { margin-top: 6px; }
-  .facts { display: flex; }
-  .facts div { flex: 1; padding-right: 10px; }
-  .facts div + div { padding-left: 14px; border-left: 1px solid #b9c7bf; }
-  dt { font-size: 14.5px; }
-  dd { color: var(--forest); font-family: var(--display); font-size: 18px; font-weight: 700; line-height: 1.2; }
-  
+  .photo { position: relative; justify-self: center; width: fit-content; max-width: 100%; margin: 28px auto 34px; }
+  .cover :global(.art) { display: block; view-transition-name: box-art; }
+  .cover :global(img.art) { width: auto; height: auto; max-width: 100%; max-height: 62dvh; }
+  .cover :global(svg.art) { width: 260px; }
+  .seal { position: absolute; z-index: 1; right: -8px; bottom: -22px; }
+  .facts { border-bottom: var(--line); }
+  .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: var(--line); }
+  dd { font-weight: 700; text-align: right; }
+  section { margin-top: 26px; }
+  section p { margin-top: 3px; }
+  .video { margin-top: 32px; }
 </style>

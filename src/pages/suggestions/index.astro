@@ -1,5 +1,4 @@
 ---
-import { ART } from '../../lib/art';
 import Spine from '../../components/Spine.astro';
 import T from '../../components/T.astro';
 import Page from '../../layouts/Page.astro';
@@ -20,7 +19,7 @@ const headings = [
   { n: 7, en: 'Seven or more? This will get loud', ko: '일곱 분 이상이세요? 꽤 시끌벅적하겠네요' },
 ];
 ---
-<Page title={{ en: 'Games for you', ko: '추천 게임' }} table>
+<Page title={{ en: 'Games for you', ko: '추천 게임' }} wide>
   <div id="results" data-home={href('/')}>
     <div class="wall">
     <h1 aria-live="polite">
@@ -34,18 +33,14 @@ const headings = [
       ))}
       <span id="tonight" hidden><T en="" ko="" /></span>
     </h1>
-    <p class="lead" data-note="list" hidden><T en="Easiest at the top. Tap a box to learn more." ko="위에 있을수록 쉬워요. 박스를 눌러보세요." /></p>
+    <p class="lead" data-note="list" hidden><T en="Easiest first. Tap a game to learn more." ko="쉬운 게임부터 보여드려요. 눌러서 자세히 보세요." /></p>
     <p class="lead" data-note="stretched" hidden><T en="These run a little longer" ko="조금 더 걸리는 게임이에요" /></p>
     <p class="lead" data-note="missed" hidden><T en="Not much here matches that mood for your group, so we added other favourites." ko="원하신 분위기에 맞는 게임이 적어서, 다른 게임도 함께 골랐어요." /></p>
     <p class="lead" data-note="pair" hidden aria-live="polite"><T en="" ko="" /></p>
 
-    <div class="props" hidden><svg viewBox="0 0 120 52" aria-hidden="true">
-      <g transform="translate(0 2) scale(0.42)" set:html={ART.meeple.replace(/fill="#\w+"/, 'fill="#a83f26"')} />
-      <g transform="translate(58 16)"><rect width="34" height="34" rx="7" fill="#fff" stroke="#101c33" stroke-width="2" /><circle cx="10" cy="10" r="3.4" fill="#101c33" /><circle cx="17" cy="17" r="3.4" fill="#101c33" /><circle cx="24" cy="24" r="3.4" fill="#101c33" /></g>
-    </svg></div>
     <ul class="stack" id="picks" role="list"></ul>
     </div>
-    <p class="choose"><button type="button" class="button brass" id="choose" hidden>
+    <p class="choose"><button type="button" class="button" id="choose" hidden>
       <span data-first><T en="You pick for us" ko="대신 골라주세요" /></span>
       <span data-again hidden><T en="Pick again" ko="다시 골라주세요" /></span>
     </button></p>
@@ -70,39 +65,24 @@ const headings = [
 </Page>
 
 <style>
-  #results { flex: 1; display: flex; flex-direction: column; }
-  /* The wall fills everything above the table's edge, right across the screen. Border images can spill over without making the page wider. */
-  .wall { position: relative; }
-  .wall::before { content: ''; position: absolute; z-index: -1; inset: 0; border-image: linear-gradient(var(--mist) 0 0) fill 0 / / 100vh 100vw 0; }
-  .wall::after { content: ''; position: absolute; z-index: -1; inset: 100% 0 auto; height: 15px; border-image: linear-gradient(#a26b43 20%, #6b3e25 20% 80%, #2a150a 80%) fill 0 / / 0 100vw; }
-  .props { display: block; width: 104px; height: 45px; margin: 18px 0 0 26px; }
-  .props svg { display: block; }
-  .props + .stack { margin-top: -1px; }
-  /* This group is exactly the size the game is best with. */
-  :global(.fact.perfect) { padding: 1px 8px 1px 6px; border-radius: 3px; background: var(--brass); color: var(--ink); }
-  #picks :global(.fact.perfect svg) { fill: currentColor; }
+  h1 { margin-top: 26px; }
   .part { display: inline-block; }
-  .choose { margin-top: 34px; }
-  #choose { width: 100%; }
-  li:global(.winner) { margin-bottom: 14px; }
-  /* Boxes land on the shelf from the bottom up. Heavier ones press down more and bounce less. */
+  .choose { margin-top: 4px; }
+  #choose { width: 100%; max-width: 480px; margin-inline: auto; }
+  .when { padding-bottom: 12px; font-size: 18px; font-weight: 700; letter-spacing: -0.03em; }
+  :global(.stack > li:nth-child(3n + 1)) > .when, :global(.stack.pair > li) > .when { text-align: center; }
+  /* This group is exactly the size the game is best with. */
+  #picks :global(.fact.perfect) { padding: 1px 6px; background: var(--accent); color: #fff; }
+  /* Pictures settle onto their lines from the bottom of the page up. */
   @media (prefers-reduced-motion: no-preference) {
-    #picks > :global(li.drop) { transform-origin: 50% 100%; animation: drop 560ms calc(var(--turn) * 130ms) both; --bounce: -9px; --squash: 0.985; --tilt: -2.5deg; }
-    #picks > :global(li.drop:nth-child(even)) { --tilt: 2deg; }
-    .props:global(.drop) { transform-origin: 50% 100%; animation: drop 560ms calc(var(--turn) * 130ms) both; --bounce: -12px; --squash: 0.96; --tilt: 14deg; }
-    #picks > :global(li.drop:has([data-level='2'])) { --bounce: -6px; --squash: 0.975; }
-    #picks > :global(li.drop:has([data-level='3'])) { --bounce: -3px; --squash: 0.96; }
-    #picks > :global(li.drop:has([data-level='4'])) { --bounce: -1px; --squash: 0.945; }
+    #picks > :global(li.drop) { animation: drop 620ms calc(var(--turn) * 110ms) both; }
   }
   @keyframes drop {
-    0% { transform: translateY(-340px) rotate(var(--tilt)); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
-    18% { opacity: 1; }
-    56% { transform: none; animation-timing-function: ease-out; }
-    68% { transform: scaleY(var(--squash)); animation-timing-function: ease-out; }
-    84% { transform: translateY(var(--bounce)); animation-timing-function: ease-in; }
-    100% { transform: none; opacity: 1; }
+    0% { transform: translateY(-120px); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); }
+    55% { transform: none; opacity: 1; animation-timing-function: ease-out; }
+    75% { transform: translateY(-5px); animation-timing-function: ease-in; }
+    100% { transform: none; }
   }
-  .when { color: var(--forest); font-family: var(--display); margin: 8px 0 6px; font-size: 19px; font-weight: 700; }
 </style>
 
 <script>
@@ -133,6 +113,8 @@ const headings = [
     const games: ShelfGame[] = JSON.parse($('#games').textContent!);
     const items = new Map([...document.querySelectorAll<HTMLElement>('#shelf > li')].map(li => [li.dataset.id!, li]));
     const picks = pick(games, answers, seed);
+    // An opener and a big game are equals, so both get a large picture.
+    $('#picks').classList.toggle('pair', picks.kind === 'pair');
     for (const game of games) items.get(game.id)!.querySelector('.best')?.classList.toggle('perfect', isBest(game, answers.players));
     $('[data-note=missed]').hidden = !picks.missed;
 
@@ -157,10 +139,6 @@ const headings = [
     if (picks.kind === 'list') {
       const boxes = picks.ids.map(id => items.get(id)!);
       const note = $(`[data-note=${picks.stretched ? 'stretched' : 'list'}]`);
-      const props = $('.props');
-      props.hidden = false;
-      props.style.setProperty('--turn', String(boxes.length));
-      props.classList.toggle('drop', arriving);
       let winner: HTMLElement | undefined;
 
       const settle = (chosen: HTMLElement) => {

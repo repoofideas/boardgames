@@ -47,7 +47,7 @@ test('a long evening asks one more question, and forgets it again', async ({ pag
 
 test('suggests fitting games and keeps them after going back', async ({ page }) => {
   await answer(page, ...SHORT);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Four of you/, { useInnerText: true });
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Four of you/, { useInnerText: true, ignoreCase: true });
   const before = await shown(page);
   expect(before.length).toBeGreaterThan(0);
   expect(before).not.toContain('pandemic-legacy-season-1');
@@ -115,13 +115,13 @@ test('says so when games run longer than asked', async ({ page }) => {
   });
   await answer(page, '4', 'Monopoly, Uno, that sort of thing', 'Surprise us', 'Half an hour');
   await expect(page.getByText('These run a little longer')).toBeVisible();
-  await expect(page.getByText('Easiest at the top.')).toBeHidden();
+  await expect(page.getByText('Easiest first.')).toBeHidden();
 });
 
 for (const [n, heading] of [['1', 'Just you'], ['7+', 'Seven or more']] as const) {
   test(`heading for ${n}`, async ({ page }) => {
     await answer(page, n, 'Monopoly, Uno, that sort of thing', 'Surprise us', 'About an hour');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(new RegExp(heading), { useInnerText: true });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(new RegExp(heading), { useInnerText: true, ignoreCase: true });
   });
 }
 

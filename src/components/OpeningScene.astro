@@ -1,121 +1,102 @@
 ---
-/** The host's table, which fills up as guests answer. Decoration only: the questions say it all in words. */
+/** The table, which fills up as guests answer. Decoration only: the questions say it all in words. */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import { ART } from '../lib/art';
+import { coverFor } from '../lib/covers';
+import { allGames } from '../lib/games';
 
-const outline = ART.meeple.match(/d="([^"]+)"/)![1]!;
-/** A wooden player piece with a lit front and a dark side. */
-const piece = `<ellipse cx="66" cy="114" rx="54" ry="8" fill="#000" opacity=".35"/><g transform="translate(7 3)"><path d="${outline}" fill="currentColor"/><path d="${outline}" fill="#000" opacity=".5"/></g><path d="${outline}" fill="currentColor"/><path d="${outline}" fill="url(#sheen)"/>`;
-const guests = ['#d6a859', '#c25a3c', '#efe3c9', '#4b8fae', '#6fa06c', '#b07aa8', '#8f9bb3'];
-const stack = [
-  { w: 78, h: 17, colour: '#a9792c', edge: '#5f4012' },
-  { w: 92, h: 22, colour: '#1d5a78', edge: '#0a2f44' },
-  { w: 104, h: 29, colour: '#8a2f1e', edge: '#4a1712' },
-];
-// The biggest box goes at the bottom, so each stack is placed for its own number of boxes.
-const placed = stack.map((box, i) => ({ ...box, below: stack.slice(i + 1).reduce((sum, b) => sum + b.h + 1, 0) }));
+const piece = ART.meeple.replace(/fill="#\w+"/, 'fill="currentColor"');
+const guests = ['#1f3bff', '#ff4a1c', '#ffc400', '#00a86b', '#ff7ac0', '#8a4dff', '#00b3d1'];
+
+// One easy, one middling and one big game from the host's own shelf, favourites first.
+const pictured = (await allGames())
+  .map(({ data }) => ({ level: data.level, hostPick: data.hostPick, picture: (data.photo as ImageMetadata | null | undefined) ?? coverFor(data.bggId) }))
+  .sort((a, b) => Number(b.hostPick) - Number(a.hostPick));
+const covers = await Promise.all([[1], [2, 3], [4]].map(async (levels, i) => {
+  const picture = pictured.find(g => g.picture && levels.includes(g.level))?.picture;
+  const room = [54, 74, 96][i]!;
+  if (!picture) return { width: room, height: room };
+  const size = room / Math.max(picture.width, picture.height);
+  return { width: picture.width * size, height: picture.height * size, src: (await getImage({ src: picture, width: Math.min(300, picture.width) })).src };
+}));
+const centres = [122, 184, 262];
 ---
 <div class="scene" aria-hidden="true">
-  <svg viewBox="0 11 360 181">
-    <defs>
-      <linearGradient id="sheen" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".5" /><stop offset=".45" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-opacity=".35" /></linearGradient>
-      <linearGradient id="face" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".25" /><stop offset="1" stop-opacity=".25" /></linearGradient>
-      <radialGradient id="glow" cx=".5" cy="0" r="1"><stop stop-color="#ffdf9e" stop-opacity=".6" /><stop offset="1" stop-color="#ffdf9e" stop-opacity="0" /></radialGradient>
-    </defs>
-    <path d="M192 44h60l64 100H128z" fill="url(#glow)" />
-    <path d="M222 11v12" stroke="#0b1f1d" stroke-width="3" />
-    <path d="M190 45q4-26 32-26t32 26z" fill="#d6a859" /><path d="M190 45q4-26 32-26-19 5-21 26z" fill="#fff" opacity=".35" /><ellipse cx="222" cy="45" rx="32" ry="4" fill="#fff1c9" />
-
-    <g transform="translate(312 42)">
-      <circle r="29" fill="#8a6322" /><circle r="27" fill="#d6a859" /><circle r="23" fill="#fbf7ec" />
-      <path data-when="half" d="M0 0V-20A20 20 0 0 1 0 20z" fill="#d6a859" />
-      <circle data-when="hour" r="20" fill="#d6a859" />
-      <circle data-when="evening" r="20" fill="#d6a859" />
-      <path d="M0-19v4M0 19v-4M19 0h-4M-19 0h4M0 0v-13M0 0l8 5" stroke="#101c33" stroke-width="3" stroke-linecap="round" fill="none" />
-    </g>
-    <g data-when="evening" transform="translate(136 42)">
-      <g class="pop">
-        <path d="M8-19a20 20 0 1 0 12 29A17 17 0 0 1 8-19z" fill="#fff3d6" />
-        <circle cx="21" cy="-12" r="2.5" fill="#fff" /><circle cx="29" cy="3" r="1.8" fill="#fff" />
+  <svg viewBox="0 0 360 142">
+    {covers.map(({ width, height, src }, i) => (
+      <g data-box={i + 1} transform={`translate(${centres[i]! - width / 2} ${138 - height})`}>
+        <g class="pop">{src ? <image href={src} width={width} height={height} /> : <rect width={width} height={height} fill="#0a0a0a" />}</g>
       </g>
-    </g>
+    ))}
+    <g data-plan="pair" transform="translate(322 86)"><g class="pop"><rect y="20" width="32" height="32" fill="#0a0a0a" /><rect x="7" width="18" height="18" fill="#1f3bff" /></g></g>
+    <g data-plan="single" transform="translate(316 94)"><g class="pop"><rect width="44" height="44" fill="#0a0a0a" /></g></g>
 
-    <g class="host" transform="translate(10 89) scale(.6)">
-      <g set:html={piece} style="color:#efe3c9" />
-      <path d="M44 20V8c-9-1-10-14 0-15 3-9 29-9 32 0 10 1 9 14 0 15v12z" fill="#fff" stroke="#101c33" stroke-width="3" />
-      <circle cx="54" cy="31" r="2.6" fill="#101c33" /><circle cx="66" cy="31" r="2.6" fill="#101c33" />
-      <path d="M55 38q5 5 10 0" fill="none" stroke="#101c33" stroke-width="2.6" stroke-linecap="round" />
+    <g transform="translate(336 23)">
+      <path data-when="half" d="M0 0V-21A21 21 0 0 1 0 21z" fill="#1f3bff" />
+      <circle data-when="hour" r="21" fill="#1f3bff" /><circle data-when="evening" r="21" fill="#1f3bff" />
+      <circle r="21" fill="none" stroke="#0a0a0a" stroke-width="2" />
+      <path d="M0 0v-14M0 0l8 5" stroke="#0a0a0a" stroke-width="2.4" fill="none" />
     </g>
+    <g data-when="evening" transform="translate(18 20)"><g class="pop"><path d="M6-16a17 17 0 1 0 10 25A14 14 0 0 1 6-16z" fill="#0a0a0a" /></g></g>
 
+    <g transform="translate(0 64) scale(.65)">
+      <g set:html={piece} style="color:#0a0a0a" />
+      <path d="M44 19V7c-9-1-10-14 0-15 3-9 29-9 32 0 10 1 9 14 0 15v12z" fill="#fff" stroke="#0a0a0a" stroke-width="3" />
+      <circle cx="54" cy="30" r="2.6" fill="#fff" /><circle cx="66" cy="30" r="2.6" fill="#fff" />
+      <path d="M55 37q5 5 10 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" />
+    </g>
     {Object.entries({
-      team: '<path d="M-10 1c0-9 10-9 10-2 0-7 10-7 10 2 0 5-6 8-10 11C-4 9-10 6-10 1z" fill="#a83f26"/>',
-      rivals: '<path d="M-7-10H7v8a7 7 0 0 1-14 0zM-2 4h4v5h5v3H-7V9h5z" fill="#d99a00"/><path d="M-7-7h-4c0 6 2 7 5 7M7-7h4c0 6-2 7-5 7" fill="none" stroke="#d99a00" stroke-width="2.2"/>',
-      risk: '<rect x="-9" y="-9" width="18" height="18" rx="4" fill="#533068"/><circle cx="-4" cy="-4" r="2" fill="#fff"/><circle r="2" fill="#fff"/><circle cx="4" cy="4" r="2" fill="#fff"/>',
-      puzzle: '<path d="M-10-6h6a4 4 0 1 1 7 0h6v6a4 4 0 1 1 0 7v5h-19z" fill="#24584c"/>',
-      any: '<path d="M-5-4a5 5 0 1 1 7 5c-2 1-2 2-2 4" fill="none" stroke="#1d4a68" stroke-width="3.4" stroke-linecap="round"/><circle cy="10" r="2.2" fill="#1d4a68"/>',
+      team: '<path d="M-10 1c0-9 10-9 10-2 0-7 10-7 10 2 0 5-6 8-10 11C-4 9-10 6-10 1z" fill="#ff4a1c"/>',
+      rivals: '<path d="M-7-10H7v8a7 7 0 0 1-14 0zM-2 4h4v5h5v3H-7V9h5z" fill="#ffc400"/><path d="M-7-7h-4c0 6 2 7 5 7M7-7h4c0 6-2 7-5 7" fill="none" stroke="#ffc400" stroke-width="2.2"/>',
+      risk: '<rect x="-9" y="-9" width="18" height="18" fill="#fff"/><circle cx="-4" cy="-4" r="2" fill="#0a0a0a"/><circle r="2" fill="#0a0a0a"/><circle cx="4" cy="4" r="2" fill="#0a0a0a"/>',
+      puzzle: '<path d="M-10-6h6a4 4 0 1 1 7 0h6v6a4 4 0 1 1 0 7v5h-19z" fill="#5fe0ae"/>',
+      any: '<path d="M-5-4a5 5 0 1 1 7 5c-2 1-2 2-2 4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cy="10" r="2.2" fill="#fff"/>',
     }).map(([mood, icon]) => (
-      <g data-mood={mood} transform="translate(104 105)">
-        <g class="pop"><path d="M-19 0a19 19 0 1 1 9 16l-13 5 5-11a19 19 0 0 1-1-10z" fill="#fff" /><g set:html={icon} /></g>
+      <g data-mood={mood} transform="translate(84 50)">
+        <g class="pop"><path d="M-20 0a20 20 0 1 1 9 17l-13 5 5-11a20 20 0 0 1-1-11z" fill="#0a0a0a" /><g set:html={icon} /></g>
       </g>
     ))}
-    {placed.map((b, i) => (
-      <g data-box={i + 1} transform={`translate(${222 - b.w / 2 + (i % 2) * 4} ${148 - b.below - b.h})`}>
-        <g class="pop">
-          <rect width={b.w} height={b.h} rx="3" fill={b.colour} />
-          <path d={`M${b.w - 26} 0h23a3 3 0 0 1 3 3v${b.h - 6}a3 3 0 0 1-3 3h-28z`} fill={b.edge} />
-          <rect x="8" y="5" width={b.w * 0.5} height={b.h - 10} fill="none" stroke="#e9cf96" stroke-width="1.2" />
-          <rect width={b.w} height={b.h} rx="3" fill="url(#face)" />
-        </g>
-      </g>
-    ))}
-    <g data-plan="pair" transform="translate(110 128)">
-      <g class="pop"><rect width="46" height="20" rx="3" fill="#c25a3c" /><path d="M32 0h11a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H30z" fill="#533068" /></g>
-    </g>
-    <g data-plan="single" transform="translate(284 98)">
-      <g class="pop"><rect width="66" height="50" rx="3" fill="#533068" /><path d="M33 9l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#d6a859" /></g>
-    </g>
 
     {guests.map((colour, i) => (
-      <g data-guest={i + 1} transform={`translate(${76 + i * 40} 146) scale(.37)`}>
+      <g data-guest={i + 1} transform={`translate(${74 + i * 40} 94) scale(.385)`}>
         <g class="pop" style={`color:${colour};--turn:${i}`} set:html={piece} />
       </g>
     ))}
+    <path d="M-600 139.5H960" stroke="#0a0a0a" stroke-width="3" />
 
-    <g class="die" transform="translate(180 150)">
+    <g class="die" transform="translate(180 112)">
       <g class="tumble">
-        <rect x="-19" y="-19" width="38" height="38" rx="8" fill="#fff" stroke="#101c33" stroke-width="2.5" />
-        {[[-10, -10], [10, -10], [0, 0], [-10, 10], [10, 10]].map(([cx, cy]) => <circle cx={cx} cy={cy} r="3.8" fill="#101c33" />)}
+        <rect x="-22" y="-22" width="44" height="44" fill="#fff" stroke="#0a0a0a" stroke-width="2.5" />
+        {[[-11, -11], [11, -11], [0, 0], [-11, 11], [11, 11]].map(([cx, cy]) => <circle cx={cx} cy={cy} r="4.2" fill="#0a0a0a" />)}
       </g>
     </g>
   </svg>
 </div>
 
 <style>
-  .scene { position: relative; margin: 0 -18px; }
-  /* On wide screens the tabletop runs on past the drawing. A border image does that without widening the page. */
-  .scene::before { content: ''; position: absolute; inset: auto 0 0; height: 28.8%; border-image: linear-gradient(#a26b43 6%, #6b3e25 6%, #3a2014 92%, #1c0e07 92%) fill 0 / / 0 100vw; }
-  svg { position: relative; display: block; width: 100%; max-height: 25dvh; }
+  svg { display: block; width: 100%; max-height: 24dvh; }
   [data-guest], [data-box], [data-when], [data-plan], [data-mood], .die { display: none; }
   .on, .rolling .die { display: inline; }
   .pop, .tumble { transform-box: fill-box; transform-origin: 50% 100%; }
   .tumble { transform-origin: 50% 50%; }
   @media (prefers-reduced-motion: no-preference) {
-    .on .pop { animation: hop 460ms calc(var(--turn, 0) * 55ms) both; }
+    .on .pop { animation: hop 460ms calc(var(--turn, 0) * 50ms) both; }
     .rolling .tumble { animation: tumble 760ms linear both; }
     .rolling [data-guest] .pop { animation: cheer 380ms calc(var(--turn, 0) * 45ms) 2 both; }
   }
   @keyframes hop {
-    0% { transform: translateY(-70px); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
-    50% { transform: none; opacity: 1; }
-    62% { transform: scale(1.12, 0.84); }
-    80% { transform: translateY(-7px); }
+    0% { transform: translateY(-60px); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+    55% { transform: none; opacity: 1; }
+    75% { transform: translateY(-6px); }
     100% { transform: none; }
   }
   @keyframes tumble {
     0% { transform: translate(-230px, -40px) rotate(-540deg); animation-timing-function: ease-in; }
-    35% { transform: translate(-95px, 8px) rotate(-250deg); animation-timing-function: ease-out; }
+    35% { transform: translate(-95px, 4px) rotate(-250deg); animation-timing-function: ease-out; }
     55% { transform: translate(-35px, -26px) rotate(-120deg); animation-timing-function: ease-in; }
-    75% { transform: translate(-4px, 8px) rotate(-14deg); animation-timing-function: ease-out; }
-    100% { transform: translate(0, 0) rotate(8deg); }
+    75% { transform: translate(-4px, 4px) rotate(-14deg); animation-timing-function: ease-out; }
+    100% { transform: none; }
   }
   @keyframes cheer { 50% { transform: translateY(-34px); } }
 </style>

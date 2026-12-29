@@ -1,9 +1,8 @@
 ---
-/** A game drawn as a box lying on the shelf. Heavier games are thicker. */
+/** A game in a list: its picture standing on a line, with a caption below. The heavier the game, the thicker the line. */
 import BoxArt from './BoxArt.astro';
 import Sticker from './Sticker.astro';
 import T from './T.astro';
-import { COLOURS } from '../lib/colours';
 import { bestText, minutesText, playersText } from '../lib/format';
 import type { Game } from '../lib/game-schema';
 import { href } from '../lib/href';
@@ -11,15 +10,16 @@ import { ASK_HOST, LEVELS } from '../lib/levels';
 
 interface Props { id: string; game: Game; }
 const { id, game } = Astro.props;
-const { background, text, panel } = COLOURS[game.colour];
 const label = game.askHost ? ASK_HOST : game.level === 4 ? LEVELS[4] : null;
 ---
-<a class="spine" href={href(`/games/${id}/`)} data-game={id} data-level={game.level} style={`--box:${background};--panel:${panel};color:${text}`}>
-  <span class="picture"><BoxArt game={game} /></span>
-  {game.hostPick && <span class="seal"><Sticker /></span>}
+<a class="spine" href={href(`/games/${id}/`)} data-game={id} data-level={game.level}>
+  <span class="picture">
+    <span class="frame"><BoxArt game={game} />{game.hostPick && <span class="seal"><Sticker /></span>}</span>
+  </span>
+  <span class="caption">
   <strong class="name">{game.title}</strong>
   <span class="theme"><T {...game.themeShort} /></span>
-  <span><T {...game.description} /></span>
+  <span class="description"><T {...game.description} /></span>
   {label && <span class="label"><T {...label} /></span>}
   <span class="facts">
     <span class="fact">
@@ -37,29 +37,31 @@ const label = game.askHost ? ASK_HOST : game.level === 4 ? LEVELS[4] : null;
       </span>
     )}
   </span>
+  </span>
 </a>
 
 <style>
-  .spine { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 144px; margin-bottom: calc(var(--depth) + 3px); padding: 16px 138px 16px 16px; border-radius: 3px; background: linear-gradient(rgb(255 255 255 / 0.16), transparent 5px), linear-gradient(100deg, var(--panel), var(--box)); box-shadow: 0 14px 16px -8px rgb(11 31 29 / 0.55); text-decoration: none; font-size: 15px; line-height: 1.35; }
-  /* The bottom half of the box, showing below the lid. */
-  .spine::after { content: ''; position: absolute; z-index: -1; inset: auto 1px calc(-1 * var(--depth)); height: calc(var(--depth) + 5px); border-radius: 0 0 3px 3px; background: linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.1)), var(--panel); }
-  /* Heavier games are deeper boxes, however long their text is. */
-  .spine[data-level='1'] { --depth: 7px; }
-  .spine[data-level='2'] { --depth: 13px; }
-  .spine[data-level='3'] { --depth: 20px; }
-  .spine[data-level='4'] { --depth: 28px; }
-  /* Boxes in a real stack never line up perfectly. */
-  :global(li:nth-child(3n + 1)) > .spine { margin-right: 3%; }
-  :global(li:nth-child(3n + 2)) > .spine { margin-left: 3%; }
-  .picture { position: absolute; inset: 12px 12px 12px auto; width: 114px; display: grid; place-items: center; }
-  .picture :global(.art) { display: block; max-width: 100%; max-height: 100%; }
-  .picture :global(img.art) { width: auto; height: auto; max-height: 168px; border-radius: 2px; box-shadow: 3px 4px 0 rgb(0 0 0 / 0.35), 0 8px 14px rgb(0 0 0 / 0.45); }
-  .picture :global(svg.art) { width: 96px; }
-  .seal { position: absolute; z-index: 1; top: -8px; right: -8px; }
-  .name { font-family: var(--display); font-size: 21.5px; font-weight: 700; line-height: 1.15; text-wrap: balance; }
-  .theme { font-weight: 600; color: #ffe0a6; }
-  .label { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 6px; font-weight: 600; font-size: 14px; }
-  .fact { display: inline-flex; align-items: center; gap: 5px; }
-  .fact svg { width: 13px; height: 13px; fill: var(--brass); }
+  .spine { display: grid; grid-row: 2 / span 2; grid-template-rows: subgrid; min-width: 0; text-decoration: none; }
+  .picture { display: grid; grid-template-rows: 1fr auto; align-items: end; justify-items: center; }
+  .picture::after { content: ''; width: 100%; height: var(--weight); background: var(--ink); }
+  .spine[data-level='1'] { --weight: 2px; }
+  .spine[data-level='2'] { --weight: 5px; }
+  .spine[data-level='3'] { --weight: 10px; }
+  .spine[data-level='4'] { --weight: 17px; }
+  .frame { position: relative; display: block; max-width: 100%; }
+  .frame :global(.art) { display: block; width: auto; height: auto; max-width: 100%; max-height: 340px; }
+  .frame :global(svg.art) { width: 240px; }
+  .seal { position: absolute; z-index: 1; top: -14px; right: -10px; }
+  .caption { display: flex; flex-direction: column; padding-top: 10px; font-size: 15.5px; line-height: 1.3; }
+  .name { font-size: 18px; font-weight: 800; line-height: 1.08; letter-spacing: -0.04em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .theme { margin-top: 2px; }
+  .description { display: none; }
+  .label { margin-top: 5px; font-weight: 700; color: var(--accent); }
+  .facts { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; margin-top: 7px; font-size: 14px; font-weight: 600; }
+  .fact svg { display: none; }
+  /* The large pictures have room to say more. */
+  :global(.stack > li:nth-child(3n + 1)) > .spine .caption, :global(.stack.pair > li) > .spine .caption, :global(.stack > li:last-child:nth-child(3n + 2)) > .spine .caption { align-items: center; text-align: center; }
+  :global(.stack > li:nth-child(3n + 1)) > .spine .name, :global(.stack.pair > li) > .spine .name, :global(.stack > li:last-child:nth-child(3n + 2)) > .spine .name { font-size: 27px; line-height: 1; }
+  :global(.stack > li:nth-child(3n + 1)) > .spine .description, :global(.stack.pair > li) > .spine .description, :global(.stack > li:last-child:nth-child(3n + 2)) > .spine .description { display: block; max-width: 300px; margin-top: 5px; }
+  :global(.stack > li:nth-child(3n + 1)) > .spine .facts, :global(.stack.pair > li) > .spine .facts, :global(.stack > li:last-child:nth-child(3n + 2)) > .spine .facts { flex-flow: row wrap; justify-content: center; gap: 2px 14px; }
 </style>

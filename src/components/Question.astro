@@ -24,14 +24,17 @@ const { name, question, options, columns = 1 } = Astro.props;
 
 <style>
   fieldset { border: 0; padding: 0; min-width: 0; }
-  legend { padding: 0 50px 0 0; margin-bottom: 10px; font-size: 19px; line-height: 1.3; font-weight: 600; }
-  .options { display: grid; gap: 6px; }
+  legend { padding: 0 46px 0 0; margin-bottom: 9px; font-size: 18px; line-height: 1.15; }
+  /* The gaps between the white answers show the black behind them, which draws the lines. */
+  .options { display: grid; gap: 1.5px; padding: 1.5px 0; background: var(--ink); }
   label { position: relative; display: block; cursor: pointer; }
   /* An odd one out gets a row of its own. */
   [data-columns='2'] > label:last-child:nth-child(odd) { grid-column: 1 / -1; }
   input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-  .box { display: flex; align-items: center; min-height: 50px; height: 100%; padding: 8px 14px; border-radius: 4px; background: var(--moss); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); font-weight: 500; line-height: 1.2; }
+  .box { display: flex; align-items: center; min-height: 48px; height: 100%; padding: 8px 0; background: var(--paper); font-weight: 500; line-height: 1.2; }
   .options:not([data-columns='1']) .box { justify-content: center; padding: 8px 4px; font-weight: 600; text-align: center; }
-  input:checked + .box { background: var(--brass); color: var(--ink); font-weight: 600; box-shadow: none; }
-  input:focus-visible + .box { outline: 3px solid #fff; outline-offset: 2px; }
+  .options[data-columns='7'] .box { min-height: 62px; font-size: 25px; letter-spacing: -0.05em; }
+  input:checked + .box { padding-inline: 12px; background: var(--accent); color: #fff; }
+  input:focus-visible + .box { position: relative; z-index: 1; outline: 3px solid var(--accent); outline-offset: -3px; }
+  input:checked:focus-visible + .box { outline-color: var(--ink); }
 </style>

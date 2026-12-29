@@ -1,23 +1,23 @@
 ---
-import '@fontsource/hahmlet/600.css';
-import '@fontsource/hahmlet/700.css';
+import '@fontsource-variable/host-grotesk';
 import '@fontsource/ibm-plex-sans-kr/400.css';
-import '@fontsource/ibm-plex-sans-kr/500.css';
 import '@fontsource/ibm-plex-sans-kr/600.css';
+import '@fontsource/ibm-plex-sans-kr/700.css';
 import '../styles/global.css';
 import bggLogo from '../assets/powered-by-bgg.png';
 import T from '../components/T.astro';
 import { coverFor } from '../lib/covers';
 import { allGames } from '../lib/games';
+import { href } from '../lib/href';
 
 interface Props {
   title: { en: string; ko: string };
-  /** Dark page, used for the questions. */
-  dark?: boolean;
-  /** Wooden table, used for the suggestions. */
-  table?: boolean;
+  /** The questions, which carry the name in large letters themselves. */
+  home?: boolean;
+  /** Lists of games, which spread out on a computer. */
+  wide?: boolean;
 }
-const { title, dark = false, table = false } = Astro.props;
+const { title, home = false, wide = false } = Astro.props;
 const usesBgg = (await allGames()).some(g => g.data.bggWeight || coverFor(g.data.bggId));
 ---
 <!doctype html>
@@ -26,7 +26,7 @@ const usesBgg = (await allGames()).some(g => g.data.bggWeight || coverFor(g.data
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content={dark ? '#17433a' : table ? '#e3eae5' : '#f4f7f5'} />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>" />
     <title data-en={title.en} data-ko={title.ko}>{title.en}</title>
     <script is:inline>
@@ -64,12 +64,15 @@ const usesBgg = (await allGames()).some(g => g.data.bggWeight || coverFor(g.data
       })();
     </script>
   </head>
-  <body class:list={{ dark, table }}>
+  <body class:list={{ wide }}>
     <div class="screen">
+      <header class="top">
+      {!home && <a class="brand" href={href('/')}><T en="Let’s play" ko="게임할까요?" /></a>}
       <nav class="lang" aria-label="Language / 언어">
         <button type="button" data-set-lang="en" lang="en" aria-pressed="true">English</button>
         <button type="button" data-set-lang="ko" lang="ko" aria-pressed="false">한국어</button>
       </nav>
+      </header>
       <main><slot /></main>
       {usesBgg && (
         <footer class="credit">
