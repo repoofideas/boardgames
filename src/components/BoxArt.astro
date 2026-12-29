@@ -1,8 +1,16 @@
 ---
-/** The picture on a box. Decoration only, so screen readers skip it. */
-import { ART, type ArtName } from '../lib/art';
+/** The picture on a box: the host's photo, else the cover, else a drawing. Decoration only, so screen readers skip it. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { ART } from '../lib/art';
+import { coverFor } from '../lib/covers';
+import type { Game } from '../lib/game-schema';
 
-interface Props { art?: ArtName | null | undefined; }
-const name = Astro.props.art ?? 'meeple';
+interface Props { game: Pick<Game, 'art' | 'bggId'> & { photo?: unknown }; large?: boolean; }
+const { game, large = false } = Astro.props;
+const picture = (game.photo as ImageMetadata | null | undefined) ?? coverFor(game.bggId);
+const name = game.art ?? 'meeple';
 ---
-<svg class="art" data-art={name} viewBox="0 0 120 120" aria-hidden="true" set:html={ART[name]} />
+{picture
+  ? <Image class="art" src={picture} alt="" width={Math.min(large ? 600 : 260, picture.width)} loading={large ? 'eager' : 'lazy'} />
+  : <svg class="art" data-art={name} viewBox="0 0 120 120" aria-hidden="true" set:html={ART[name]} />}

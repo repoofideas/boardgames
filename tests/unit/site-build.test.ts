@@ -27,9 +27,14 @@ test('a huge sideways phone photo comes out upright, small and without hidden de
   expect(built.width).toBeLessThanOrEqual(1200);
   expect(built.height!).toBeGreaterThan(built.width!);
   expect(built.exif).toBeUndefined();
-  // The untouched original must not be published next to it.
+  // The untouched original must not be published next to the small copies.
   const published = readdirSync(join(dir, 'dist'), { recursive: true }).map(String).filter(f => /box/.test(f));
-  expect(published).toHaveLength(1);
+  expect(published.length).toBeGreaterThan(0);
+  for (const f of published) {
+    const { width, exif } = await sharp(join(dir, 'dist', f)).metadata();
+    expect(width, f).toBeLessThanOrEqual(1200);
+    expect(exif, f).toBeUndefined();
+  }
 }, 60_000);
 
 function buildWithWeight(weight: string) {

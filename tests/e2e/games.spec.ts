@@ -17,14 +17,22 @@ test('browse all lists every game, easiest first', async ({ page }) => {
 
 test('heavier games are thicker boxes', async ({ page }) => {
   await page.goto('games/');
-  const height = async (id: string) => (await page.locator(`[data-game=${id}]`).boundingBox())!.height;
-  expect(await height('cascadia')).toBeGreaterThan(await height('flip-7'));
-  expect(await height('wyrmspan')).toBeGreaterThan(await height('cascadia'));
+  const depth = (id: string) => page.locator(`[data-game=${id}]`).evaluate(e => parseFloat(getComputedStyle(e, '::after').height));
+  const [flip, cascadia, wyrmspan, arcs] = await Promise.all(['flip-7', 'cascadia', 'wyrmspan', 'arcs'].map(depth));
+  expect([flip, cascadia, wyrmspan, arcs]).toEqual([flip, cascadia, wyrmspan, arcs].sort((a, b) => a! - b!));
+  expect(new Set([flip, cascadia, wyrmspan, arcs]).size).toBe(4);
 });
 
 test('every box has a picture', async ({ page }) => {
   await page.goto('games/');
-  await expect(page.locator('.spine svg[data-art]')).toHaveCount(ids.length);
+  await expect(page.locator('.spine .art')).toHaveCount(ids.length);
+  // Every cover that was fetched is used, and really loads.
+  const covers = readdirSync('src/assets/covers').length;
+  await expect(page.locator('.spine img.art')).toHaveCount(covers);
+  const broken = await page.locator('.spine img.art').evaluateAll(els => Promise.all(els.map(async e => {
+    const img = e as HTMLImageElement; img.loading = 'eager'; await img.decode().catch(() => {}); return img.naturalWidth === 0;
+  })));
+  expect(broken).not.toContain(true);
 });
 
 test('a game page has its sections in order', async ({ page }) => {

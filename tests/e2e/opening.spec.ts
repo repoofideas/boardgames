@@ -78,3 +78,16 @@ for (const locale of ['en-US', 'ko-KR']) {
     });
   });
 }
+
+test.describe('narrow phone', () => {
+  test.use({ viewport: { width: 340, height: 700 } });
+  test('Next never covers the question', async ({ page }) => {
+    await page.goto('?n=4&xp=new&mood=team&t=hour&s=1');
+    for (let i = 0; i < 3; i++) {
+      await page.locator('#track button').nth(i).click();
+      await page.evaluate(() => Promise.allSettled(document.getAnimations().map(a => a.finished)));
+      const text = await page.locator('fieldset:visible legend [lang=en]').evaluate(e => { const r = document.createRange(); r.selectNodeContents(e); return Math.max(...[...r.getClientRects()].map(c => c.right)); });
+      expect(text).toBeLessThanOrEqual((await page.locator('#next').boundingBox())!.x);
+    }
+  });
+});

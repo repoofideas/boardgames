@@ -9,13 +9,13 @@ import type { Game } from '../lib/game-schema';
 import { href } from '../lib/href';
 import { ASK_HOST, LEVELS } from '../lib/levels';
 
-interface Props { id: string; game: Omit<Game, 'photo'>; }
+interface Props { id: string; game: Game; }
 const { id, game } = Astro.props;
 const { background, text, panel } = COLOURS[game.colour];
 const label = game.askHost ? ASK_HOST : game.level === 4 ? LEVELS[4] : null;
 ---
 <a class="spine" href={href(`/games/${id}/`)} data-game={id} data-level={game.level} style={`--box:${background};--panel:${panel};color:${text}`}>
-  <span class="picture"><BoxArt art={game.art} /></span>
+  <span class="picture"><BoxArt game={game} /></span>
   {game.hostPick && <span class="seal"><Sticker /></span>}
   <strong class="name">{game.title}</strong>
   <span class="theme"><T {...game.themeShort} /></span>
@@ -40,23 +40,26 @@ const label = game.askHost ? ASK_HOST : game.level === 4 ? LEVELS[4] : null;
 </a>
 
 <style>
-  .spine { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px; margin-bottom: 7px; padding: 12px 100px 12px 14px; border-radius: 5px; background: var(--box); text-decoration: none; font-size: 15.5px; line-height: 1.3; }
+  .spine { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 144px; margin-bottom: calc(var(--depth) + 3px); padding: 16px 138px 16px 16px; border-radius: 3px; background: linear-gradient(rgb(255 255 255 / 0.16), transparent 5px), linear-gradient(100deg, var(--panel), var(--box)); box-shadow: 0 14px 16px -8px rgb(11 31 29 / 0.55); text-decoration: none; font-size: 15px; line-height: 1.35; }
   /* The bottom half of the box, showing below the lid. */
-  .spine::after { content: ''; position: absolute; z-index: -1; inset: auto 5px -7px; height: 14px; border-radius: 0 0 4px 4px; background: var(--panel); }
-  .spine[data-level='1'] { min-height: 136px; }
-  .spine[data-level='2'] { min-height: 172px; }
-  .spine[data-level='3'] { min-height: 212px; }
-  .spine[data-level='4'] { min-height: 252px; }
+  .spine::after { content: ''; position: absolute; z-index: -1; inset: auto 1px calc(-1 * var(--depth)); height: calc(var(--depth) + 5px); border-radius: 0 0 3px 3px; background: linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.1)), var(--panel); }
+  /* Heavier games are deeper boxes, however long their text is. */
+  .spine[data-level='1'] { --depth: 7px; }
+  .spine[data-level='2'] { --depth: 13px; }
+  .spine[data-level='3'] { --depth: 20px; }
+  .spine[data-level='4'] { --depth: 28px; }
   /* Boxes in a real stack never line up perfectly. */
-  :global(li:nth-child(3n + 1)) > .spine { margin-right: 5%; }
+  :global(li:nth-child(3n + 1)) > .spine { margin-right: 3%; }
   :global(li:nth-child(3n + 2)) > .spine { margin-left: 3%; }
-  .picture { position: absolute; inset: 0 0 0 auto; width: 98px; display: grid; place-items: center; padding: 6px 4px 6px 14px; border-radius: 0 5px 5px 0; background: var(--panel); clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); }
-  .picture :global(.art) { display: block; width: 100%; max-height: 100%; }
-  .seal { position: absolute; top: -9px; right: -9px; }
-  .name { font-size: 23px; font-weight: 900; line-height: 1.1; text-wrap: balance; }
-  .theme { font-weight: 700; }
-  .label { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 5px; font-weight: 700; }
-  .fact { display: inline-flex; align-items: center; gap: 4px; }
-  .fact svg { width: 14px; height: 14px; fill: currentColor; }
+  .picture { position: absolute; inset: 12px 12px 12px auto; width: 114px; display: grid; place-items: center; }
+  .picture :global(.art) { display: block; max-width: 100%; max-height: 100%; }
+  .picture :global(img.art) { width: auto; height: auto; max-height: 168px; border-radius: 2px; box-shadow: 3px 4px 0 rgb(0 0 0 / 0.35), 0 8px 14px rgb(0 0 0 / 0.45); }
+  .picture :global(svg.art) { width: 96px; }
+  .seal { position: absolute; z-index: 1; top: -8px; right: -8px; }
+  .name { font-family: var(--display); font-size: 21.5px; font-weight: 700; line-height: 1.15; text-wrap: balance; }
+  .theme { font-weight: 600; color: #ffe0a6; }
+  .label { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 6px; font-weight: 600; font-size: 14px; }
+  .fact { display: inline-flex; align-items: center; gap: 5px; }
+  .fact svg { width: 13px; height: 13px; fill: var(--brass); }
 </style>

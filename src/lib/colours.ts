@@ -1,11 +1,11 @@
 /** Box colours a game file can use. Text colours are chosen to stay readable. `panel` sits behind the picture. */
 export const COLOURS = {
-  sun: { background: '#f7bf2a', text: '#1c1b4d', panel: '#1c1b4d' },
-  pink: { background: '#f6b3cd', text: '#1c1b4d', panel: '#6b2a6e' },
-  green: { background: '#0c7a55', text: '#ffffff', panel: '#064a35' },
-  tomato: { background: '#c93a21', text: '#ffffff', panel: '#7a1d10' },
-  blue: { background: '#2b46c8', text: '#ffffff', panel: '#16267e' },
-  plum: { background: '#6b2a6e', text: '#ffffff', panel: '#3b1240' },
+  sun: { background: '#7d5516', text: '#ffffff', panel: '#3f2a08' },
+  pink: { background: '#8a3a5c', text: '#ffffff', panel: '#4a1b30' },
+  green: { background: '#1d5547', text: '#ffffff', panel: '#0b2a23' },
+  tomato: { background: '#8a2f1e', text: '#ffffff', panel: '#4a1712' },
+  blue: { background: '#1d4a68', text: '#ffffff', panel: '#0a2438' },
+  plum: { background: '#533068', text: '#ffffff', panel: '#23122e' },
 } as const;
 
 export type ColourName = keyof typeof COLOURS;

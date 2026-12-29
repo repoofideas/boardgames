@@ -2,6 +2,7 @@
 <!-- Hand-written in the shape of a BGG reply. The numbers are for testing only. -->
 <items termsofuse="https://boardgamegeek.com/xmlapi/termsofuse">
   <item type="boardgame" id="295947">
+    <image>https://example.com/cascadia.jpg</image>
     <name type="primary" sortindex="1" value="Cascadia" />
     <name type="alternate" sortindex="1" value="캐스캐디아" />
     <minplayers value="1" /><maxplayers value="4" />

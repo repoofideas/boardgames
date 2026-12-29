@@ -10,7 +10,7 @@ const [cascadia, unrated] = parseThings(xml);
 const game = (over = {}) => gameSchema(z.any()).parse({ ...validGame(), ...over });
 
 test('reads a reply, and treats a weight of 0 as no score yet', () => {
-  expect(cascadia).toEqual({ bggId: 295947, name: 'Cascadia', weight: 1.85, minPlayers: 1, maxPlayers: 4, minMinutes: 30, maxMinutes: 45, bestWith: [2, 3], lessWith: [4] });
+  expect(cascadia).toEqual({ bggId: 295947, name: 'Cascadia', weight: 1.85, minPlayers: 1, maxPlayers: 4, minMinutes: 30, maxMinutes: 45, bestWith: [2, 3], lessWith: [4], image: 'https://example.com/cascadia.jpg' });
   expect(unrated!.weight).toBeNull();
 });
 

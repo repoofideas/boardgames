@@ -1,14 +1,17 @@
 /** Copies weights from BoardGameGeek into the game files, and lists anything else that differs. */
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'astro/zod';
 import { XMLParser } from 'fast-xml-parser';
+import sharp from 'sharp';
 import { parse } from 'yaml';
 import { gameSchema, type Game } from '../src/lib/game-schema';
 
 const FOLDER = 'src/content/games';
+/** Named after each game's BoardGameGeek number. */
+const COVERS = 'src/assets/covers';
 const PER_REQUEST = 20;
 /** Fewer votes than this say more about the voters than the game. */
 const ENOUGH_VOTES = 10;
@@ -26,6 +29,8 @@ export interface Thing {
   /** Player counts most voters like best, and those most of them advise against. */
   bestWith: number[];
   lessWith: number[];
+  /** Address of the cover picture. */
+  image: string | null;
 }
 
 const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '', isArray: (tag, _path, _leaf, isAttribute) => !isAttribute && ['item', 'name', 'poll', 'poll-summary', 'results', 'result'].includes(tag) });
@@ -57,6 +62,7 @@ export function parseThings(xml: string): Thing[] {
     minMinutes: Number(item.minplaytime?.value),
     maxMinutes: Number(item.maxplaytime?.value),
     ...groupSizes(item),
+    image: item.image ? String(item.image).trim() : null,
   }));
 }
 
@@ -111,6 +117,17 @@ export async function fetchThings(ids: number[], token: string, get: typeof fetc
   return things;
 }
 
+/** Saves a small copy, so the site never asks BGG for anything while guests use it. */
+async function saveCover({ bggId, image }: Thing): Promise<boolean> {
+  const path = join(COVERS, `${bggId}.jpg`);
+  if (!image || existsSync(path)) return false;
+  const reply = await fetch(image);
+  if (!reply.ok) throw new Error(`The cover for game ${bggId} could not be downloaded (${reply.status}). Try again later.`);
+  mkdirSync(COVERS, { recursive: true });
+  await sharp(Buffer.from(await reply.arrayBuffer())).resize(700, 700, { fit: 'inside' }).flatten({ background: '#fff' }).jpeg({ quality: 82 }).toFile(path);
+  return true;
+}
+
 async function main() {
   const token = findToken();
   if (!token) throw new Error('No token found. Put your BoardGameGeek token in BGG_TOKEN first; see the README.');
@@ -134,6 +151,7 @@ async function main() {
     changed = setList(changed, 'lessWith', thing.lessWith.filter(plays));
     changed = setList(changed, 'bestWith', thing.bestWith.filter(plays));
     writeFileSync(path, changed);
+    if (await saveCover(thing)) console.log(`${game.title}: cover saved`);
     console.log(`${game.title}: weight ${thing.weight ?? 'not rated yet'} (BGG calls it "${thing.name}")`);
     for (const d of differences(game, thing)) console.log(`  not changed, please check ${d}`);
   }

@@ -31,7 +31,7 @@ To change a game, open its file, click the pencil, edit, and commit.
 | `minutes` | Shortest and longest playing time. Use the same number twice if there's only one. |
 | `moods` | How it feels to play: `team` working together, `rivals` beating each other, `risk` luck and bluffing, `puzzle` thinking it through. List all that fit. |
 | `colour` | `sun`, `pink`, `green`, `tomato`, `blue` or `plum` |
-| `art` | The picture on the box: `meeple`, `cards`, `minds`, `hotdog`, `shoe`, `flag`, `dice`, `magnifier`, `tiles`, `rails`, `mountains`, `helmet`, `bomb`, `castle`, `plane`, `ring`, `kraken`, `planet`, `treehouse`, `cargo`, `skyline`, `chest`, `dragon`, `spire`, `globe`, `rocket`, `dunes`, `book`. Can be blank. |
+| `art` | The picture on the box: `meeple`, `cards`, `minds`, `hotdog`, `shoe`, `flag`, `dice`, `magnifier`, `tiles`, `rails`, `mountains`, `helmet`, `bomb`, `castle`, `plane`, `ring`, `kraken`, `planet`, `treehouse`, `cargo`, `skyline`, `chest`, `dragon`, `spire`, `globe`, `rocket`, `dunes`, `book`. Used only when a game has no photo and no cover. Can be blank. |
 | `askHost` | `true` means the site never suggests it and tells guests to ask you first |
 | `hostPick` | `true` puts a "Host's pick" sticker on the box. Can be left out. |
 | `photo` | See "Add a photo". Can be blank. |
@@ -88,7 +88,7 @@ Needs Node 22.23.4 or newer.
 | `npm test` | Checks the picking rules |
 | `npm run build && npm run e2e` | Tests the whole site in phone-sized browsers (first run `npx playwright install chromium webkit`) |
 | `npm run qr -- https://yourname.github.io/boardgames/` | Makes a printable QR code in the `qr` folder |
-| `npm run bgg` | Fills in weights and best group sizes from BoardGameGeek; see below |
+| `npm run bgg` | Fills in weights, best group sizes and covers from BoardGameGeek; see below |
 
 ## Fill in BoardGameGeek weights
 
@@ -96,7 +96,7 @@ Needs Node 22.23.4 or newer.
 2. On a Mac, save your token once in the Keychain: run `security add-generic-password -U -a "$USER" -s bgg-token -w`, then paste it when asked. On another computer, run `read -s BGG_TOKEN && export BGG_TOKEN` and paste it. Never save the token in a file here.
 3. Run `npm run bgg`.
 
-It changes only `bggWeight`, `bestWith` and `lessWith`. If BoardGameGeek has different player counts or times, it lists them for you to decide. Check that the name it prints is the edition you own.
+It changes only `bggWeight`, `bestWith` and `lessWith`, and saves a small copy of each missing cover in `src/assets/covers`, named after the `bggId`. To stop using a cover, delete that file; to use your own photo instead, fill in `photo`. Cover art belongs to each game's publisher. If BoardGameGeek has different player counts or times, it lists them for you to decide. Check that the name it prints is the edition you own.
 
 ## Move to another host
 

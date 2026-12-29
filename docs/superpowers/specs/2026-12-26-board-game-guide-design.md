@@ -155,7 +155,7 @@ English title, Korean title (optional), level, BGG weight (optional), supported 
 - **BGG numbers:** the host has applied for a BGG access token. When it arrives, use it once from the host's computer to fetch weight, players and time, then save them in the game files. The token must never be saved in the project. Until then, player counts and times come from publishers' pages or rulebooks, and the weight section still appears and explains weight, but shows the game's level in words with no number or bar.
 - **When BGG disagrees** with the players or times already saved, the fetch lists the differences for the host to decide and changes nothing by itself. Only the weight is filled in automatically **(my call)**.
 - **BGG credit:** once BGG data is used, the site needs a linked "Powered by BGG" logo and a credit. Confirm against BGG's current terms.
-- **Photos:** the host takes one of each box. BGG images are not used.
+- **Photos:** the host takes one of each box. Until then, and by the host's choice on 29 December 2026, the site shows BGG's cover, copied with `npm run bgg`. The artwork belongs to the publishers, so covers can be removed one by one.
 - **Locations:** supplied by the host.
 - **Descriptions:** Claude drafts both languages for all 27 games; the host reviews them.
 - **Cascadia: Landmarks** is mentioned on the Cascadia page, not listed as its own game.

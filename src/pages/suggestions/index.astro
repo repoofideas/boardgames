@@ -40,12 +40,12 @@ const headings = [
     <p class="lead" data-note="pair" hidden aria-live="polite"><T en="" ko="" /></p>
 
     <div class="props" hidden><svg viewBox="0 0 120 52" aria-hidden="true">
-      <g transform="translate(0 2) scale(0.42)" set:html={ART.meeple.replace(/fill="#\w+"/, 'fill="#c93a21"')} />
-      <g transform="translate(58 16)"><rect width="34" height="34" rx="7" fill="#fff" stroke="#1c1b4d" stroke-width="2" /><circle cx="10" cy="10" r="3.4" fill="#1c1b4d" /><circle cx="17" cy="17" r="3.4" fill="#1c1b4d" /><circle cx="24" cy="24" r="3.4" fill="#1c1b4d" /></g>
+      <g transform="translate(0 2) scale(0.42)" set:html={ART.meeple.replace(/fill="#\w+"/, 'fill="#a83f26"')} />
+      <g transform="translate(58 16)"><rect width="34" height="34" rx="7" fill="#fff" stroke="#101c33" stroke-width="2" /><circle cx="10" cy="10" r="3.4" fill="#101c33" /><circle cx="17" cy="17" r="3.4" fill="#101c33" /><circle cx="24" cy="24" r="3.4" fill="#101c33" /></g>
     </svg></div>
     <ul class="stack" id="picks" role="list"></ul>
     </div>
-    <p class="choose"><button type="button" class="button" id="choose" hidden>
+    <p class="choose"><button type="button" class="button brass" id="choose" hidden>
       <span data-first><T en="You pick for us" ko="대신 골라주세요" /></span>
       <span data-again hidden><T en="Pick again" ko="다시 골라주세요" /></span>
     </button></p>
@@ -74,15 +74,16 @@ const headings = [
   /* The wall fills everything above the table's edge, right across the screen. Border images can spill over without making the page wider. */
   .wall { position: relative; }
   .wall::before { content: ''; position: absolute; z-index: -1; inset: 0; border-image: linear-gradient(var(--mist) 0 0) fill 0 / / 100vh 100vw 0; }
-  .wall::after { content: ''; position: absolute; z-index: -1; inset: 100% 0 auto; height: 15px; border-image: linear-gradient(#b56a3c 80%, #6d3818 80%) fill 0 / / 0 100vw; }
+  .wall::after { content: ''; position: absolute; z-index: -1; inset: 100% 0 auto; height: 15px; border-image: linear-gradient(#a26b43 20%, #6b3e25 20% 80%, #2a150a 80%) fill 0 / / 0 100vw; }
   .props { display: block; width: 104px; height: 45px; margin: 18px 0 0 26px; }
   .props svg { display: block; }
   .props + .stack { margin-top: -1px; }
   /* This group is exactly the size the game is best with. */
-  :global(.fact.perfect) { padding: 1px 8px 1px 6px; border-radius: 6px; background: #fff; color: var(--ink); }
+  :global(.fact.perfect) { padding: 1px 8px 1px 6px; border-radius: 3px; background: var(--brass); color: var(--ink); }
+  #picks :global(.fact.perfect svg) { fill: currentColor; }
   .part { display: inline-block; }
   .choose { margin-top: 34px; }
-  #choose { width: 100%; background: var(--sun); color: var(--ink); }
+  #choose { width: 100%; }
   li:global(.winner) { margin-bottom: 14px; }
   /* Boxes land on the shelf from the bottom up. Heavier ones press down more and bounce less. */
   @media (prefers-reduced-motion: no-preference) {
@@ -101,7 +102,7 @@ const headings = [
     84% { transform: translateY(var(--bounce)); animation-timing-function: ease-in; }
     100% { transform: none; opacity: 1; }
   }
-  .when { margin: 8px 0 6px; font-size: 19px; font-weight: 700; }
+  .when { color: var(--forest); font-family: var(--display); margin: 8px 0 6px; font-size: 19px; font-weight: 700; }
 </style>
 
 <script>

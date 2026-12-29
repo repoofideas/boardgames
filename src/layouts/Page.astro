@@ -1,26 +1,24 @@
 ---
-import '@fontsource/gabarito/latin-400.css';
-import '@fontsource/gabarito/latin-500.css';
-import '@fontsource/gabarito/latin-700.css';
-import '@fontsource/gabarito/latin-900.css';
-import '@fontsource/noto-sans-kr/400.css';
-import '@fontsource/noto-sans-kr/500.css';
-import '@fontsource/noto-sans-kr/700.css';
-import '@fontsource/noto-sans-kr/900.css';
+import '@fontsource/hahmlet/600.css';
+import '@fontsource/hahmlet/700.css';
+import '@fontsource/ibm-plex-sans-kr/400.css';
+import '@fontsource/ibm-plex-sans-kr/500.css';
+import '@fontsource/ibm-plex-sans-kr/600.css';
 import '../styles/global.css';
 import bggLogo from '../assets/powered-by-bgg.png';
 import T from '../components/T.astro';
+import { coverFor } from '../lib/covers';
 import { allGames } from '../lib/games';
 
 interface Props {
   title: { en: string; ko: string };
-  /** Blue page, used for the questions. */
-  blue?: boolean;
+  /** Dark page, used for the questions. */
+  dark?: boolean;
   /** Wooden table, used for the suggestions. */
   table?: boolean;
 }
-const { title, blue = false, table = false } = Astro.props;
-const usesBgg = (await allGames()).some(g => g.data.bggWeight);
+const { title, dark = false, table = false } = Astro.props;
+const usesBgg = (await allGames()).some(g => g.data.bggWeight || coverFor(g.data.bggId));
 ---
 <!doctype html>
 <html lang="en">
@@ -28,7 +26,7 @@ const usesBgg = (await allGames()).some(g => g.data.bggWeight);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content={blue ? '#2b46c8' : table ? '#dfe7f5' : '#ffffff'} />
+    <meta name="theme-color" content={dark ? '#17433a' : table ? '#e3eae5' : '#f4f7f5'} />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>" />
     <title data-en={title.en} data-ko={title.ko}>{title.en}</title>
     <script is:inline>
@@ -66,7 +64,7 @@ const usesBgg = (await allGames()).some(g => g.data.bggWeight);
       })();
     </script>
   </head>
-  <body class:list={{ blue, table }}>
+  <body class:list={{ dark, table }}>
     <div class="screen">
       <nav class="lang" aria-label="Language / 언어">
         <button type="button" data-set-lang="en" lang="en" aria-pressed="true">English</button>
@@ -75,7 +73,8 @@ const usesBgg = (await allGames()).some(g => g.data.bggWeight);
       <main><slot /></main>
       {usesBgg && (
         <footer class="credit">
-          <a href="https://boardgamegeek.com"><img src={bggLogo.src} width="150" height="44" alt="Powered by BGG" /><T en="Weights from BoardGameGeek" ko="난이도 점수 출처: BoardGameGeek" /></a>
+          <a href="https://boardgamegeek.com"><img src={bggLogo.src} width="150" height="44" alt="Powered by BGG" /><T en="Covers and weights from BoardGameGeek" ko="박스 이미지와 난이도 출처: BoardGameGeek" /></a>
+          <p><T en="Cover art belongs to each game’s publisher." ko="박스 이미지의 저작권은 각 게임 출판사에 있어요." /></p>
         </footer>
       )}
     </div>

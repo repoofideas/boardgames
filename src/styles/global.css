@@ -1,37 +1,45 @@
 :root {
-  --ink: #1c1b4d;
-  --blue: #2b46c8;
-  --blue-light: #4059d3;
-  --tomato: #c93a21;
-  --sun: #f7bf2a;
-  --mist: #dfe7f5;
+  --ink: #101c33;
+  --forest: #12302a;
+  --moss: #24584c;
+  --ember: #a83f26;
+  --brass: #d6a859;
+  --mist: #e3eae5;
+  /* One typeface for English and Korean headings, so both look equally at home. */
+  --display: Hahmlet, serif;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; }
 html[lang='en'] [data-t][lang='ko'], html[lang='ko'] [data-t][lang='en'] { display: none; }
 html[lang='ko'] body { word-break: keep-all; overflow-wrap: anywhere; }
 [hidden] { display: none !important; }
-body { font-family: Gabarito, 'Noto Sans KR', sans-serif; font-size: 17px; line-height: 1.45; color: var(--ink); background: #fff; }
-body.blue { background: var(--blue); color: #fff; }
+body { font-family: 'IBM Plex Sans KR', sans-serif; font-size: 16.5px; line-height: 1.5; color: var(--ink); background: #f4f7f5; }
+body.dark { background: #0d2521 linear-gradient(#17433a, #0d2521 720px) no-repeat; color: #fff; }
 .screen { min-height: 100dvh; max-width: 480px; margin: 0 auto; padding: 12px 18px max(24px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
 main { flex: 1; display: flex; flex-direction: column; }
-h1 { font-size: 31px; font-weight: 900; line-height: 1.12; text-wrap: balance; }
-h2 { font-size: 19px; font-weight: 700; line-height: 1.3; }
+h1, h2, legend, .button { font-family: var(--display); }
+h1 { color: var(--forest); font-size: 30px; font-weight: 700; line-height: 1.12; text-wrap: balance; }
+h2 { color: var(--forest); font-size: 18.5px; font-weight: 700; line-height: 1.3; }
 a { color: inherit; text-underline-offset: 3px; }
 button { font: inherit; color: inherit; border: 0; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; }
-.blue :focus-visible { outline-color: #fff; }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+.dark :focus-visible { outline-color: #fff; }
+
+.dark h1 { color: #fff; }
 
 .lang { align-self: flex-end; display: flex; gap: 4px; margin-bottom: 14px; }
-.lang button { min-height: 44px; padding: 0 12px; border-radius: 8px; background: none; font-size: 16px; font-weight: 500; }
-.lang button[aria-pressed='true'] { background: var(--ink); color: #fff; }
-.blue .lang button[aria-pressed='true'] { background: #fff; color: var(--ink); }
+.lang button { min-height: 44px; padding: 0 12px; border-radius: 4px; background: none; font-size: 15px; font-weight: 500; }
+.lang button[aria-pressed='true'] { background: var(--forest); color: #fff; }
+.dark .lang button[aria-pressed='true'] { background: #fff; color: var(--ink); }
 
 .lead { margin-top: 6px; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin-top: 14px; }
 .links a, .links button { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; background: none; text-decoration: underline; text-underline-offset: 3px; }
 .stack { isolation: isolate; list-style: none; padding: 0; margin-top: 20px; display: grid; gap: 4px; }
-.button { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 18px; border-radius: 12px; background: var(--tomato); color: #fff; font-size: 20px; font-weight: 700; text-align: center; text-decoration: none; }
+.button { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 18px; border-radius: 4px; background: var(--ember); box-shadow: 0 3px 0 #6b2413; color: #fff; font-size: 19px; font-weight: 700; text-align: center; text-decoration: none; }
+
+/* The main choice on a dark page or the table. */
+.brass:not(:disabled) { background: linear-gradient(#e2b96e, #c8963f); box-shadow: 0 3px 0 #7d5516; color: #0b1f1d; }
 
 .credit { margin-top: 32px; text-align: center; font-size: 14px; }
 
@@ -43,7 +51,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; }
 
 /* The suggestions sit on a wooden table: the page is the wood, and the wall is drawn above it. */
-body.table { --edge: #fff; color: var(--ink); overflow-x: clip; background: #87451f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='168'%3E%3Cg fill='none' stroke='%236d3818' stroke-width='2' opacity='.55'%3E%3Cpath d='M0 83h480M0 167h480' stroke-width='3'/%3E%3Cpath d='M0 22q120 10 240 0t240 0M0 50q90-14 200 0t280 0M0 108q140 12 260 0t220 0M0 140q100-10 220 2t260-2'/%3E%3Cellipse cx='350' cy='36' rx='22' ry='6'/%3E%3Cellipse cx='110' cy='124' rx='18' ry='5'/%3E%3C/g%3E%3C/svg%3E"); }
+body.table { color: var(--ink); overflow-x: clip; background: #4a2b1b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='168'%3E%3Cg fill='none' stroke='%232a150a' stroke-width='2' opacity='.55'%3E%3Cpath d='M0 83h480M0 167h480' stroke-width='3'/%3E%3Cpath d='M0 22q120 10 240 0t240 0M0 50q90-14 200 0t280 0M0 108q140 12 260 0t220 0M0 140q100-10 220 2t260-2'/%3E%3Cellipse cx='350' cy='36' rx='22' ry='6'/%3E%3Cellipse cx='110' cy='124' rx='18' ry='5'/%3E%3C/g%3E%3C/svg%3E"); }
 .table .screen { isolation: isolate; }
 .table .links, .table .credit { color: #fff; }
 .table .choose :focus-visible, .table .links :focus-visible, .table .credit :focus-visible { outline-color: #fff; }
@@ -51,3 +59,4 @@ body.table { --edge: #fff; color: var(--ink); overflow-x: clip; background: #874
 /* BoardGameGeek asks for its logo wherever its data is shown. Its dark lettering needs a white tile. */
 .credit a { display: inline-grid; justify-items: center; gap: 6px; }
 .credit img { padding: 6px 10px; box-sizing: content-box; border-radius: 8px; background: #fff; }
+.credit p { margin-top: 2px; font-size: 13px; }
