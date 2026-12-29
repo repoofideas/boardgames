@@ -1,15 +1,34 @@
 ---
+import OpeningScene from '../components/OpeningScene.astro';
 import Question from '../components/Question.astro';
 import T from '../components/T.astro';
 import Page from '../layouts/Page.astro';
+import { ART } from '../lib/art';
 import { href } from '../lib/href';
 
 const heading = { en: 'Let’s find you a game', ko: '어떤 게임을 해볼까요?' };
+const turns = [
+  { en: 'Question 1: players', ko: '질문 1: 인원' },
+  { en: 'Question 2: experience', ko: '질문 2: 게임 경험' },
+  { en: 'Question 3: time', ko: '질문 3: 시간' },
+  { en: 'Question 4: the evening', ko: '질문 4: 오늘 밤 계획' },
+];
 const counts = ['1', '2', '3', '4', '5', '6', '7+'];
 ---
 <Page title={heading} blue>
   <form action={href('/suggestions/')} method="get" id="questions">
     <h1><T {...heading} /></h1>
+    <OpeningScene />
+    <div id="track" hidden>
+      <span class="piece" aria-hidden="true"><svg viewBox="0 0 120 120" set:html={ART.meeple.replace(/fill="#\w+"/, 'fill="#f7bf2a"')} /></span>
+      <ol role="list">
+        {turns.map((turn, i) => (
+          <li hidden={i === 3}><button type="button"><span aria-hidden="true">{i + 1}</span><span class="spoken"><T {...turn} /></span></button></li>
+        ))}
+        <li class="finish" aria-hidden="true"><svg viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="7" fill="#fff" stroke="#1c1b4d" stroke-width="2" />{[[10, 10], [24, 10], [17, 17], [10, 24], [24, 24]].map(([cx, cy]) => <circle cx={cx} cy={cy} r="3.2" fill="#1c1b4d" />)}</svg></li>
+      </ol>
+    </div>
+    <div class="turns">
     <Question
       name="n"
       columns={7}
@@ -45,6 +64,8 @@ const counts = ['1', '2', '3', '4', '5', '6', '7+'];
         ]}
       />
     </div>
+      <button type="button" id="next" hidden><T en="Next" ko="다음" /></button>
+    </div>
     <input type="hidden" name="s" value="1" />
     <button class="button" type="submit"><T en="Show us some games" ko="게임 추천받기" /></button>
   </form>
@@ -52,7 +73,28 @@ const counts = ['1', '2', '3', '4', '5', '6', '7+'];
 </Page>
 
 <style>
-  form { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
+  form { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .turns { position: relative; display: grid; gap: 26px; }
+  .button { margin-top: auto; }
+  #next { position: absolute; top: -9px; right: 0; min-height: 44px; padding: 0 4px; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .button:not(:disabled) { background: var(--sun); color: var(--ink); }
+  #track { position: relative; padding-top: 30px; }
+  ol { list-style: none; padding: 0; display: flex; }
+  li { position: relative; flex: 1; display: flex; justify-content: center; }
+  li:not(.finish)::after { content: ''; position: absolute; top: 20px; left: calc(50% + 22px); right: calc(-50% + 22px); border-top: 4px dotted #a9b8ff; }
+  li button { width: 44px; height: 44px; border-radius: 50%; background: var(--blue-light); color: #fff; font-weight: 700; }
+  li button:disabled { cursor: default; }
+  li.answered button { background: #fff; color: var(--ink); }
+  li button[aria-current] { box-shadow: 0 0 0 3px var(--sun); }
+  .finish svg { width: 40px; height: 44px; }
+  .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .piece { position: absolute; z-index: 1; top: 0; left: calc((var(--at, 0) + 0.5) / var(--spaces, 4) * 100%); width: 36px; margin-left: -18px; pointer-events: none; }
+  .piece svg { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .piece { transition: left 380ms ease-in-out; }
+    .turns.step :global(fieldset:not([hidden])) { animation: deal 320ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+  }
+  @keyframes deal { from { transform: translateX(60px) rotate(2deg); opacity: 0; } }
   .button:disabled { background: var(--blue-light); color: #fff; cursor: default; }
 </style>
 
@@ -62,7 +104,51 @@ const counts = ['1', '2', '3', '4', '5', '6', '7+'];
   const form = document.querySelector<HTMLFormElement>('#questions')!;
   const plan = document.querySelector<HTMLElement>('#plan')!;
   const planChoices = [...plan.querySelectorAll<HTMLInputElement>('input')];
-  const button = form.querySelector<HTMLButtonElement>('button')!;
+  const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  const next = form.querySelector<HTMLButtonElement>('#next')!;
+  const scene = form.querySelector<HTMLElement>('.scene')!;
+  const track = form.querySelector<HTMLElement>('#track')!;
+  const spaces = [...track.querySelectorAll<HTMLElement>('li:not(.finish)')];
+  const questions = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset')];
+  let at = 0;
+  let advance = 0;
+
+  const answered = (i: number) => !!questions[i]!.querySelector('input:checked');
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /** Shows one question, and puts the piece on its space. */
+  function show(turn: number, move = false) {
+    // Choosing a space by hand beats a move that was about to happen.
+    clearTimeout(advance);
+    const from = at;
+    at = turn;
+    form.querySelector('.turns')!.classList.toggle('step', move);
+    questions.forEach((q, i) => { q.hidden = i !== at; });
+    update();
+    if (!move || from === at) return;
+    // Tells screen readers the new question, and lets the Tab key carry on from it.
+    questions[at]!.tabIndex = -1;
+    questions[at]!.focus({ preventScroll: true });
+    hop();
+  }
+  function hop() {
+    if (still()) return;
+    track.querySelector('.piece svg')!.animate(
+      [{ transform: 'none' }, { transform: 'translateY(-16px)' }, { transform: 'none' }],
+      { duration: 380, easing: 'ease-in-out' },
+    );
+  }
+
+  function setTable(answers: FormData) {
+    const boxes = { new: 1, some: 2, lots: 3 }[String(answers.get('xp'))] ?? 0;
+    const lit = (selector: string, on: (data: DOMStringMap) => boolean) =>
+      scene.querySelectorAll<SVGElement>(selector).forEach(el => el.classList.toggle('on', on(el.dataset)));
+    lit('[data-guest]', d => Number(d.guest) <= Number(answers.get('n')));
+    // The big box is always at the bottom, so stacks grow upwards from it.
+    lit('[data-box]', d => Number(d.box) > 3 - boxes);
+    lit('[data-when]', d => d.when === answers.get('t'));
+    lit('[data-plan]', d => d.plan === answers.get('plan'));
+  }
 
   function update() {
     const evening = new FormData(form).get('t') === 'evening';
@@ -72,6 +158,26 @@ const counts = ['1', '2', '3', '4', '5', '6', '7+'];
       if (!evening) choice.checked = false;
     }
     button.disabled = !form.checkValidity();
+    setTable(new FormData(form));
+
+    const last = evening ? 3 : 2;
+    spaces[3]!.hidden = !evening;
+    // A space opens once every question before it has an answer.
+    let open = true;
+    spaces.forEach((space, i) => {
+      const spaceButton = space.querySelector('button')!;
+      spaceButton.disabled = !open;
+      space.classList.toggle('answered', answered(i));
+      spaceButton.toggleAttribute('aria-current', i === at);
+      if (i === at) spaceButton.setAttribute('aria-current', 'step');
+      open &&= answered(i);
+    });
+    next.hidden = at >= last || !answered(at);
+    const place = at === last && !button.disabled ? last + 1 : at;
+    if (track.dataset.at && track.dataset.at !== String(place) && place > last) hop();
+    track.dataset.at = String(place);
+    track.style.setProperty('--at', String(place));
+    track.style.setProperty('--spaces', String(last + 2));
   }
 
   const earlier = fromQuery(location.search);
@@ -84,10 +190,31 @@ const counts = ['1', '2', '3', '4', '5', '6', '7+'];
   }
 
   form.addEventListener('change', update);
+  const forward = () => { if (!next.hidden) show(at + 1, true); };
+  // A tap answers and moves on. Arrow keys also "click" answers, but have no pointer behind them, so those guests use Next.
+  form.addEventListener('click', event => {
+    if (event.detail > 0 && (event.target as Element).matches('input[type=radio]')) {
+      clearTimeout(advance);
+      advance = window.setTimeout(forward, still() ? 0 : 260);
+    }
+  });
+  next.addEventListener('click', forward);
+  spaces.forEach((space, i) => space.querySelector('button')!.addEventListener('click', () => show(i, true)));
   // Phones can restore old answers when a guest swipes back.
-  window.addEventListener('pageshow', update);
-  form.addEventListener('submit', () => {
+  window.addEventListener('pageshow', () => {
+    scene.classList.remove('rolling');
+    update();
+  });
+  form.addEventListener('submit', event => {
+    if (scene.classList.contains('rolling')) return event.preventDefault();
+    if (!still()) {
+      event.preventDefault();
+      scene.classList.add('rolling');
+      // submit() skips this handler, so the die only rolls once.
+      setTimeout(() => form.submit(), 900);
+    }
     form.querySelector<HTMLInputElement>('[name=s]')!.value = String(Math.floor(Math.random() * 1e9));
   });
-  update();
+  track.hidden = false;
+  show(0);
 </script>

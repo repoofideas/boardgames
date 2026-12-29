@@ -36,6 +36,7 @@ test('a long evening asks one more question, and forgets it again', async ({ pag
   await expect(go(page)).toBeDisabled();
   await choose(page, 'Straight to one big game');
   await expect(go(page)).toBeEnabled();
+  await page.getByRole('button', { name: /^Question 3/ }).click();
   await choose(page, 'About an hour');
   await expect(extra).toBeHidden();
   await choose(page, '1+ hours');
@@ -135,10 +136,14 @@ test('works by keyboard alone', async ({ page }, info) => {
   await page.getByLabel('1', { exact: true }).focus();
   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
   await expect(page.getByLabel('4', { exact: true })).toBeChecked();
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Space');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Space');
+  for (const question of ['What have you played before?', 'How long do you want to play?']) {
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'Next' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('group', { name: question })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Space');
+  }
   await page.keyboard.press('Tab');
   await expect(go(page)).toBeFocused();
   await page.keyboard.press('Enter');

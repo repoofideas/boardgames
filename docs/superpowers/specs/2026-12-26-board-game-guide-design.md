@@ -40,6 +40,8 @@ Guests scan a QR code and the site opens in the browser. It starts in Korean if 
 
 ### 2. Questions (one screen)
 
+**Played as a small game:** guests see one question at a time. A tap answers it and hops a player piece along a track; guests can tap an earlier space to change an answer. Above the track is the host's table, which fills up as they answer: one piece per guest, more boxes for more experience, a clock for the time. The button rolls a die across the table, then opens the suggestions.
+
 | Question | Answers (English) | Answers (Korean) |
 |---|---|---|
 | How many of you are playing? / 몇 명이서 하세요? | 1, 2, 3, 4, 5, 6, 7+ | same |
@@ -52,7 +54,7 @@ Guests scan a QR code and the site opens in the browser. It starts in Korean if 
 
 Nothing is preselected **(my call)**. The "Show us some games / 게임 추천받기" button is enabled once every visible question is answered.
 
-**"1+ hours" reveals a fourth question** on the same screen:
+**"1+ hours" adds a fourth question** and a fourth space on the track:
 
 - "How should the evening go? / 오늘 밤은 어떻게 놀까요?"
 - "A warm-up, then a big one" / "가볍게 몸 풀고, 큰 게임 하나"

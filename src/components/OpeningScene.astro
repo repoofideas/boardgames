@@ -1,0 +1,116 @@
+---
+/** The host's table, which fills up as guests answer. Decoration only: the questions say it all in words. */
+import { ART } from '../lib/art';
+
+const piece = ART.meeple.replace(/fill="#\w+"/, 'fill="currentColor"');
+const guests = ['#f7bf2a', '#ff7a5c', '#fff3d6', '#f4b4d0', '#5ad19c', '#8dbcff', '#c9a6ff'];
+const shelf: { colour: string; w: number; h: number }[] = [
+  { colour: '#0d7a55', w: 26, h: 40 }, { colour: '#f7bf2a', w: 20, h: 34 },
+  { colour: '#c93a21', w: 32, h: 46 }, { colour: '#dfe7f5', w: 18, h: 38 },
+  { colour: '#6b2a6e', w: 28, h: 42 }, { colour: '#f4b4d0', w: 20, h: 32 },
+];
+let x = 26;
+const spines = shelf.map(s => { const at = x; x += s.w + 2; return { ...s, x: at }; });
+const stack = [
+  { w: 78, h: 17, colour: '#f7bf2a', edge: '#b98507' },
+  { w: 92, h: 22, colour: '#0d7a55', edge: '#064a35' },
+  { w: 104, h: 29, colour: '#c93a21', edge: '#7a1c10' },
+];
+// The biggest box goes at the bottom, so each stack is placed for its own number of boxes.
+const placed = stack.map((box, i) => ({ ...box, below: stack.slice(i + 1).reduce((sum, b) => sum + b.h + 1, 0) }));
+---
+<div class="scene" aria-hidden="true">
+  <svg viewBox="0 11 360 181">
+    <g class="shelf">
+      {spines.map(s => (
+        <g transform={`translate(${s.x} ${66 - s.h})`}>
+          <rect width={s.w} height={s.h} rx="2.5" fill={s.colour} />
+          <rect y={s.h - 10} width={s.w} height="4" fill="#1c1b4d" opacity=".35" />
+        </g>
+      ))}
+      <rect x="16" y="66" width="172" height="7" rx="2" fill="#b56a3c" />
+      <path d="M100 73v9M168 73v9" stroke="#6d3818" stroke-width="5" />
+    </g>
+
+    <g transform="translate(312 42)">
+      <circle r="29" fill="#1c1b4d" /><circle r="24" fill="#fff" />
+      <path data-when="half" d="M0 0V-20A20 20 0 0 1 0 20z" fill="#f7bf2a" />
+      <circle data-when="hour" r="20" fill="#f7bf2a" />
+      <circle data-when="evening" r="20" fill="#f7bf2a" />
+      <path d="M0-19v4M0 19v-4M19 0h-4M-19 0h4M0 0v-13M0 0l8 5" stroke="#1c1b4d" stroke-width="3" stroke-linecap="round" fill="none" />
+    </g>
+    <g data-when="evening" transform="translate(236 40)">
+      <g class="pop">
+        <path d="M8-19a20 20 0 1 0 12 29A17 17 0 0 1 8-19z" fill="#fff3d6" />
+        <circle cx="21" cy="-12" r="2.5" fill="#fff" /><circle cx="29" cy="3" r="1.8" fill="#fff" />
+      </g>
+    </g>
+
+    <g class="host" transform="translate(10 89) scale(.6)">
+      <g set:html={piece} style="color:#fff3d6" />
+      <path d="M44 20V8c-9-1-10-14 0-15 3-9 29-9 32 0 10 1 9 14 0 15v12z" fill="#fff" stroke="#1c1b4d" stroke-width="3" />
+      <circle cx="54" cy="31" r="2.6" fill="#1c1b4d" /><circle cx="66" cy="31" r="2.6" fill="#1c1b4d" />
+      <path d="M55 38q5 5 10 0" fill="none" stroke="#1c1b4d" stroke-width="2.6" stroke-linecap="round" />
+    </g>
+
+    {placed.map((b, i) => (
+      <g data-box={i + 1} transform={`translate(${222 - b.w / 2 + (i % 2) * 4} ${148 - b.below - b.h})`}>
+        <g class="pop">
+          <rect width={b.w} height={b.h} rx="3" fill={b.colour} />
+          <path d={`M${b.w - 26} 0h23a3 3 0 0 1 3 3v${b.h - 6}a3 3 0 0 1-3 3h-28z`} fill={b.edge} />
+          <rect x="9" y={b.h / 2 - 2.5} width={b.w * 0.45} height="5" rx="2.5" fill="#1c1b4d" opacity=".45" />
+        </g>
+      </g>
+    ))}
+    <g data-plan="pair" transform="translate(110 128)">
+      <g class="pop"><rect width="46" height="20" rx="3" fill="#f4b4d0" /><path d="M32 0h11a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H30z" fill="#6b2a6e" /></g>
+    </g>
+    <g data-plan="single" transform="translate(284 98)">
+      <g class="pop"><rect width="66" height="50" rx="3" fill="#6b2a6e" /><path d="M33 9l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#f7bf2a" /></g>
+    </g>
+
+    {guests.map((colour, i) => (
+      <g data-guest={i + 1} transform={`translate(${76 + i * 40} 146) scale(.37)`}>
+        <g class="pop" style={`color:${colour};--turn:${i}`} set:html={piece} />
+      </g>
+    ))}
+
+    <g class="die" transform="translate(180 150)">
+      <g class="tumble">
+        <rect x="-19" y="-19" width="38" height="38" rx="8" fill="#fff" stroke="#1c1b4d" stroke-width="2.5" />
+        {[[-10, -10], [10, -10], [0, 0], [-10, 10], [10, 10]].map(([cx, cy]) => <circle cx={cx} cy={cy} r="3.8" fill="#1c1b4d" />)}
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .scene { position: relative; margin: 0 -18px; }
+  /* On wide screens the tabletop runs on past the drawing. A border image does that without widening the page. */
+  .scene::before { content: ''; position: absolute; inset: auto 0 0; height: 28.8%; border-image: linear-gradient(#b56a3c 12%, #87451f 12% 92%, #6d3818 92%) fill 0 / / 0 100vw; }
+  svg { position: relative; display: block; width: 100%; max-height: 25dvh; }
+  [data-guest], [data-box], [data-when], [data-plan], .die { display: none; }
+  .on, .rolling .die { display: inline; }
+  .pop, .tumble { transform-box: fill-box; transform-origin: 50% 100%; }
+  .tumble { transform-origin: 50% 50%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .on .pop { animation: hop 460ms calc(var(--turn, 0) * 55ms) both; }
+    .rolling .tumble { animation: tumble 760ms linear both; }
+    .rolling [data-guest] .pop { animation: cheer 380ms calc(var(--turn, 0) * 45ms) 2 both; }
+  }
+  @keyframes hop {
+    0% { transform: translateY(-70px); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+    50% { transform: none; opacity: 1; }
+    62% { transform: scale(1.12, 0.84); }
+    80% { transform: translateY(-7px); }
+    100% { transform: none; }
+  }
+  @keyframes tumble {
+    0% { transform: translate(-230px, -40px) rotate(-540deg); animation-timing-function: ease-in; }
+    35% { transform: translate(-95px, 8px) rotate(-250deg); animation-timing-function: ease-out; }
+    55% { transform: translate(-35px, -26px) rotate(-120deg); animation-timing-function: ease-in; }
+    75% { transform: translate(-4px, 8px) rotate(-14deg); animation-timing-function: ease-out; }
+    100% { transform: translate(0, 0) rotate(8deg); }
+  }
+  @keyframes cheer { 50% { transform: translateY(-34px); } }
+</style>
