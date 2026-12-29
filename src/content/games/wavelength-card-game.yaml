@@ -2,7 +2,7 @@ title: "Wavelength card game"
 titleKo:
 level: 1
 bggId: 482546
-bggWeight:
+bggWeight: 1.0   # Set by the host; BGG has too few votes so far
 bggRating: 7.29
 players: [2, 3, 4, 5, 6]
 bestWith: []
