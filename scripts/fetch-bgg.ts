@@ -1,4 +1,4 @@
-/** Copies weights from BoardGameGeek into the game files, and lists anything else that differs. */
+/** Copies weights and ratings from BoardGameGeek into the game files, and lists anything else that differs. */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,12 +16,15 @@ const PER_REQUEST = 20;
 /** Fewer votes than this say more about the voters than the game. */
 const ENOUGH_VOTES = 10;
 const ENOUGH_SIZE_VOTES = 5;
+const ENOUGH_RATINGS = 30;
 
 export interface Thing {
   bggId: number;
   name: string;
   /** Null when too few people have rated it. */
   weight: number | null;
+  /** Out of 10. Null when too few people have rated it. */
+  rating: number | null;
   minPlayers: number;
   maxPlayers: number;
   minMinutes: number;
@@ -53,10 +56,12 @@ function groupSizes(item: any): Pick<Thing, 'bestWith' | 'lessWith'> {
 export function parseThings(xml: string): Thing[] {
   const items: any[] = parser.parse(xml).items?.item ?? [];
   const weight = (ratings: any) => Number(ratings?.numweights?.value ?? 0) < ENOUGH_VOTES ? null : Math.round(Number(ratings.averageweight.value) * 100) / 100 || null;
+  const rating = (ratings: any) => Number(ratings?.usersrated?.value ?? 0) < ENOUGH_RATINGS ? null : Math.round(Number(ratings.average.value) * 100) / 100 || null;
   return items.map(item => ({
     bggId: Number(item.id),
     name: String(item.name?.find((n: any) => n.type === 'primary')?.value ?? ''),
     weight: weight(item.statistics?.ratings),
+    rating: rating(item.statistics?.ratings),
     minPlayers: Number(item.minplayers?.value),
     maxPlayers: Number(item.maxplayers?.value),
     minMinutes: Number(item.minplaytime?.value),
@@ -84,6 +89,12 @@ export function setWeight(yaml: string, weight: number): string {
   const line = /^bggWeight:[ \t]*[\d.]*/m;
   if (!line.test(yaml)) throw new Error('This file has no bggWeight line.');
   return yaml.replace(line, m => `bggWeight: ${weight}${/[ \t]{2,}$/.test(m) ? m.match(/[ \t]+$/)![0] : ''}`);
+}
+
+/** Older files may not have the line yet, so it goes under the weight. */
+export function setRating(yaml: string, rating: number): string {
+  const line = /^bggRating:(?:[ \t]*[\d.]+)?/m;
+  return line.test(yaml) ? yaml.replace(line, `bggRating: ${rating}`) : yaml.replace(/^bggWeight:.*$/m, m => `${m}\nbggRating: ${rating}`);
 }
 
 /** Like setWeight, for a list. Older files may not have the line yet, so it goes under `players`. */
@@ -148,11 +159,12 @@ async function main() {
     }
     const plays = (n: number) => game.players.includes(n) || (game.andUp && n > Math.max(...game.players));
     let changed = thing.weight ? setWeight(text, thing.weight) : text;
+    if (thing.rating) changed = setRating(changed, thing.rating);
     changed = setList(changed, 'lessWith', thing.lessWith.filter(plays));
     changed = setList(changed, 'bestWith', thing.bestWith.filter(plays));
     writeFileSync(path, changed);
     if (await saveCover(thing)) console.log(`${game.title}: cover saved`);
-    console.log(`${game.title}: weight ${thing.weight ?? 'not rated yet'} (BGG calls it "${thing.name}")`);
+    console.log(`${game.title}: weight ${thing.weight ?? 'not rated yet'}, rating ${thing.rating ?? 'not rated yet'} (BGG calls it "${thing.name}")`);
     for (const d of differences(game, thing)) console.log(`  not changed, please check ${d}`);
   }
 }

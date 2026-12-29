@@ -3,6 +3,7 @@ titleKo: "에버델 듀오"
 level: 3
 bggId: 425005
 bggWeight: 2.71
+bggRating: 7.59
 players: [1, 2]
 bestWith: [2]
 lessWith: []

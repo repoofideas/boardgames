@@ -3,6 +3,7 @@ titleKo: "행성 X를 찾아서"
 level: 2
 bggId: 279537
 bggWeight: 2.43
+bggRating: 7.88
 players: [1, 2, 3, 4]
 bestWith: [2, 3]
 lessWith: []

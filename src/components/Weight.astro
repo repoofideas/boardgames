@@ -3,10 +3,11 @@
 import T from './T.astro';
 import type { Game } from '../lib/game-schema';
 import { LEVELS } from '../lib/levels';
+import { score as rounded } from '../lib/sizes';
 
 interface Props { game: Pick<Game, 'level' | 'bggWeight'>; }
 const { game } = Astro.props;
-const score = game.bggWeight ? (Math.round(game.bggWeight * 10) / 10).toFixed(1) : null;
+const score = rounded(game.bggWeight);
 ---
 <section class="weight" data-section="weight">
   <h2><T {...LEVELS[game.level]} /></h2>

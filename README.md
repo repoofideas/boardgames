@@ -24,6 +24,7 @@ To change a game, open its file, click the pencil, edit, and commit.
 | `level` | `1` jump right in, `2` a small step up, `3` settle in for the evening, `4` best with you teaching |
 | `bggId` | The number in the game's BoardGameGeek address. Can be blank. |
 | `bggWeight` | The game's BoardGameGeek weight, from 1 to 5. Can be blank. |
+| `bggRating` | The game's BoardGameGeek rating, from 1 to 10. Games at 8.0 or higher get a large picture. Can be blank. |
 | `players` | Every number of players that works, such as `[2, 3, 4]` |
 | `andUp` | `true` if any larger number works too, otherwise `false` |
 | `bestWith` | Player counts it's best with, such as `[3, 4]`. The site suggests it more often to those groups. Can be left out. |
@@ -96,7 +97,7 @@ Needs Node 22.23.4 or newer.
 2. On a Mac, save your token once in the Keychain: run `security add-generic-password -U -a "$USER" -s bgg-token -w`, then paste it when asked. On another computer, run `read -s BGG_TOKEN && export BGG_TOKEN` and paste it. Never save the token in a file here.
 3. Run `npm run bgg`.
 
-It changes only `bggWeight`, `bestWith` and `lessWith`, and saves a small copy of each missing cover in `src/assets/covers`, named after the `bggId`. To stop using a cover, delete that file; to use your own photo instead, fill in `photo`. Cover art belongs to each game's publisher. If BoardGameGeek has different player counts or times, it lists them for you to decide. Check that the name it prints is the edition you own.
+It changes only `bggWeight`, `bggRating`, `bestWith` and `lessWith`, and saves a small copy of each missing cover in `src/assets/covers`, named after the `bggId`. To stop using a cover, delete that file; to use your own photo instead, fill in `photo`. Cover art belongs to each game's publisher. If BoardGameGeek has different player counts or times, it lists them for you to decide. Check that the name it prints is the edition you own.
 
 ## Move to another host
 

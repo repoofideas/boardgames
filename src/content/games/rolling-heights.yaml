@@ -3,6 +3,7 @@ titleKo:
 level: 3
 bggId: 331820
 bggWeight: 2.56
+bggRating: 7.46
 players: [2, 3, 4]
 bestWith: [2, 3]
 lessWith: []

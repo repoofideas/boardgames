@@ -3,6 +3,7 @@ titleKo: "루미큐브"
 level: 1
 bggId: 811
 bggWeight: 1.71
+bggRating: 6.54
 players: [2, 3, 4]
 bestWith: [4]
 lessWith: []

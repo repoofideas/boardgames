@@ -3,6 +3,7 @@ titleKo:
 level: 3
 bggId: 410201
 bggWeight: 2.83
+bggRating: 7.93
 players: [1, 2, 3, 4, 5]
 bestWith: [3]
 lessWith: [5]

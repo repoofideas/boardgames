@@ -8,12 +8,14 @@ import { minutesText, playersText } from '../../lib/format';
 import { allGames } from '../../lib/games';
 import { href } from '../../lib/href';
 import { ASK_HOST } from '../../lib/levels';
+import { score } from '../../lib/sizes';
 
 export async function getStaticPaths() {
   return (await allGames()).map(({ id, data }) => ({ params: { id }, props: { game: data } }));
 }
 const { game } = Astro.props;
 const best = { players: game.bestWith ?? [], andUp: false };
+const rating = score(game.bggRating);
 ---
 <Page title={{ en: game.title, ko: game.titleKo ? `${game.title} ${game.titleKo}` : game.title }}>
   <div data-section="title">
@@ -41,6 +43,7 @@ const best = { players: game.bestWith ?? [], andUp: false };
     {!!game.bestWith?.length && (game.andUp || game.players.length > 1) && (
       <div><dt><T en="Best with" ko="딱 좋은 인원" /></dt><dd><T en={playersText(best, 'en')} ko={playersText(best, 'ko')} /></dd></div>
     )}
+    {rating && <div><dt><T en="Fans’ rating" ko="팬 평점" /></dt><dd><T en={`${rating} out of 10`} ko={`10점 중 ${rating}`} /></dd></div>}
   </dl>
 
   <Weight game={game} />

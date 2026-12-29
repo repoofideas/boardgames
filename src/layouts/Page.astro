@@ -76,7 +76,7 @@ const usesBgg = (await allGames()).some(g => g.data.bggWeight || coverFor(g.data
       <main><slot /></main>
       {usesBgg && (
         <footer class="credit">
-          <a href="https://boardgamegeek.com"><img src={bggLogo.src} width="150" height="44" alt="Powered by BGG" /><T en="Covers and weights from BoardGameGeek" ko="박스 이미지와 난이도 출처: BoardGameGeek" /></a>
+          <a href="https://boardgamegeek.com"><img src={bggLogo.src} width="150" height="44" alt="Powered by BGG" /><T en="Covers, weights and ratings from BoardGameGeek" ko="박스 이미지, 난이도, 평점 출처: BoardGameGeek" /></a>
           <p><T en="Cover art belongs to each game’s publisher." ko="박스 이미지의 저작권은 각 게임 출판사에 있어요." /></p>
         </footer>
       )}

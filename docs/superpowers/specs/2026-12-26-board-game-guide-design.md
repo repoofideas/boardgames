@@ -65,7 +65,7 @@ The host asked for this choice; the wording is **my call**. Switching to a short
 
 ### 3. Suggestions
 
-**The look:** like an art magazine (the host pointed to pinupmagazine.org). Black type on white, a large title from edge to edge, one bright blue, and the covers as the only other colour. Lists show one large picture, then two small ones, each standing on a line that is thicker for heavier games. The heading greets the group by size, such as "Four of you? The perfect table".
+**The look:** like an art magazine (the host pointed to pinupmagazine.org). Black type on white, a large title from edge to edge, one bright blue, and the covers as the only other colour. Every cover shows its BGG weight and rating. Lists are ordered by weight; games rated 8.0 or higher get a large picture and the others go two to a row (the host's choice), each standing on a line that is thicker for heavier games. The heading greets the group by size, such as "Four of you? The perfect table".
 
 **"You pick for us"** lets a spotlight hop between the games, moves the chosen one to the top and announces "Tonight you're playing …!" On a long visit it chooses a pair. It never picks the same one twice in a row.
 

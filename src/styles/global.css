@@ -32,14 +32,16 @@ button { font: inherit; letter-spacing: inherit; color: inherit; border: 0; curs
 .links a, .links button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-weight: 600; background: none; text-decoration: underline; text-underline-offset: 4px; }
 .button { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 18px; background: var(--ink); color: #fff; font-size: 18px; text-align: center; text-decoration: none; }
 
-/* One large picture, then two small ones, as in a magazine. Pictures stand on a shared line, so their tops fall where they may. */
+/* Highly rated games get a large picture; the others go two to a row. Pictures stand on a shared line, so their tops fall where they may. */
 .stack { list-style: none; padding: 0; margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
 .stack > li { display: grid; grid-row: span 3; grid-template-rows: subgrid; margin-bottom: 52px; min-width: 0; }
-.stack > li:nth-child(3n + 1), .stack > li:last-child:nth-child(3n + 2), .stack.pair > li { grid-column: 1 / -1; }
+.stack > [data-size='large'], .stack > [data-size='alone'] { grid-column: 1 / -1; }
+.stack > [data-size='alone'] { width: calc(50% - 9px); justify-self: center; }
 @media (min-width: 800px) {
   .wide .screen { max-width: 1120px; }
-  .wide .stack:not(.pair) { grid-template-columns: 2fr 1fr 1fr; column-gap: 36px; }
-  .wide .stack:not(.pair) > li { grid-column: auto; margin-bottom: 76px; }
+  .wide .stack:not(.pair) { grid-template-columns: repeat(4, 1fr); column-gap: 36px; }
+  .wide .stack:not(.pair) > li { grid-column: auto; width: auto; justify-self: stretch; margin-bottom: 76px; }
+  .wide .stack:not(.pair) > [data-size='large'] { grid-column: span 2; }
   .wide h1 { font-size: 84px; }
   .wide #picks.pair { width: 480px; margin-inline: auto; }
 }

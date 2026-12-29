@@ -3,6 +3,7 @@ titleKo: "팬데믹 레거시: 시즌 1"
 level: 3
 bggId: 161936
 bggWeight: 2.83
+bggRating: 8.5
 players: [2, 3, 4]
 bestWith: [4]
 lessWith: []

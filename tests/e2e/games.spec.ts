@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { score } from '../../src/lib/sizes';
 import { expectAccessible } from './helpers';
 
 const ids = readdirSync('src/content/games').filter(f => /^[^_].*\.yaml$/.test(f)).map(f => f.replace('.yaml', ''));
@@ -21,6 +22,29 @@ test('heavier games stand on thicker lines', async ({ page }) => {
   const [flip, cascadia, wyrmspan, arcs] = await Promise.all(['flip-7', 'cascadia', 'wyrmspan', 'arcs'].map(depth));
   expect([flip, cascadia, wyrmspan, arcs]).toEqual([flip, cascadia, wyrmspan, arcs].sort((a, b) => a! - b!));
   expect(new Set([flip, cascadia, wyrmspan, arcs]).size).toBe(4);
+});
+
+const field = (id: string, name: string) => Number(readFileSync(`src/content/games/${id}.yaml`, 'utf8').match(new RegExp(`^${name}:\\s*([\\d.]+)`, 'm'))?.[1] ?? 0);
+
+test('covers show the weight and rating, and only highly rated games are large', async ({ page }) => {
+  await page.goto('games/');
+  const width: Record<string, number> = {};
+  for (const id of ids) {
+    const spine = page.locator(`[data-game=${id}]`);
+    const [weight, rating] = [field(id, 'bggWeight'), field(id, 'bggRating')];
+    await expect(spine.locator('.score.weight [lang=en]')).toHaveText(weight ? [`Weight ${score(weight)}`] : []);
+    await expect(spine.locator('.score.rating [lang=en]')).toHaveText(rating ? [`Rating ${score(rating)}`] : []);
+    width[id] = (await spine.boundingBox())!.width;
+    // The numbers stay on the picture.
+    if (weight && rating) {
+      const [tags, frame] = [(await spine.locator('.scores').boundingBox())!, (await spine.locator('.frame').boundingBox())!];
+      expect(tags.width, id).toBeLessThanOrEqual(frame.width + 1);
+    }
+  }
+  const good = ids.filter(id => Number(score(field(id, 'bggRating'))) >= 8);
+  expect(good.length).toBeGreaterThan(1);
+  const rest = ids.filter(id => !good.includes(id));
+  expect(Math.min(...good.map(id => width[id]!))).toBeGreaterThan(1.5 * Math.max(...rest.map(id => width[id]!)));
 });
 
 test('every box has a picture', async ({ page }) => {

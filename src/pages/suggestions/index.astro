@@ -33,7 +33,7 @@ const headings = [
       ))}
       <span id="tonight" hidden><T en="" ko="" /></span>
     </h1>
-    <p class="lead" data-note="list" hidden><T en="Easiest first. Tap a game to learn more." ko="쉬운 게임부터 보여드려요. 눌러서 자세히 보세요." /></p>
+    <p class="lead" data-note="list" hidden><T en="Easiest first. Weight goes from 1 (easy) to 5 (hard), and bigger covers are fan favourites." ko="쉬운 게임부터 보여드려요. 난이도는 1(쉬움)부터 5(어려움)까지고, 크게 보이는 건 팬들이 특히 좋아하는 게임이에요." /></p>
     <p class="lead" data-note="stretched" hidden><T en="These run a little longer" ko="조금 더 걸리는 게임이에요" /></p>
     <p class="lead" data-note="missed" hidden><T en="Not much here matches that mood for your group, so we added other favourites." ko="원하신 분위기에 맞는 게임이 적어서, 다른 게임도 함께 골랐어요." /></p>
     <p class="lead" data-note="pair" hidden aria-live="polite"><T en="" ko="" /></p>
@@ -70,7 +70,7 @@ const headings = [
   .choose { margin-top: 4px; }
   #choose { width: 100%; max-width: 480px; margin-inline: auto; }
   .when { padding-bottom: 12px; font-size: 18px; font-weight: 700; letter-spacing: -0.03em; }
-  :global(.stack > li:nth-child(3n + 1)) > .when, :global(.stack.pair > li) > .when { text-align: center; }
+  :global([data-size='large']) > .when { text-align: center; }
   /* This group is exactly the size the game is best with. */
   #picks :global(.fact.perfect) { padding: 1px 6px; background: var(--accent); color: #fff; }
   /* Pictures settle onto their lines from the bottom of the page up. */
@@ -90,6 +90,7 @@ const headings = [
   import { minutesText, type Lang } from '../../lib/format';
   import { isBest, pick, type PickGame } from '../../lib/pick';
   import { shuffleTo } from '../../lib/shuffle-boxes';
+  import { sizes } from '../../lib/sizes';
 
   type ShelfGame = PickGame & { minMinutes: number };
   const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
@@ -98,8 +99,10 @@ const headings = [
   const arriving = performance.getEntriesByType('navigation').every(n => (n as PerformanceNavigationTiming).type === 'navigate');
 
   /** Puts boxes on the shelf. The bottom one lands first, as in a real stack. */
-  function place(boxes: HTMLElement[], drop: boolean) {
+  function place(boxes: HTMLElement[], drop: boolean, large = (li: HTMLElement) => li.querySelector('.spine')!.hasAttribute('data-large')) {
+    const size = sizes(boxes.map(large));
     boxes.forEach((li, i) => {
+      li.dataset.size = size[i];
       li.classList.toggle('drop', drop);
       li.style.setProperty('--turn', String(boxes.length - 1 - i));
     });
@@ -148,7 +151,8 @@ const headings = [
           b.classList.toggle('winner', b === chosen);
           b.querySelector<HTMLElement>('[data-when=others]')!.hidden = b !== rest[0];
         });
-        place([chosen, ...rest], false);
+        // The chosen game is tonight's headline, whatever its rating.
+        place([chosen, ...rest], false, b => b === chosen || b.querySelector('.spine')!.hasAttribute('data-large'));
         note.hidden = true;
         announce({ en: `Tonight you’re playing ${name(chosen)}!`, ko: `오늘의 게임은 ${name(chosen)}!` });
         // Kept in the address, so opening the game and coming back doesn't lose it.
@@ -179,7 +183,7 @@ const headings = [
         li.querySelector<HTMLElement>(`[data-when=${role}]`)!.hidden = false;
         return li;
       });
-      place(chosen, drop);
+      place(chosen, drop, () => true);
 
       const both = games.filter(g => g.id === pair.opener || g.id === pair.big);
       const minutes = { min: 0, max: 0 };

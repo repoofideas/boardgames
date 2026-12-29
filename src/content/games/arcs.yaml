@@ -3,6 +3,7 @@ titleKo: "아크스"
 level: 4
 bggId: 359871
 bggWeight: 3.47
+bggRating: 7.97
 players: [2, 3, 4]
 bestWith: [3, 4]
 lessWith: []

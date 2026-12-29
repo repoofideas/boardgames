@@ -3,6 +3,7 @@ titleKo: "호러파이드"
 level: 2
 bggId: 282524
 bggWeight: 2.02
+bggRating: 7.58
 players: [1, 2, 3, 4, 5]
 bestWith: [3]
 lessWith: []

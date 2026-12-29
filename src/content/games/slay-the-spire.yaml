@@ -3,6 +3,7 @@ titleKo: "슬레이 더 스파이어: 보드게임"
 level: 3
 bggId: 338960
 bggWeight: 2.91
+bggRating: 8.6
 players: [1, 2, 3, 4]
 bestWith: [2]
 lessWith: []

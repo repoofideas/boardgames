@@ -3,6 +3,7 @@ titleKo: "컨테이너"
 level: 3
 bggId: 453740
 bggWeight: 2.88
+bggRating: 7.82
 players: [3, 4, 5]
 bestWith: [5]
 lessWith: [3]

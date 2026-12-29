@@ -3,6 +3,7 @@ titleKo: "야찌"
 level: 1
 bggId: 2243
 bggWeight: 1.17
+bggRating: 5.57
 players: [2]
 bestWith: [3, 4]
 lessWith: [7, 8, 9, 10]

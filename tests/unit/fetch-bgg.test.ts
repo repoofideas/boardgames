@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, vi } from 'vitest';
-import { differences, fetchThings, parseThings, setList, setWeight } from '../../scripts/fetch-bgg';
+import { differences, fetchThings, parseThings, setList, setRating, setWeight } from '../../scripts/fetch-bgg';
 import { gameSchema } from '../../src/lib/game-schema';
 import { validGame } from './fixture';
 import { z } from 'astro/zod';
@@ -10,7 +10,7 @@ const [cascadia, unrated] = parseThings(xml);
 const game = (over = {}) => gameSchema(z.any()).parse({ ...validGame(), ...over });
 
 test('reads a reply, and treats a weight of 0 as no score yet', () => {
-  expect(cascadia).toEqual({ bggId: 295947, name: 'Cascadia', weight: 1.85, minPlayers: 1, maxPlayers: 4, minMinutes: 30, maxMinutes: 45, bestWith: [2, 3], lessWith: [4], image: 'https://example.com/cascadia.jpg' });
+  expect(cascadia).toEqual({ bggId: 295947, name: 'Cascadia', weight: 1.85, rating: null, minPlayers: 1, maxPlayers: 4, minMinutes: 30, maxMinutes: 45, bestWith: [2, 3], lessWith: [4], image: 'https://example.com/cascadia.jpg' });
   expect(unrated!.weight).toBeNull();
 });
 
@@ -64,4 +64,16 @@ test('ignores a weight only a few people have voted on', () => {
 test('fills in group sizes, adding the line when a file has none', () => {
   expect(setList('players: [1, 2]\nbestWith: []   # note\n', 'bestWith', [2])).toBe('players: [1, 2]\nbestWith: [2]   # note\n');
   expect(setList('players: [1, 2] # all\nx: 1\n', 'bestWith', [2])).toBe('players: [1, 2] # all\nbestWith: [2]\nx: 1\n');
+});
+
+test('reads the rating, unless only a few people have rated the game', () => {
+  const rated = (n: number) => parseThings(xml.replace('<average value="7.9" />', `<usersrated value="${n}" /><average value="7.8649" />`))[0]!.rating;
+  expect(rated(30)).toBe(7.86);
+  expect(rated(29)).toBeNull();
+});
+
+test('fills in the rating, adding the line under the weight when a file has none', () => {
+  expect(setRating('bggRating: 7   # note\nx: 1\n', 8.02)).toBe('bggRating: 8.02   # note\nx: 1\n');
+  expect(setRating('bggRating:   # note\n', 8.02)).toBe('bggRating: 8.02   # note\n');
+  expect(setRating('bggWeight: 2.1 # w\nx: 1\n', 8.02)).toBe('bggWeight: 2.1 # w\nbggRating: 8.02\nx: 1\n');
 });

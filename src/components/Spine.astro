@@ -1,20 +1,36 @@
 ---
 /** A game in a list: its picture standing on a line, with a caption below. The heavier the game, the thicker the line. */
+import type { ImageMetadata } from 'astro';
 import BoxArt from './BoxArt.astro';
 import Sticker from './Sticker.astro';
 import T from './T.astro';
+import { coverFor } from '../lib/covers';
 import { bestText, minutesText, playersText } from '../lib/format';
 import type { Game } from '../lib/game-schema';
 import { href } from '../lib/href';
 import { ASK_HOST, LEVELS } from '../lib/levels';
+import { isFavourite, score } from '../lib/sizes';
 
 interface Props { id: string; game: Game; }
 const { id, game } = Astro.props;
 const label = game.askHost ? ASK_HOST : game.level === 4 ? LEVELS[4] : null;
+const picture = (game.photo as ImageMetadata | null | undefined) ?? coverFor(game.bggId);
+// Known before the picture loads, so nothing on the page moves when it does.
+const shape = picture ? picture.width / picture.height : 1;
+const [weight, rating] = [score(game.bggWeight), score(game.bggRating)];
 ---
-<a class="spine" href={href(`/games/${id}/`)} data-game={id} data-level={game.level}>
+<a class="spine" href={href(`/games/${id}/`)} data-game={id} data-level={game.level} data-large={isFavourite(game.bggRating) ? '' : undefined}>
   <span class="picture">
-    <span class="frame"><BoxArt game={game} />{game.hostPick && <span class="seal"><Sticker /></span>}</span>
+    <span class="frame" style={`--shape:${shape.toFixed(4)}`}>
+      <BoxArt game={game} />
+      {game.hostPick && <span class="seal"><Sticker /></span>}
+      {(weight || rating) && (
+        <span class="scores">
+          {weight && <span class="score weight"><T en={`Weight ${weight}`} ko={`난이도 ${weight}`} /></span>}
+          {rating && <span class="score rating"><T en={`Rating ${rating}`} ko={`평점 ${rating}`} /></span>}
+        </span>
+      )}
+    </span>
   </span>
   <span class="caption">
   <strong class="name">{game.title}</strong>
@@ -48,20 +64,25 @@ const label = game.askHost ? ASK_HOST : game.level === 4 ? LEVELS[4] : null;
   .spine[data-level='2'] { --weight: 5px; }
   .spine[data-level='3'] { --weight: 10px; }
   .spine[data-level='4'] { --weight: 17px; }
-  .frame { position: relative; display: block; max-width: 100%; }
-  .frame :global(.art) { display: block; width: auto; height: auto; max-width: 100%; max-height: 340px; }
-  .frame :global(svg.art) { width: 240px; }
+  .frame { position: relative; display: block; width: min(100%, 340px * var(--shape)); aspect-ratio: var(--shape); }
+  .frame :global(.art) { display: block; width: 100%; height: 100%; }
   .seal { position: absolute; z-index: 1; top: -14px; right: -10px; }
   .caption { display: flex; flex-direction: column; padding-top: 10px; font-size: 15.5px; line-height: 1.3; }
-  .name { font-size: 18px; font-weight: 800; line-height: 1.08; letter-spacing: -0.04em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .name { font-size: 18px; font-weight: 800; line-height: 1.08; letter-spacing: -0.04em; text-transform: uppercase; overflow-wrap: anywhere; text-wrap: balance; }
   .theme { margin-top: 2px; }
   .description { display: none; }
   .label { margin-top: 5px; font-weight: 700; color: var(--accent); }
   .facts { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; margin-top: 7px; font-size: 14px; font-weight: 600; }
   .fact svg { display: none; }
+  .scores { position: absolute; left: 0; bottom: 0; display: flex; font-size: 12.5px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+  .score { padding: 6px 7px; }
+  .score.weight { background: var(--ink); color: #fff; }
+  .score.rating { background: #fff; color: var(--ink); }
   /* The large pictures have room to say more. */
-  :global(.stack > li:nth-child(3n + 1)) > .spine .caption, :global(.stack.pair > li) > .spine .caption, :global(.stack > li:last-child:nth-child(3n + 2)) > .spine .caption { align-items: center; text-align: center; }
-  :global(.stack > li:nth-child(3n + 1)) > .spine .name, :global(.stack.pair > li) > .spine .name, :global(.stack > li:last-child:nth-child(3n + 2)) > .spine .name { font-size: 27px; line-height: 1; }
-  :global(.stack > li:nth-child(3n + 1)) > .spine .description, :global(.stack.pair > li) > .spine .description, :global(.stack > li:last-child:nth-child(3n + 2)) > .spine .description { display: block; max-width: 300px; margin-top: 5px; }
-  :global(.stack > li:nth-child(3n + 1)) > .spine .facts, :global(.stack.pair > li) > .spine .facts, :global(.stack > li:last-child:nth-child(3n + 2)) > .spine .facts { flex-flow: row wrap; justify-content: center; gap: 2px 14px; }
+  :global([data-size='large']) > .spine .scores { font-size: 16px; }
+  :global([data-size='large']) > .spine .score { padding: 8px 10px; }
+  :global([data-size='large']) > .spine .caption { align-items: center; text-align: center; }
+  :global([data-size='large']) > .spine .name { font-size: 27px; line-height: 1; }
+  :global([data-size='large']) > .spine .description { display: block; max-width: 300px; margin-top: 5px; }
+  :global([data-size='large']) > .spine .facts { flex-flow: row wrap; justify-content: center; gap: 2px 14px; }
 </style>

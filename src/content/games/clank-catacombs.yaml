@@ -3,6 +3,7 @@ titleKo: "클랭크! 카타콤"
 level: 3
 bggId: 365717
 bggWeight: 2.49
+bggRating: 8.23
 players: [2, 3, 4]
 bestWith: [3]
 lessWith: []

@@ -6,6 +6,7 @@ titleKo:              # Korean name, if it has one. You can leave this blank.
 level: 1              # 1 = jump right in, 2 = a small step up, 3 = settle in, 4 = best with you teaching
 bggId:                # The number in the game's BoardGameGeek address. You can leave this blank.
 bggWeight:            # BoardGameGeek weight, from 1 to 5. You can leave this blank.
+bggRating:            # BoardGameGeek rating, from 1 to 10. You can leave this blank.
 players: [2, 3, 4]    # Every number of players that works
 andUp: false          # true if it also works with any larger number
 bestWith: []          # Player counts it's best with. `npm run bgg` fills this in, or you can.

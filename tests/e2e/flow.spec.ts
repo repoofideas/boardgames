@@ -199,3 +199,15 @@ test('points out games that are best at this group size', async ({ page }) => {
   const marked = await page.locator('#picks .spine:has(.perfect)').evaluateAll(els => els.map(e => (e as HTMLElement).dataset.game));
   expect(marked).toEqual(best);
 });
+
+test('suggestions are large only when highly rated, except the one chosen for the group', async ({ page }) => {
+  await page.goto('suggestions/?n=4&xp=some&t=hour&s=3');
+  const items = page.locator('#picks > li');
+  for (const li of await items.all()) {
+    const rating = Number(((await li.locator('.score.rating [lang=en]').textContent()) ?? '0').replace(/[^\d.]/g, ''));
+    await expect(li).toHaveAttribute('data-size', rating >= 8 ? 'large' : /small|alone/);
+  }
+  await page.getByRole('button', { name: 'You pick for us' }).click();
+  await expect(page.locator('h1')).toContainText(/Tonight/i, { useInnerText: true });
+  await expect(items.first()).toHaveAttribute('data-size', 'large');
+});

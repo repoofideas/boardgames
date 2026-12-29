@@ -24,6 +24,7 @@ export const gameSchema = <T extends ZodType>(photo: T) =>
     level: z.literal([1, 2, 3, 4]),
     bggId: optional(z.number().int().positive()),
     bggWeight: optional(z.number().min(1).max(5)),
+    bggRating: optional(z.number().min(1).max(10)),
     players: z.array(z.number().int().positive()).min(1, 'needs at least one player count'),
     andUp: z.boolean().default(false),
     bestWith: optional(z.array(z.number().int().positive())),

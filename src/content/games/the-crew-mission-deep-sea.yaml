@@ -3,6 +3,7 @@ titleKo: "딥 씨 크루"
 level: 2
 bggId: 324856
 bggWeight: 2.06
+bggRating: 8.03
 players: [2, 3, 4, 5]
 bestWith: [4]
 lessWith: [2]
